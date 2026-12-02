@@ -10,8 +10,8 @@ const principles = [
   {
     id: "fresh",
     title: "Start from scratch",
-    caption: "Commit history, from 10:00 AM",
-    text: "Your project is built during the 24 hours. Judges check the repository history, so start your commits after 10:00 AM IST on 30 January.",
+    caption: "Commit history, from 9:00 AM",
+    text: "Your project is built during the 24 hours. Judges check the repository history, so start your commits after 9:00 AM IST on 27 February.",
     points: ["No projects built before the event", "Commit times are checked"],
   },
   {

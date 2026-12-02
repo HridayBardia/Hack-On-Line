@@ -97,7 +97,7 @@ export function CommandPalette({
     },
     {
       id: "rules",
-      title: "Two-Round Judging & Rubrics",
+      title: "Three-Round Judging & Rubrics",
       sub: "Evaluation matrix and judging protocol",
       icon: ShieldCheck,
       action: () => {

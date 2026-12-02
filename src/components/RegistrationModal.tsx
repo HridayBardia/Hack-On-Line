@@ -127,21 +127,21 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
                     Event Schedule
                   </div>
                   <div className="text-sm font-semibold text-white">
-                    January 30–31, 2027 • 10:00 AM – 10:00 AM IST
+                    February 27–28, 2027 • 9:00 AM – 9:00 AM IST
                   </div>
                   <div className="text-xs text-zinc-400 mt-1">
-                    24-Hour Virtual Sprint • ₹0 Entry Fee • Open to 1–4 member squads
+                    24-Hour Virtual Sprint • ₹0 Entry Fee • Open to 1–5 member squads
                   </div>
                 </div>
 
                 <div className="space-y-2 text-xs text-zinc-300">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0" />
-                    <span>5 Engineering Problem Tracks (decrypt at 09:45 AM IST)</span>
+                    <span>5 Engineering Problem Tracks (decrypt at 08:45 AM IST)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0" />
-                    <span>Two-Round Judging (Preliminary Shortlist & Championship Finals)</span>
+                    <span>Three-Round Judging (Two Evaluations & Top 10 Round)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0" />

@@ -973,7 +973,7 @@ const htmlContent = `<!DOCTYPE html>
 
       <div class="cover-bottom-bar">
         <div>
-          <strong>JANUARY 30–31, 2027 // 100% VIRTUAL</strong>
+          <strong>FEBRUARY 27–28, 2027 // 100% VIRTUAL</strong>
           <span>Primary Portals: Unstop & GitHub Organization</span>
         </div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 6.8pt; text-align: right;">
@@ -1012,7 +1012,7 @@ const htmlContent = `<!DOCTYPE html>
           <div class="doctrine-hud-box">
             <div class="doctrine-hud-num">01</div>
             <div class="doctrine-hud-title">The Empty Repo Mandate</div>
-            <div class="doctrine-hud-desc">Every team initializes an empty repository at 10:00 AM IST. Automated Git commit history inspections and AST difference checkers ensure all code is authored during the sprint.</div>
+            <div class="doctrine-hud-desc">Every team initializes an empty repository at 9:00 AM IST. Automated Git commit history inspections and AST difference checkers ensure all code is authored during the sprint.</div>
           </div>
 
           <div class="doctrine-hud-box" style="border-top-color:#10b981;">
@@ -1024,7 +1024,7 @@ const htmlContent = `<!DOCTYPE html>
           <div class="doctrine-hud-box" style="border-top-color:#8b5cf6;">
             <div class="doctrine-hud-num" style="color:#8b5cf6;">03</div>
             <div class="doctrine-hud-title">T-15m Decryption Protocol</div>
-            <div class="doctrine-hud-desc">Specific challenge requirements and rubric benchmarks remain encrypted until fifteen minutes prior to kickoff (09:45 AM IST), ensuring zero back-channel rehearsals.</div>
+            <div class="doctrine-hud-desc">Specific challenge requirements and rubric benchmarks remain encrypted until fifteen minutes prior to kickoff (08:45 AM IST), ensuring zero back-channel rehearsals.</div>
           </div>
         </div>
 
@@ -1586,7 +1586,7 @@ const htmlContent = `<!DOCTYPE html>
         <div class="executive-contact-banner">
           <div class="contact-banner-header">
             <span>PARTNER WITH HACK ON-LINE 2027</span>
-            <span style="font-family:'JetBrains Mono'; font-size:7.5pt; color:#38bdf8;">JANUARY 30–31, 2027</span>
+            <span style="font-family:'JetBrains Mono'; font-size:7.5pt; color:#38bdf8;">FEBRUARY 27–28, 2027</span>
           </div>
           <div class="contact-banner-sub">
             Secure your track presence and gain direct access to premier engineering talent. Connect with our organizing leadership directly:

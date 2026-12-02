@@ -37,7 +37,7 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
       } else if (currentProgress < 75) {
         setStatusLog("DECODING 10 PROBLEM TRACK SECTORS...");
       } else if (currentProgress < 98) {
-        setStatusLog("VERIFYING ATOMIC CHRONOMETER: 30-31 JAN 2027...");
+        setStatusLog("VERIFYING ATOMIC CHRONOMETER: 27-28 FEB 2027...");
       } else {
         setStatusLog("SYSTEM PRIMED // ACCESS GRANTED");
       }
@@ -133,7 +133,7 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
 
         <div className="flex items-center gap-4">
           <span className="hidden sm:inline text-[#A1A1AA] text-[11px]">
-            SCHEDULE: 30-31 JAN 2027
+            SCHEDULE: 27-28 FEB 2027
           </span>
           <button
             onClick={handleSkip}

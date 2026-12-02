@@ -63,16 +63,16 @@ export function PlatformSection() {
             description:
                 "No recycled projects or pre-built templates. We inspect repository commit history and timestamps to guarantee all code was written within the hackathon window. Fair and equal for all builders.",
             architecturePoints: [
-                "First commit must be made after the official sprint kickoff at 10:00 AM IST",
+                "First commit must be made after the official sprint kickoff at 9:00 AM IST",
                 "Commit history checked to ensure genuine, iterative progress during the 24 hours",
                 "Zero recycled codebases or pre-existing templates allowed in final submissions",
             ],
             terminalData: {
-                command: "git log --since='2027-01-30 10:00:00' --stat",
+                command: "git log --since='2027-02-27 09:00:00' --stat",
                 runtimeOutputs: [
                     { text: "➔ Checking repository commit timestamps & author log...", color: "text-zinc-400" },
                     { text: "➔ Natural commit progress detected across 24h sprint window", color: "text-brand-green-soft" },
-                    { text: "✔ First commit: 2027-01-30 10:04:12 IST (Created after kickoff)", color: "text-brand-green" },
+                    { text: "✔ First commit: 2027-02-27 09:04:12 IST (Created after kickoff)", color: "text-brand-green" },
                     { text: "✔ Zero pre-existing commits detected before start time", color: "text-brand-green-soft" },
                     { text: "✔ Steady commit history: Authentic team collaboration", color: "text-brand-cyan-soft" },
                     { text: "★ VERDICT: 100% SPRINT-NATIVE ORIGINAL PROJECT", color: "text-white font-bold" },
@@ -88,10 +88,10 @@ export function PlatformSection() {
             accent: "#8CFFA8",
             glow: "rgba(39, 246, 87, 0.4)",
             icon: Cpu,
-            metric: "Stage 01",
+            metric: "Rounds 1–2",
             metricLabel: "DIRECT CODE AUDIT",
             description:
-                "No marketing pitch-theater or non-technical decks. Stage 01 evaluation is conducted by practicing engineers and infrastructure leads inspecting component architecture, schemas, and API contracts.",
+                "No marketing pitch-theater or non-technical decks. Evaluation in rounds 1 and 2 is conducted by practicing engineers and infrastructure leads inspecting component architecture, schemas, and API contracts.",
             architecturePoints: [
                 "Graded on 4 technical axes: Architecture (30%), Functionality (30%), Code Craft (25%), Security (15%)",
                 "Engineers clone, test-drive, and review PR branches directly",
@@ -105,30 +105,30 @@ export function PlatformSection() {
                     { text: "✔ Type coverage: 99.4% (Zero explicit 'any' escapes detected)", color: "text-brand-green" },
                     { text: "✔ SQL connection pooling & parameterized query checks: PASSED", color: "text-brand-green-soft" },
                     { text: "✔ Security review: Strict CSP headers, CORS isolation verified", color: "text-brand-green-soft" },
-                    { text: "★ AUDIT SCORE: 94.5/100 -> QUALIFIED FOR TOP 5 DEFENSE", color: "text-brand-green font-bold" },
+                    { text: "★ AUDIT SCORE: 94.5/100 -> QUALIFIED FOR TOP 10 DEFENSE", color: "text-brand-green font-bold" },
                 ],
             },
         },
         {
             id: "engine-04",
             code: "ENGINE_04 // DEFENSE_ARENA",
-            tag: "STAGE 02 INTERROGATION",
+            tag: "ROUND 3 INTERROGATION",
             title: "Live Defense Interrogation Matrix",
-            subtitle: "Top 5 teams undergo live architectural cross-examination",
+            subtitle: "Top 10 teams undergo live architectural cross-examination",
             accent: "#02E2F8",
             glow: "rgba(2, 226, 248, 0.4)",
             icon: Zap,
-            metric: "Stage 02",
+            metric: "Round 3",
             metricLabel: "LIVE DEFENSE",
             description:
-                "Top 5 qualifying finalists enter the Stage 02 virtual defense room: a 5-minute live demo followed by 5 minutes of intensive technical cross-examination by our senior industry judging panel.",
+                "Top 10 qualifying finalists enter the Round 3 virtual defense room: a 5-minute live demo followed by 5 minutes of intensive technical cross-examination by our senior industry judging panel.",
             architecturePoints: [
                 "Real-time stress questions on failure scenarios, scalability & edge cases",
                 "Defend trade-offs, architecture choices, and database access patterns",
                 "Transparent real-time rubrics calculated live in front of the community",
             ],
             terminalData: {
-                command: "initiate-stage-02-defense --session=top-5-finalists --interrogation=live",
+                command: "initiate-round-3-defense --session=top-10-finalists --interrogation=live",
                 runtimeOutputs: [
                     { text: "➔ Connecting live video link to Senior Industry Judging Panel...", color: "text-zinc-400" },
                     { text: "➔ Finalist team presents 5M live production screen share...", color: "text-brand-cyan-soft" },

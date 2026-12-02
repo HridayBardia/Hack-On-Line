@@ -1,0 +1,84 @@
+// Metadata and structured data for every page. Only state facts that the site itself shows.
+import type { Metadata } from "next";
+import { CONTACT_EMAIL, EVENT_END, EVENT_START, SITE_NAME, SITE_URL } from "@/lib/event";
+import { tracks } from "@/lib/tracks";
+
+export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Global Online Hackathon";
+export const HOME_DESCRIPTION =
+  "Join Hack On-Line 2027, a free 24-hour virtual hackathon on 27–28 February. Five tracks, teams of 1–5, working software, open to developers worldwide.";
+
+const SHARE_IMAGE = { url: "/og-hack-on-line-2027.png", width: 1200, height: 630, alt: "Hack On-Line 2027: free 24-hour online hackathon, 27–28 February" };
+
+export const absoluteUrl = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: absoluteUrl(path) },
+    openGraph: { title, description, url: absoluteUrl(path), siteName: SITE_NAME, locale: "en_US", type: "website", images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
+  };
+}
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const EVENT_ID = `${SITE_URL}/#event`;
+
+const organizationSchema = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo-square.png`,
+  email: CONTACT_EMAIL,
+};
+
+const websiteSchema = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  inLanguage: "en",
+  publisher: { "@id": ORGANIZATION_ID },
+};
+
+export const webPageSchema = (path: string, name: string, description: string) => ({
+  "@type": "WebPage",
+  "@id": `${absoluteUrl(path)}#webpage`,
+  url: absoluteUrl(path),
+  name,
+  description,
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": EVENT_ID },
+});
+
+export const breadcrumbSchema = (name: string, path: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name, item: absoluteUrl(path) },
+  ],
+});
+
+export const eventSchema = () => ({
+  "@type": "Event",
+  "@id": EVENT_ID,
+  name: "Hack On-Line 2027",
+  description: HOME_DESCRIPTION,
+  startDate: EVENT_START,
+  endDate: EVENT_END,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+  location: { "@type": "VirtualLocation", url: `${SITE_URL}/` },
+  image: [`${SITE_URL}${SHARE_IMAGE.url}`],
+  url: `${SITE_URL}/`,
+  isAccessibleForFree: true,
+  // No "availability" until registration opens
+  offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/` },
+  organizer: { "@id": ORGANIZATION_ID },
+  keywords: tracks.map((track) => `${track.name} hackathon`).join(", "),
+});
+
+/** The organization and website are included on every page, so references to them resolve */
+export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": [organizationSchema, websiteSchema, ...nodes] });

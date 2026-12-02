@@ -4,16 +4,10 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, FileCode, Globe } from "lucide-react";
 import { RubricMatrix } from "./RubricMatrix";
+import { evaluationCriteria } from "@/lib/rubric";
 
 export function RulesSection() {
   const [activeProtocolIdx, setActiveProtocolIdx] = useState<number | null>(null);
-
-  const evaluationCriteria = [
-    { percentage: "35%", title: "Technical Architecture & Code Depth", summary: "Clean structure, type safety, state management and API design." },
-    { percentage: "30%", title: "Production Execution & Live Utility", summary: "The live app works end to end and recovers from errors." },
-    { percentage: "20%", title: "UI/UX Polish & Usability", summary: "Responsive, clear and smooth on mobile and desktop." },
-    { percentage: "15%", title: "Problem Originality & Value", summary: "A distinct angle that solves a real problem." },
-  ];
 
   const antiCheatRules = [
     {
@@ -22,9 +16,9 @@ export function RulesSection() {
       icon: FileCode,
       accent: "#02E2F8",
       detail:
-        "Any Git repository containing commits made before January 30, 2027, 10:00 AM IST is flagged and disqualified to ensure 100% fair play.",
+        "Any Git repository containing commits made before February 27, 2027, 9:00 AM IST is flagged and disqualified to ensure 100% fair play.",
       terminalCmd: "git log --reverse --format='%h %ad' | head -n 1",
-      terminalExpected: "First commit timestamp >= 2027-01-30T10:00:00 IST",
+      terminalExpected: "First commit timestamp >= 2027-02-27T09:00:00 IST",
     },
     {
       code: "PROTOCOL 02",
@@ -66,7 +60,7 @@ export function RulesSection() {
         >
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse" />
-            <span className="font-bold text-zinc-200">FAIR-PLAY & INTEGRITY PROTOCOLS</span>
+            <h2 className="font-mono font-bold tracking-widest text-zinc-200">FAIR-PLAY & INTEGRITY PROTOCOLS</h2>
           </div>
           <span className="text-zinc-400 hidden sm:inline">Click any protocol to inspect validation command</span>
         </motion.div>
@@ -117,9 +111,9 @@ export function RulesSection() {
                   </span>
                 </div>
 
-                <h5 className="text-base font-bold text-white mb-2">
+                <h3 className="text-base font-bold text-white mb-2">
                   {rule.title}
-                </h5>
+                </h3>
 
                 <p className="text-xs text-zinc-300 leading-relaxed font-normal">
                   {rule.detail}

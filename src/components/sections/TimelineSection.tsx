@@ -6,8 +6,8 @@ import { useNow } from "@/hooks/useNow";
 import { STAGES, formatDay, formatTime, liveStageIndex, stageIndexAt } from "@/lib/schedule";
 
 const days = [
-  { label: "Saturday, 30 January", match: "30 Jan" },
-  { label: "Sunday, 31 January", match: "31 Jan" },
+  { label: "Saturday, 27 February", match: "27 Feb" },
+  { label: "Sunday, 28 February", match: "28 Feb" },
 ];
 
 export function TimelineSection() {

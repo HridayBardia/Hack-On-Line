@@ -696,3 +696,17 @@ html.lenis body {
   animation: marquee-right linear infinite;
   will-change: transform;
 }
+
+/* ---------- Text pages (tracks and guides) ---------- */
+.content-body h2 { margin-top: 2.5rem; font-size: 1.6rem; color: var(--color-foreground); }
+.content-body p, .content-body li { line-height: 1.7; color: var(--color-text-muted); }
+.content-body p { margin-top: 0.75rem; }
+.content-body ul { margin-top: 0.75rem; list-style: disc; padding-left: 1.25rem; }
+.content-body li { margin-top: 0.35rem; }
+.content-body li::marker { color: var(--color-brand-cyan); }
+.content-body a { color: var(--color-brand-cyan); text-decoration: underline; text-underline-offset: 4px; }
+.content-body strong { color: var(--color-foreground); }
+.content-body .table-wrap { margin-top: 0.75rem; overflow-x: auto; }
+.content-body table { width: 100%; border-collapse: collapse; text-align: left; }
+.content-body th, .content-body td { border-bottom: 1px solid rgb(255 255 255 / 0.1); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; color: var(--color-text-muted); }
+.content-body th { color: var(--color-foreground); }

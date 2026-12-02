@@ -19,11 +19,12 @@ const FIVE_MINUTES = 300_000;
 const SHORT_NAMES: Record<string, string> = {
   "Tracks released": "Tracks",
   "Hacking starts": "Start",
-  "Architecture checkpoint": "Checkpoint",
+  "Judging round 1": "Round 1",
+  "Judging round 2": "Round 2",
   "Mentor office hours": "Mentors",
   "Code freeze": "Freeze",
-  "Shortlist round": "Shortlist",
-  "Final round": "Finals",
+  "Top 10 round": "Top 10",
+
   Awards: "Awards",
 };
 const LABELS = STAGES.map((stage) => SHORT_NAMES[stage.name] ?? stage.name);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, Mail } from "lucide-react";
 
 interface FaqItem {
@@ -19,21 +19,21 @@ export function FaqSection() {
       id: "faq-1",
       question: "What is Hack On-Line and when does the sprint take place?",
       answer:
-        "Hack On-Line is a professional hackathon organization hosting high-velocity virtual engineering sprints. The hackathon takes place from January 30, 2027, 10:00 AM IST to January 31, 2027, 10:00 AM IST (24 hours non-stop). It is 100% virtual and open globally.",
+        "Hack On-Line is a professional hackathon organization hosting high-velocity virtual engineering sprints. The hackathon takes place from February 27, 2027, 9:00 AM IST to February 28, 2027, 9:00 AM IST (24 hours non-stop). It is 100% virtual and open globally.",
       category: "OVERVIEW",
     },
     {
       id: "faq-2",
       question: "When are the exact problem statements released?",
       answer:
-        "Exact problem statements, edge-case evaluation criteria, and sample API limits across all 5 problem arenas decrypt precisely 15 minutes before kickoff — at 09:45 AM IST on January 30, 2027 — directly on this website and via the Unstop dashboard.",
+        "Exact problem statements, edge-case evaluation criteria, and sample API limits across all 5 problem arenas decrypt precisely 15 minutes before kickoff — at 08:45 AM IST on February 27, 2027 — directly on this website and via the Unstop dashboard.",
       category: "PROBLEM TRACKS",
     },
     {
       id: "faq-3",
       question: "Who can register, and what are the squad size restrictions?",
       answer:
-        "Registration is completely free (₹0 entry fee) and open to any student, professional engineer, or independent developer worldwide. Squads can consist of 1 to 4 members. Solo developers are also fully welcomed.",
+        "Registration is completely free (₹0 entry fee) and open to any student, professional engineer, or independent developer worldwide. Squads can consist of 1 to 5 members. Solo developers are also fully welcomed.",
       category: "ELIGIBILITY",
     },
     {
@@ -47,14 +47,14 @@ export function FaqSection() {
       id: "faq-5",
       question: "Who evaluates and reviews our project submissions?",
       answer:
-        "Evaluation is conducted in two rigorous rounds. Round 1 (Preliminary Technical Shortlisting) is evaluated by our panel of Tech & Software Industry Experts, who audit all registered repositories, commit histories, and live deployments to select the Top 10 Finalist Teams. Round 2 (Championship Live Stage) is judged live by active Tech & Software Industry Experts and startup architects to decide the final podium winners.",
+        "Evaluation is conducted in three rounds by our panel of Tech & Software Industry Experts. Round 1 is at 6:00 PM IST on February 27 and Round 2 is at 8:00 AM IST on February 28. The Top 10 teams then go to Round 3 at 11:00 AM IST on February 28, which is judged live to decide the final podium winners.",
       category: "JUDGING",
     },
     {
       id: "faq-6",
       question: "What are the core submission requirements to avoid disqualification?",
       answer:
-        "1. Initial commits must be timestamped after 10:00 AM IST on January 30, 2027. 2. A live public deployment URL (Vercel, Fly.io, Railway, Cloudflare, etc.) is mandatory; localhost demos are disqualified. 3. An unedited 2-minute raw screencast demonstrating the live product and code architecture.",
+        "1. Initial commits must be timestamped after 9:00 AM IST on February 27, 2027. 2. A live public deployment URL (Vercel, Fly.io, Railway, Cloudflare, etc.) is mandatory; localhost demos are disqualified. 3. An unedited 2-minute raw screencast demonstrating the live product and code architecture.",
       category: "ANTI-CHEAT",
     },
   ];
@@ -127,21 +127,17 @@ export function FaqSection() {
                 </div>
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
+              <motion.div
+                initial={false}
+                animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                transition={{ duration: 0.2 }}
+                inert={!isOpen}
+                className="overflow-hidden"
+              >
                     <div className="px-6 sm:px-7 pb-6 pt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.04]">
                       <p>{faq.answer}</p>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </motion.div>
             </motion.div>
           );
         })}

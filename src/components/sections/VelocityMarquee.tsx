@@ -9,7 +9,7 @@ interface MarqueeItem {
 }
 
 const row1: MarqueeItem[] = [
-  { text: "HACK ON-LINE 2027", badge: "JAN 30–31", outline: false },
+  { text: "HACK ON-LINE 2027", badge: "FEB 27–28", outline: false },
   { text: "24-HOUR VIRTUAL SPRINT", outline: true },
   { text: "5 ENGINEERING TRACKS", badge: "₹0 ENTRY", outline: false },
   { text: "ZERO SLIDE DECKS", outline: true },
@@ -19,7 +19,7 @@ const row1: MarqueeItem[] = [
 const row2: MarqueeItem[] = [
   { text: "LIVE CLOUD DEPLOYMENT", badge: "REQUIRED", outline: false },
   { text: "FRESH COMMITS ONLY", outline: true },
-  { text: "ACTIVE INDUSTRY PEER REVIEW", badge: "STAGE 01", outline: false },
+  { text: "ACTIVE INDUSTRY PEER REVIEW", badge: "3 ROUNDS", outline: false },
   { text: "INTERROGATION MATRIX", outline: true },
   { text: "ORIGINAL CODE ONLY", badge: "FROM SCRATCH", outline: false },
 ];

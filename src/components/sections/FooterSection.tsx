@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { ExternalLink, ArrowUp, Clock } from "lucide-react";
+import { tracks } from "@/lib/tracks";
 
 export function FooterSection() {
   const [istTime, setIstTime] = useState("");
@@ -41,8 +43,11 @@ export function FooterSection() {
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo.png"
-              alt="Hack On-Line"
+              src="/logo.webp"
+              alt=""
+              width={700}
+              height={475}
+              loading="lazy"
               className="h-7 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(39,246,87,0.4)]"
             />
             <span className="flex items-center gap-2 font-semibold text-white">
@@ -51,17 +56,17 @@ export function FooterSection() {
             </span>
             <span className="hidden sm:inline text-zinc-600">•</span>
             <span className="hidden sm:inline text-xs text-zinc-500">
-              January 30–31, 2027
+              February 27–28, 2027
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono text-zinc-400">
             <div className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-zinc-500" />
-              <span>{istTime || "10:00:00 IST"}</span>
+              <span>{istTime || "09:00:00 IST"}</span>
             </div>
             <span className="text-zinc-600">/</span>
-            <span className="text-zinc-500">{utcTime || "04:30:00 UTC"}</span>
+            <span className="text-zinc-500">{utcTime || "03:30:00 UTC"}</span>
           </div>
         </div>
 
@@ -94,6 +99,18 @@ export function FooterSection() {
                   5 Problem Tracks
                 </a>
               </li>
+              <li>
+                <Link href="/guides/24-hour-virtual-hackathon" className="hover:text-white transition-colors">
+                  24-hour hackathon guide
+                </Link>
+              </li>
+              {tracks.map((track) => (
+                <li key={track.slug}>
+                  <Link href={`/tracks/${track.slug}`} className="hover:text-white transition-colors">
+                    {track.name} track
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

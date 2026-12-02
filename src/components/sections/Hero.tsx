@@ -13,11 +13,11 @@ if (typeof window !== "undefined") {
 
 const facts = [
   { label: "Entry", value: "Free" },
-  { label: "Team size", value: "1–4" },
+  { label: "Team size", value: "1–5" },
   { label: "Problem tracks", value: "5" },
 ];
 
-const rotatingPhrases = ["5 problem tracks.", "Free to enter.", "Teams of 1 to 4.", "100% online."];
+const rotatingPhrases = ["5 problem tracks.", "Free to enter.", "Teams of 1 to 5.", "100% online."];
 
 /** `ready` turns true when the intro screen starts to close. */
 export function Hero({ ready }: { ready: boolean }) {
@@ -85,7 +85,7 @@ export function Hero({ ready }: { ready: boolean }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               data-hero-fade
-              src="/logo.png"
+              src="/logo.webp"
               alt="Hack On-Line 2027"
               width={700}
               height={475}
@@ -112,7 +112,7 @@ export function Hero({ ready }: { ready: boolean }) {
           </div>
 
           <p data-hero-fade className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-text-muted">
-            A virtual developer hackathon on 30–31 January 2027, from 10:00 AM to 10:00 AM IST.
+            A free 24-hour online hackathon for developers and students worldwide, on 27–28 February 2027 from 9:00 AM to 9:00 AM IST.
           </p>
 
           <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-3">

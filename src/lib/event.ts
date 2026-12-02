@@ -1,22 +1,27 @@
 // Event details shared across the site.
 
-export const SITE_URL = "https://hackon-line.co.in";
+// The live host. The address without "www" redirects here, so every canonical URL uses this one.
+export const SITE_URL = "https://www.hackon-line.co.in";
+export const SITE_NAME = "Hack On-Line";
+export const CONTACT_EMAIL = "hackon.line2027@gmail.com";
 
-export const EVENT_START = "2027-01-30T10:00:00+05:30";
-export const EVENT_END = "2027-01-31T10:00:00+05:30";
+export const EVENT_START = "2027-02-27T09:00:00+05:30";
+export const EVENT_END = "2027-02-28T09:00:00+05:30";
 
 const calendarParams = new URLSearchParams({
   action: "TEMPLATE",
   text: "Hack On-Line 2027: 24-hour virtual hackathon",
-  dates: "20270130T043000Z/20270131T043000Z",
+  dates: "20270227T033000Z/20270228T033000Z",
   location: "Online",
   details: [
     "Times in IST:",
-    "30 Jan, 9:45 AM: problem tracks released",
-    "30 Jan, 10:00 AM: hacking starts",
-    "31 Jan, 10:00 AM: code freeze and submissions close",
-    "31 Jan, 4:30 PM: final round",
-    "31 Jan, 6:30 PM: awards",
+    "27 Feb, 8:45 AM: problem tracks released",
+    "27 Feb, 9:00 AM: hacking starts",
+    "27 Feb, 6:00 PM: judging round 1",
+    "28 Feb, 8:00 AM: judging round 2",
+    "28 Feb, 9:00 AM: code freeze and submissions close",
+    "28 Feb, 11:00 AM: top 10 round",
+    "28 Feb, 6:30 PM: awards",
     "",
     SITE_URL,
   ].join("\n"),

@@ -1,5 +1,4 @@
 // The run of the event, shared by the hero timeline, the schedule and the tracks.
-// Finalist numbers are left out until the organisers confirm them.
 
 export interface Stage {
   id: string;
@@ -12,49 +11,49 @@ export interface Stage {
 export const STAGES: Stage[] = [
   {
     id: "tracks",
-    at: "2027-01-30T09:45:00+05:30",
+    at: "2027-02-27T08:45:00+05:30",
     name: "Tracks released",
     detail: "Problem statements for all five tracks are published on Unstop and the event platform.",
   },
   {
     id: "start",
-    at: "2027-01-30T10:00:00+05:30",
+    at: "2027-02-27T09:00:00+05:30",
     name: "Hacking starts",
     detail: "The 24 hours begin. Start your repository after this time.",
   },
   {
-    id: "checkpoint",
-    at: "2027-01-30T18:00:00+05:30",
-    name: "Architecture checkpoint",
-    detail: "Teams share their component plan, API structure and repository link for a peer check.",
+    id: "round1",
+    at: "2027-02-27T18:00:00+05:30",
+    name: "Judging round 1",
+    detail: "Judges carry out the first evaluation of every team's progress.",
   },
   {
     id: "mentors",
-    at: "2027-01-31T02:00:00+05:30",
+    at: "2027-02-28T02:00:00+05:30",
     name: "Mentor office hours",
     detail: "Mentors help with debugging, architecture and deployment problems.",
   },
   {
+    id: "round2",
+    at: "2027-02-28T08:00:00+05:30",
+    name: "Judging round 2",
+    detail: "The second evaluation, in the 23rd hour of the sprint.",
+  },
+  {
     id: "freeze",
-    at: "2027-01-31T10:00:00+05:30",
+    at: "2027-02-28T09:00:00+05:30",
     name: "Code freeze",
     detail: "Submissions close on Unstop. Send your live project link and a 2-minute walkthrough.",
   },
   {
-    id: "shortlist",
-    at: "2027-01-31T11:30:00+05:30",
-    name: "Shortlist round",
-    detail: "Tech and software industry experts review repositories, commit history and live links to pick the finalists.",
-  },
-  {
-    id: "final",
-    at: "2027-01-31T16:30:00+05:30",
-    name: "Final round",
-    detail: "Finalists demonstrate their projects live and answer questions about how they built them.",
+    id: "round3",
+    at: "2027-02-28T11:00:00+05:30",
+    name: "Top 10 round",
+    detail: "The top 10 teams demonstrate their projects live and answer questions about how they built them.",
   },
   {
     id: "awards",
-    at: "2027-01-31T18:30:00+05:30",
+    at: "2027-02-28T18:30:00+05:30",
     name: "Awards",
     detail: "Winners are announced across all five tracks.",
   },

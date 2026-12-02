@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
-import { SITE_URL } from "@/lib/event";
+import { Analytics } from "@/components/seo/Analytics";
+import { SITE_NAME, SITE_URL } from "@/lib/event";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import "./globals.css";
 
 const chakraPetch = Chakra_Petch({
@@ -19,27 +21,24 @@ const plexSans = IBM_Plex_Sans({
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  preload: false, // small labels only, so it should not compete with the main fonts
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
+// Titles, descriptions, canonical URLs and share images are set by each page (see lib/seo.ts)
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Hack On-Line // 2027 — Premier 24H Virtual Developer Hackathon",
-  description:
-    "Hack On-Line 2027 is a 24-hour virtual developer hackathon on January 30–31, 2027. 5 engineering tracks, free entry, registration on Unstop.",
-  keywords: [
-    "Hack On-Line",
-    "hackathon",
-    "developer competition",
-    "virtual hackathon",
-    "coding sprint",
-    "software engineering",
-    "unstop",
-    "hackathon organizer",
-  ],
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   authors: [{ name: "Hack On-Line Organizing Committee" }],
+  // Set these at build time to verify ownership in Google Search Console and Bing Webmaster Tools
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -47,28 +46,6 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
-  },
-  openGraph: {
-    title: "Hack On-Line // 2027 — Premier 24H Virtual Developer Hackathon",
-    description: "30–31 January 2027 • 100% Virtual • Free Entry • 5 Problem Tracks.",
-    url: SITE_URL,
-    siteName: "Hack On-Line",
-    images: [
-      {
-        url: `${SITE_URL}/logo.png`,
-        width: 1024,
-        height: 1024,
-        alt: "Hack On-Line Logo",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hack On-Line // 2027 — Premier 24H Virtual Developer Hackathon",
-    description: "30–31 January 2027 • 100% Virtual • Free Entry • 5 Problem Tracks.",
-    images: [`${SITE_URL}/logo.png`],
   },
 };
 
@@ -92,6 +69,7 @@ export default function RootLayout({
     >
       <body className="min-h-dvh bg-[#050607] text-[#F2F7F5] font-sans antialiased selection:bg-brand-green selection:text-black relative overflow-x-clip">
         {children}
+        <Analytics />
       </body>
     </html>
   );
