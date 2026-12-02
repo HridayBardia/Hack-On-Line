@@ -48,3 +48,6 @@ next-env.d.ts
 /Hack_On-Line_2027_Sponsorship_Brochure.pdf
 /public/Hack_On-Line_2027_Sponsorship_Brochure.pdf
 *.pdf
+
+# Search Console tokens (see docs/seo/SEARCH_CONSOLE_AUTOMATION.md)
+.env.gsc

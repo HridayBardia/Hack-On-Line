@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/lastmod.mjs",
     "build": "next build",
+    "gsc": "node scripts/search-console.mjs",
     "lint": "eslint"
   },
   "dependencies": {

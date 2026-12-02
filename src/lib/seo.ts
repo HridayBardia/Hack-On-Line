@@ -1,5 +1,6 @@
 // Metadata and structured data for every page. Only state facts that the site itself shows.
 import type { Metadata } from "next";
+import { TEJASW_CARD } from "@/lib/crewTejasw";
 import { CONTACT_EMAIL, EVENT_END, EVENT_START, SITE_NAME, SITE_URL } from "@/lib/event";
 import { tracks } from "@/lib/tracks";
 
@@ -78,6 +79,22 @@ export const eventSchema = () => ({
   offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/` },
   organizer: { "@id": ORGANIZATION_ID },
   keywords: tracks.map((track) => `${track.name} hackathon`).join(", "),
+});
+
+/** Matches the crew card on the home page; add nothing here that the card does not show */
+export const crewPersonSchema = () => ({
+  "@type": "Person",
+  "@id": `${TEJASW_CARD.portfolio}#person`,
+  name: TEJASW_CARD.name,
+  description: TEJASW_CARD.bio,
+  url: TEJASW_CARD.portfolio,
+  image: `${SITE_URL}${TEJASW_CARD.image}`,
+  jobTitle: "SDE 2",
+  worksFor: { "@type": "Organization", name: "CadetX" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "Jain University" },
+  memberOf: { "@type": "Organization", name: "DATA.AI Club" },
+  knowsAbout: TEJASW_CARD.tags,
+  sameAs: [TEJASW_CARD.github, TEJASW_CARD.linkedin],
 });
 
 /** The organization and website are included on every page, so references to them resolve */

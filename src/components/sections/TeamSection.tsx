@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import TeamLanyardRail, { LanyardMember } from "@/components/common/TeamLanyardRail";
 import { Sparkles } from "lucide-react";
 import { CREW_SECURITY_DATA } from "@/lib/crewQrData";
+import { TEJASW_CARD } from "@/lib/crewTejasw";
 
 type CommitteeFilter = "ALL" | "MANAGEMENT" | "TECHNICAL" | "HOSTING" | "FINANCE" | "MARKETING";
 
@@ -269,6 +270,26 @@ export function TeamSection() {
         drop: 6,
         instagramUrl: CREW_SECURITY_DATA["crew-13"]?.url,
         scanPhrase: CREW_SECURITY_DATA["crew-13"]?.scanPhrase,
+      },
+      {
+        id: "crew-14",
+        name: TEJASW_CARD.name,
+        role: TEJASW_CARD.role,
+        team: "Organizing Crew",
+        category: "TECHNICAL",
+        department: TEJASW_CARD.department,
+        image: TEJASW_CARD.image,
+        bio: TEJASW_CARD.bio,
+        tags: TEJASW_CARD.tags,
+        links: [
+          { label: "GitHub", href: TEJASW_CARD.github },
+          { label: "LinkedIn", href: TEJASW_CARD.linkedin },
+        ],
+        tone: 1,
+        drop: 14,
+        // The barcode at the bottom of this card opens the portfolio
+        instagramUrl: TEJASW_CARD.portfolio,
+        scanPhrase: "// SCAN TO VIEW PORTFOLIO",
       },
     ],
     []

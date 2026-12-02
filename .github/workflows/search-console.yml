@@ -1,0 +1,38 @@
+name: Search Console
+
+on:
+  deployment_status: # Vercel reports each deployment to GitHub
+  schedule:
+    - cron: "30 1 * * *" # daily, 7:00 AM IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: search-console
+
+jobs:
+  monitor:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: data/gsc/state.json
+          key: gsc-state-${{ github.run_id }}
+          restore-keys: gsc-state-
+      - run: node scripts/search-console.mjs monitor
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
