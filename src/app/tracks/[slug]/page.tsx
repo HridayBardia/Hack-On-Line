@@ -33,7 +33,16 @@ export default async function TrackPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={graph(webPageSchema(path, guide.seoTitle, guide.description), breadcrumbSchema(crumb, path))} />
+      <JsonLd
+        data={graph(
+          webPageSchema(path, guide.seoTitle, guide.description),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Tracks", path: "/#tracks" },
+            { name: crumb, path },
+          ])
+        )}
+      />
       <ContentPage crumb={crumb} title={guide.h1} intro={guide.intro}>
         <h2>What this track covers</h2>
         <p>{track.summary}</p>

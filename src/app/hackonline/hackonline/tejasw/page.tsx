@@ -16,7 +16,7 @@ export const TEJASW_PROFILE_PATH = "/hackonline/hackonline/tejasw";
 
 const TITLE = "Tejasw S — SDE 2 at CadetX, Developer of Listaria | Hack On-Line";
 const DESCRIPTION =
-  "Tejasw S is an SDE 2 at CadetX (since Jan 2026), developer of Listaria (Full-Stack Tech Lead Intern), Tech Co-Lead at DATA.AI Club, and Technical Committee member at Hack On-Line 2027.";
+  "Tejasw S is an SDE 2 at CadetX, developer of Listaria, Tech Co-Lead at DATA.AI Club, and Technical Committee member at Hack On-Line 2027.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: TEJASW_PROFILE_PATH }),

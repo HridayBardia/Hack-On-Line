@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import { CALENDAR_URL } from "@/lib/event";
 
 /** Layout for the text pages. No scripts of its own, so they load fast. */
-export function ContentPage({ crumb, title, intro, children }: { crumb: string; title: string; intro: string; children: ReactNode }) {
+export function ContentPage({ crumb: _crumb, title, intro, children }: { crumb?: string; title: string; intro: string; children: ReactNode }) {
+  void _crumb;
   return (
     <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 py-8">
       <header className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
         <Link href="/" aria-label="Hack On-Line home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.webp" alt="" width={700} height={475} className="h-10 w-auto" />
+          <img src="/logo.webp" alt="Hack On-Line 2027" width={700} height={475} className="h-10 w-auto" />
         </Link>
         <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
           Add to calendar
@@ -17,11 +18,6 @@ export function ContentPage({ crumb, title, intro, children }: { crumb: string; 
       </header>
 
       <main className="py-8">
-        <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
-          <Link href="/" className="text-brand-cyan underline underline-offset-4">Home</Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{crumb}</span>
-        </nav>
         <h1 className="mt-4 text-3xl sm:text-5xl leading-tight text-foreground text-balance">{title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">{intro}</p>
         <div className="content-body">{children}</div>

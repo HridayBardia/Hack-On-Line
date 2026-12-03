@@ -349,7 +349,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={item.image}
-                  alt=""
+                  alt={`${item.name} — ${item.role}`}
                   draggable={false}
                   decoding="async"
                   onError={() => setFailed(true)}

@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { TEJASW_CARD } from "@/lib/crewTejasw";
 import { CONTACT_EMAIL, EVENT_END, EVENT_START, SITE_NAME, SITE_URL } from "@/lib/event";
+import { FAQS } from "@/lib/faq";
 import { tracks } from "@/lib/tracks";
 
 export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Global Online Hackathon";
@@ -16,6 +17,11 @@ export function pageMetadata({ title, description, path }: { title: string; desc
   return {
     title,
     description,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
     alternates: { canonical: absoluteUrl(path) },
     openGraph: { title, description, url: absoluteUrl(path), siteName: SITE_NAME, locale: "en_US", type: "website", images: [SHARE_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
@@ -54,12 +60,35 @@ export const webPageSchema = (path: string, name: string, description: string) =
   about: { "@id": EVENT_ID },
 });
 
-export const breadcrumbSchema = (name: string, path: string) => ({
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-    { "@type": "ListItem", position: 2, name, item: absoluteUrl(path) },
-  ],
+export type BreadcrumbItem = { name: string; path: string };
+
+export function breadcrumbSchema(nameOrTrail: string | BreadcrumbItem[], path?: string) {
+  const trail: BreadcrumbItem[] =
+    typeof nameOrTrail === "string"
+      ? [{ name: "Home", path: "/" }, { name: nameOrTrail, path: path ?? "/" }]
+      : nameOrTrail;
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export const faqSchema = () => ({
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
 });
 
 export const eventSchema = () => ({

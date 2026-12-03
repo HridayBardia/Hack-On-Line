@@ -9,7 +9,7 @@ export const TEJASW_CARD = {
   department: "SDE 2 at CadetX · Jain University FET",
   bio: "Developer at CadetX (SDE 2, since Jan 2026) and developer of Listaria as Full-Stack Tech Lead Intern. Tech Co-Lead, DATA.AI Club.",
   tags: ["CadetX", "Listaria", "Security"],
-  image: "/assets/media/crew/2027/technical/profiles/tejasw-s.jpg",
+  image: "/assets/media/crew/2027/technical/profiles/tejasw-s.webp",
   portfolio: `${PORTFOLIO}/`,
   github: "https://github.com/Tejasw007",
   linkedin: "https://www.linkedin.com/in/tejasw-s-68a926376",

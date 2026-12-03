@@ -44,7 +44,7 @@ export function FooterSection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.webp"
-              alt=""
+              alt="Hack On-Line 2027 logo"
               width={700}
               height={475}
               loading="lazy"

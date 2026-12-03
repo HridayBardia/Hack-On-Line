@@ -42,7 +42,7 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="Hack On-Line"
                   className="h-8 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(39,246,87,0.5)]"
                 />

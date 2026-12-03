@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Terminal, ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = { title: "Page not found | Hack On-Line" };
+export const metadata: Metadata = {
+  title: "Page not found | Hack On-Line",
+  description:
+    "The page you requested on Hack On-Line 2027 could not be found. Return to the main hackathon page.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

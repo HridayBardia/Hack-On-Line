@@ -133,7 +133,7 @@ export function PillNav() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.webp"
-              alt=""
+              alt="Hack On-Line 2027"
               width={700}
               height={475}
               className="h-6 w-auto object-contain drop-shadow-[0_0_8px_rgba(39,246,87,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(2,226,248,0.8)] transition-all duration-300"

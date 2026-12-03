@@ -10,6 +10,7 @@ export const PAGES = {
   "/": [
     ...shared,
     "src/lib/rubric.ts",
+    "src/lib/faq.ts",
     "src/lib/crewTejasw.ts",
     ...["Hero", "JourneySection", "TracksSection", "AboutSection", "RulesSection", "FaqSection", "TeamSection"].map(
       (name) => `src/components/sections/${name}.tsx`
