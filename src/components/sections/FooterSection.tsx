@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink, ArrowUp, Clock } from "lucide-react";
+import { GUIDES } from "@/lib/guide";
 import { tracks } from "@/lib/tracks";
 
 export function FooterSection() {
@@ -99,11 +100,13 @@ export function FooterSection() {
                   5 Problem Tracks
                 </a>
               </li>
-              <li>
-                <Link href="/guides/24-hour-virtual-hackathon" className="hover:text-white transition-colors">
-                  24-hour hackathon guide
-                </Link>
-              </li>
+              {GUIDES.map((guide) => (
+                <li key={guide.path}>
+                  <Link href={guide.path} className="hover:text-white transition-colors">
+                    {guide.name}
+                  </Link>
+                </li>
+              ))}
               {tracks.map((track) => (
                 <li key={track.slug}>
                   <Link href={`/tracks/${track.slug}`} className="hover:text-white transition-colors">
@@ -134,6 +137,11 @@ export function FooterSection() {
                 <a href="#team" className="hover:text-white transition-colors">
                   Organizing Crew
                 </a>
+              </li>
+              <li>
+                <Link href="/hackonline/hackonline/tejasw" className="hover:text-white transition-colors">
+                  Tejasw S, Technical Committee
+                </Link>
               </li>
             </ul>
           </div>

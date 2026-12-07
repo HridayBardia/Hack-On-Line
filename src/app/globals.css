@@ -710,3 +710,5 @@ html.lenis body {
 .content-body table { width: 100%; border-collapse: collapse; text-align: left; }
 .content-body th, .content-body td { border-bottom: 1px solid rgb(255 255 255 / 0.1); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; color: var(--color-text-muted); }
 .content-body th { color: var(--color-foreground); }
+
+.content-body h3 { margin-top: 1.5rem; font-size: 1.15rem; color: var(--color-foreground); }

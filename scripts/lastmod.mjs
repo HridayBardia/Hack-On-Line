@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const shared = ["src/lib/event.ts", "src/lib/schedule.ts", "src/lib/tracks.ts"];
-const trackPage = ["src/app/tracks/[slug]/page.tsx", "src/lib/trackGuides.ts"];
+const trackPage = ["src/app/tracks/[slug]/page.tsx", "src/lib/trackGuides.ts", "src/lib/trackExtras.ts"];
 
 export const PAGES = {
   "/": [
@@ -17,6 +17,8 @@ export const PAGES = {
     ),
   ],
   "/guides/24-hour-virtual-hackathon": [...shared, "src/lib/rubric.ts", "src/app/guides/24-hour-virtual-hackathon/page.tsx"],
+  "/guides/how-to-form-a-hackathon-team": ["src/app/guides/how-to-form-a-hackathon-team/page.tsx"],
+  "/guides/hackathon-project-ideas-for-beginners": ["src/app/guides/hackathon-project-ideas-for-beginners/page.tsx"],
   "/hackonline/hackonline/tejasw": ["src/lib/crewTejasw.ts", "src/app/hackonline/hackonline/tejasw/page.tsx"],
   ...Object.fromEntries(
     ["agriculture", "healthcare", "space", "crypto-privacy", "clean-green-tech"].map((slug) => [`/tracks/${slug}`, [...shared, ...trackPage]])

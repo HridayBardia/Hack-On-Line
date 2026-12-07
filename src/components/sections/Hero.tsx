@@ -93,7 +93,7 @@ export function Hero({ ready }: { ready: boolean }) {
               className="h-auto w-full max-w-[17rem] sm:max-w-md"
             />
             <span data-hero-headline className="mt-6 block text-3xl sm:text-5xl leading-tight text-foreground text-balance">
-              Build and ship in 24 hours.
+              The 24-hour online hackathon.
             </span>
           </h1>
 

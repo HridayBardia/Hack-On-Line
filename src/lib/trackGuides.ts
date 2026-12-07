@@ -13,12 +13,12 @@ export interface TrackGuide {
 
 export const trackGuides: Record<string, TrackGuide> = {
   agriculture: {
-    seoTitle: "Agriculture Hackathon 2027 (Online, Free) | Hack On-Line",
+    seoTitle: "Agritech Hackathon Online: Farm Software 2027 | Hack On-Line",
     description:
-      "The agriculture technology track of Hack On-Line 2027: build areas, example ideas, open data sources and how to scope a farm-tech project in 24 hours.",
+      "Build farm software in 24 hours: soil data, irrigation and crop disease detection. Ideas, open datasets and common traps for the agritech track.",
     h1: "Agriculture technology hackathon track",
     intro:
-      "Build software for farms: tools that read soil and weather data, spot crop disease, or help growers decide what to do next. The track is part of Hack On-Line 2027, a free online hackathon.",
+      "Build software for farms: tools that read soil and weather data, spot crop disease, or help growers decide what to do next. Start from one field and one decision.",
     scope: [
       "Pick one grower and one decision, such as whether to irrigate a field today. A narrow tool that answers one question well is easier to finish and to demonstrate than a whole farm platform.",
       "You will not have field hardware for a day-long sprint unless you already own it. Simulate sensor readings with a small script that publishes realistic values, say so in your walkthrough, and keep the ingestion code ready for a real device.",
@@ -37,12 +37,12 @@ export const trackGuides: Record<string, TrackGuide> = {
     ],
   },
   healthcare: {
-    seoTitle: "Healthcare Hackathon 2027 (Online, Free) | Hack On-Line",
+    seoTitle: "Online Healthcare Hackathon 2027, Free Entry | Hack On-Line",
     description:
-      "The healthcare innovation track of Hack On-Line 2027: build areas, example ideas, public test data and how to scope a health-tech project in 24 hours.",
+      "Design health-tech that respects patients: triage, body signals and safer records. Safe test data, FHIR tips and ideas for a one-day build.",
     h1: "Healthcare innovation hackathon track",
     intro:
-      "Build software that helps clinicians and patients: signal processing on a device, safer exchange of records, or support for triage. The track is part of Hack On-Line 2027, a free online hackathon.",
+      "Build software that helps clinicians and patients: signal processing on a device, safer exchange of records, or support for triage. Every build here uses synthetic or openly licensed data.",
     scope: [
       "Name the user first: a nurse at intake, a patient at home or a hospital administrator. Their situation decides your interface far more than your model does.",
       "Use only synthetic or openly licensed data. Never bring real patient records into a hackathon repository, even your own family's.",
@@ -61,12 +61,12 @@ export const trackGuides: Record<string, TrackGuide> = {
     ],
   },
   space: {
-    seoTitle: "Space Technology Hackathon 2027 (Online) | Hack On-Line",
+    seoTitle: "Space and Satellite Hackathon 2027 | Hack On-Line",
     description:
-      "The space technology track of Hack On-Line 2027: satellite computing and orbit challenges, example ideas, open data and how to scope a build in 24 hours.",
+      "Predict orbits, warn about debris or map floods from radar. Free satellite data sources, project ideas and scoping advice for the space track.",
     h1: "Space technology and satellite computing hackathon track",
     intro:
-      "Build software for orbit and for looking back at Earth: orbit prediction, debris warnings, ground station scheduling or satellite image analysis. The track is part of Hack On-Line 2027, a free online hackathon.",
+      "Build software for orbit and for looking back at Earth: orbit prediction, debris warnings, ground station scheduling or satellite image analysis. No hardware or launch experience is needed.",
     scope: [
       "Use an existing SGP4 library for orbit propagation. Writing your own is a project in itself and hard to verify in a day.",
       "For satellite imagery, choose one region and a few dates before the sprint's second hour. Large downloads are the most common way to lose time.",
@@ -85,12 +85,12 @@ export const trackGuides: Record<string, TrackGuide> = {
     ],
   },
   "crypto-privacy": {
-    seoTitle: "Blockchain & Privacy Hackathon 2027 | Hack On-Line",
+    seoTitle: "Zero-Knowledge and Privacy Hackathon 2027 | Hack On-Line",
     description:
-      "The crypto and privacy track of Hack On-Line 2027: zero-knowledge and decentralized identity challenges, example ideas, docs and 24-hour scoping advice.",
+      "Prove things without oversharing: zero-knowledge circuits, decentralized identity and peer-to-peer tools. Docs, ideas and pitfalls for builders.",
     h1: "Blockchain and privacy hackathon track",
     intro:
-      "Build tools that let people prove things without giving away more than they must: zero-knowledge proofs, decentralized identity and peer-to-peer protocols. The track is part of Hack On-Line 2027, a free online hackathon.",
+      "Build tools that let people prove things without giving away more than they must: zero-knowledge proofs, decentralized identity and peer-to-peer protocols. Test networks only: no real funds are needed.",
     scope: [
       "Write one sentence stating who learns what. That sentence is your design, and judges can test the project against it.",
       "Keep circuits small. One proof that works from the browser to the verifier is stronger than several half-finished ones.",
@@ -109,12 +109,12 @@ export const trackGuides: Record<string, TrackGuide> = {
     ],
   },
   "clean-green-tech": {
-    seoTitle: "Clean & Green Tech Hackathon 2027 | Hack On-Line",
+    seoTitle: "Climate and Clean Energy Hackathon 2027 | Hack On-Line",
     description:
-      "The clean energy and green technology track of Hack On-Line 2027: grid and carbon challenges, example ideas, open data and how to scope a 24-hour build.",
+      "Cut waste and carbon with software: energy scheduling, small grids, waste routing and heat mapping. Open data and ideas for the climate track.",
     h1: "Clean energy and green technology hackathon track",
     intro:
-      "Build software that cuts waste and emissions: matching demand to supply, balancing small grids, routing waste or mapping urban heat. The track is part of Hack On-Line 2027, a free online hackathon.",
+      "Build software that cuts waste and emissions: matching demand to supply, balancing small grids, routing waste or mapping urban heat. Show what changes, by how much and compared with what.",
     scope: [
       "Choose one measurable result, such as kilograms of carbon dioxide avoided or peak load reduced, and calculate it in the first few hours with rough numbers.",
       "Replay historical data to demonstrate a scheduler or simulator. It makes the behaviour repeatable in front of judges.",

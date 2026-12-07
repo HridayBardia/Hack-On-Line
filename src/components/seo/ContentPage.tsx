@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import { CALENDAR_URL } from "@/lib/event";
 
 /** Layout for the text pages. No scripts of its own, so they load fast. */
-export function ContentPage({ crumb: _crumb, title, intro, children }: { crumb?: string; title: string; intro: string; children: ReactNode }) {
-  void _crumb;
+export function ContentPage({ crumb, parent, title, intro, updated, children }: { crumb: string; parent?: { name: string; path: string }; title: string; intro: string; updated?: string; children: ReactNode }) {
+  // Same steps as the page's breadcrumb structured data
+  const trail = [{ name: "Home", path: "/" }, ...(parent ? [parent] : [])];
   return (
     <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 py-8">
       <header className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
@@ -18,8 +19,23 @@ export function ContentPage({ crumb: _crumb, title, intro, children }: { crumb?:
       </header>
 
       <main className="py-8">
+        <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
+          {trail.map((step) => (
+            <span key={step.path}>
+              <Link href={step.path} className="text-brand-cyan underline underline-offset-4">{step.name}</Link>
+              <span aria-hidden="true"> / </span>
+            </span>
+          ))}
+          <span aria-current="page">{crumb}</span>
+        </nav>
         <h1 className="mt-4 text-3xl sm:text-5xl leading-tight text-foreground text-balance">{title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">{intro}</p>
+        {updated && (
+          <p className="mt-3 text-sm text-text-muted">
+            By the Hack On-Line organisers. Last updated{" "}
+            <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
+          </p>
+        )}
         <div className="content-body">{children}</div>
       </main>
 

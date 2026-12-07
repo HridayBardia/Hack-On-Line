@@ -7,7 +7,7 @@ import { tracks } from "@/lib/tracks";
 
 export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Global Online Hackathon";
 export const HOME_DESCRIPTION =
-  "Join Hack On-Line 2027, a free 24-hour virtual hackathon on 27–28 February. Five tracks, teams of 1–5, working software, open to developers worldwide.";
+  "Upcoming free online hackathon: Hack On-Line 2027, 27–28 February. 24 hours, five tracks, teams of 1–5. Open to students and developers worldwide.";
 
 const SHARE_IMAGE = { url: "/og-hack-on-line-2027.png", width: 1200, height: 630, alt: "Hack On-Line 2027: free 24-hour online hackathon, 27–28 February" };
 
@@ -78,10 +78,10 @@ export function breadcrumbSchema(nameOrTrail: string | BreadcrumbItem[], path?: 
   };
 }
 
-export const faqSchema = () => ({
+export const faqSchema = (items: { question: string; answer: string }[] = FAQS, path = "/") => ({
   "@type": "FAQPage",
-  "@id": `${SITE_URL}/#faq`,
-  mainEntity: FAQS.map((item) => ({
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: items.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: {
@@ -89,6 +89,20 @@ export const faqSchema = () => ({
       text: item.answer,
     },
   })),
+});
+
+/** For guide-style pages: says who wrote it and when it last changed */
+export const articleSchema = (path: string, headline: string, description: string, dateModified: string) => ({
+  "@type": "Article",
+  "@id": `${absoluteUrl(path)}#article`,
+  headline,
+  description,
+  dateModified,
+  inLanguage: "en",
+  image: [`${SITE_URL}${SHARE_IMAGE.url}`],
+  author: { "@id": ORGANIZATION_ID },
+  publisher: { "@id": ORGANIZATION_ID },
+  mainEntityOfPage: { "@id": `${absoluteUrl(path)}#webpage` },
 });
 
 export const eventSchema = () => ({

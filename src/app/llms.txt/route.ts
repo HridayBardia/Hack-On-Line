@@ -1,0 +1,36 @@
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/event";
+import { FAQS } from "@/lib/faq";
+import { GUIDES } from "@/lib/guide";
+import { evaluationCriteria } from "@/lib/rubric";
+import { STAGES, formatDay, formatTime } from "@/lib/schedule";
+import { tracks } from "@/lib/tracks";
+
+// A plain-text summary for AI assistants, built from the same data as the pages so it cannot drift.
+export const dynamic = "force-static";
+
+export function GET() {
+  const text = [
+    "# Hack On-Line 2027",
+    "",
+    "> Free 24-hour online hackathon, 27 to 28 February 2027 (9:00 AM to 9:00 AM IST). Teams of 1 to 5, five tracks, open worldwide.",
+    "",
+    "## Pages",
+    `- [Event page](${SITE_URL}/): overview, schedule, tracks, judging, rules and questions`,
+    ...GUIDES.map((guide) => `- [${guide.name}](${SITE_URL}${guide.path}): ${guide.summary}`),
+    ...tracks.map((track) => `- [${track.name} track](${SITE_URL}/tracks/${track.slug}): ${track.title}`),
+    "",
+    "## Schedule (India Standard Time, UTC+5:30)",
+    ...STAGES.map((stage) => `- ${formatDay(Date.parse(stage.at))}, ${formatTime(Date.parse(stage.at))}: ${stage.name}. ${stage.detail}`),
+    "",
+    "## Judging weights",
+    ...evaluationCriteria.map((item) => `- ${item.title}: ${item.percentage}. ${item.summary}`),
+    "",
+    "## Questions and answers",
+    ...FAQS.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
+    "## Contact",
+    CONTACT_EMAIL,
+    "",
+  ].join("\n");
+
+  return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

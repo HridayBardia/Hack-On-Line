@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/seo/ContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { GUIDE_PATH } from "@/lib/guide";
+import { GUIDE_PATH, IDEAS_GUIDE_PATH, TEAM_GUIDE_PATH } from "@/lib/guide";
+import lastmod from "@/lib/lastmod.json";
 import { evaluationCriteria } from "@/lib/rubric";
 import { STAGES, formatDay, formatTime } from "@/lib/schedule";
-import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 import { tracks } from "@/lib/tracks";
 
-const TITLE = "24-Hour Virtual Hackathon Guide: How to Prepare | Hack On-Line";
+const TITLE = "How to Prepare for a 24-Hour Hackathon | Hack On-Line";
 const DESCRIPTION =
   "How to prepare for a 24-hour online hackathon: an hour-by-hour plan, a setup checklist, and the Hack On-Line 2027 schedule, rules and judging weights.";
 
@@ -23,11 +24,19 @@ const plan = [
 ];
 
 export default function GuidePage() {
+  const updated = lastmod[GUIDE_PATH].date;
   return (
     <>
-      <JsonLd data={graph(webPageSchema(GUIDE_PATH, TITLE, DESCRIPTION), breadcrumbSchema("24-hour hackathon guide", GUIDE_PATH))} />
+      <JsonLd
+        data={graph(
+          webPageSchema(GUIDE_PATH, TITLE, DESCRIPTION),
+          articleSchema(GUIDE_PATH, "How to prepare for a 24-hour virtual hackathon", DESCRIPTION, updated),
+          breadcrumbSchema("24-hour hackathon guide", GUIDE_PATH)
+        )}
+      />
       <ContentPage
         crumb="24-hour hackathon guide"
+        updated={updated}
         title="How to prepare for a 24-hour virtual hackathon"
         intro="A day is enough to ship one working idea, if the setup is done before the clock starts. This guide uses the Hack On-Line 2027 schedule and rules, and the advice carries over to other online hackathons."
       >
@@ -98,6 +107,12 @@ export default function GuidePage() {
           <li>An unedited 2-minute screen recording showing the product and how the code is put together.</li>
         </ul>
         <p>Your team keeps all rights to what it builds. Entry is free.</p>
+
+        <h2>Still need a team or an idea?</h2>
+        <ul>
+          <li><Link href={TEAM_GUIDE_PATH}>How to form a hackathon team</Link></li>
+          <li><Link href={IDEAS_GUIDE_PATH}>Hackathon project ideas for beginners</Link></li>
+        </ul>
 
         <h2>Choose a track</h2>
         <ul>

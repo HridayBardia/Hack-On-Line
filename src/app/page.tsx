@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
-  breadcrumbSchema,
   crewPersonSchema,
   eventSchema,
   faqSchema,
@@ -21,7 +20,6 @@ export default function Page() {
       <JsonLd
         data={graph(
           webPageSchema("/", HOME_TITLE, HOME_DESCRIPTION),
-          breadcrumbSchema([{ name: "Home", path: "/" }]),
           eventSchema(),
           faqSchema(),
           crewPersonSchema()

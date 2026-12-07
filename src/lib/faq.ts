@@ -8,10 +8,38 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "What is Hack On-Line and when does the sprint take place?",
+    question: "What is Hack On-Line 2027?",
     answer:
-      "Hack On-Line is a professional hackathon organization hosting high-velocity virtual engineering sprints. The hackathon takes place from February 27, 2027, 9:00 AM IST to February 28, 2027, 9:00 AM IST (24 hours non-stop). It is 100% virtual and open globally.",
+      "Hack On-Line 2027 is a free, 24-hour online hackathon from February 27, 2027, 9:00 AM IST to February 28, 2027, 9:00 AM IST. Teams of 1 to 5 build working software in one of five tracks: agriculture, healthcare, space, crypto and privacy, or clean and green technology. It is open to developers worldwide.",
     category: "OVERVIEW",
+  },
+  {
+    id: "faq-near-me",
+    question: "Is there a hackathon near me?",
+    answer:
+      "Yes, wherever you are. Hack On-Line 2027 is fully online, so you can join from your home, hostel or college lab in any city in India or abroad, with no travel or venue fee. You need a computer and an internet connection.",
+    category: "LOCATION",
+  },
+  {
+    id: "faq-upcoming",
+    question: "Which upcoming hackathon can I join in 2027?",
+    answer:
+      "Hack On-Line 2027 is an upcoming free online hackathon on February 27-28, 2027. Registration opens soon. It is open to students, professionals and independent developers, solo or in teams of up to 5.",
+    category: "UPCOMING",
+  },
+  {
+    id: "faq-register",
+    question: "How do I register for Hack On-Line 2027?",
+    answer:
+      "Registration opens soon and is free. The registration link will be published on this website. Until then, add the event to your calendar so you do not miss it.",
+    category: "REGISTRATION",
+  },
+  {
+    id: "faq-scoring",
+    question: "How are hackathon projects scored?",
+    answer:
+      "Judges score each project on four weighted criteria: technical architecture and code depth (35%), production execution and live utility (30%), UI/UX polish and usability (20%), and problem originality and value (15%).",
+    category: "SCORING",
   },
   {
     id: "faq-2",
@@ -47,5 +75,75 @@ export const FAQS: FaqItem[] = [
     answer:
       "1. Initial commits must be timestamped after 9:00 AM IST on February 27, 2027. 2. A live public deployment URL (Vercel, Fly.io, Railway, Cloudflare, etc.) is mandatory; localhost demos are disqualified. 3. An unedited 2-minute raw screencast demonstrating the live product and code architecture.",
     category: "ANTI-CHEAT",
+  },
+  {
+    id: "faq-free",
+    question: "Is Hack On-Line 2027 a free hackathon?",
+    answer:
+      "Yes. There is no registration or entry fee, and because the event is online there are no travel or venue costs.",
+    category: "COST",
+  },
+  {
+    id: "faq-beginners",
+    question: "Can beginners join the hackathon?",
+    answer:
+      "Yes. Any student, professional or independent developer can take part. Pick one small problem, get one complete feature working on a public link, and read our beginner project ideas and preparation guides before the day.",
+    category: "BEGINNERS",
+  },
+  {
+    id: "faq-solo",
+    question: "Can I participate alone, without a team?",
+    answer:
+      "Yes. Solo participants are welcome, and you can also form a team of up to 5 before hacking starts.",
+    category: "TEAMS",
+  },
+  {
+    id: "faq-online",
+    question: "Is the hackathon online or offline?",
+    answer:
+      "Hack On-Line 2027 is fully online. Judging happens in online meetings, so you never need to visit a venue.",
+    category: "FORMAT",
+  },
+  {
+    id: "faq-early",
+    question: "Can I start building before the hackathon begins?",
+    answer:
+      "No project code before kickoff: commits must be timestamped after 9:00 AM IST on February 27, 2027. Learning your tools, forming a team and discussing ideas beforehand is fine.",
+    category: "RULES",
+  },
+  {
+    id: "faq-tracks",
+    question: "Which tracks or themes does the hackathon have?",
+    answer:
+      "There are five tracks: agriculture, healthcare, space technology, crypto and privacy, and clean and green technology. Each has its own page with project ideas and free data sources.",
+    category: "THEMES",
+  },
+  {
+    id: "faq-prizes",
+    question: "What is the prize pool for Hack On-Line 2027?",
+    answer:
+      "The prize pool is yet to be decided. It will be announced on this website.",
+    category: "PRIZES",
+  },
+  {
+    id: "faq-certificates",
+    question: "Will participants get a certificate?",
+    answer:
+      "Yes. Participants get a certificate, along with online credits and freebies from our sponsors.",
+    category: "REWARDS",
+  },
+  {
+    id: "faq-ai-tools",
+    question: "Are AI coding tools allowed in the hackathon?",
+    answer:
+      "Yes. You can use AI coding tools. Your project still has to be built after kickoff, run on a live public link, and be something your team can explain to the judges.",
+    category: "AI TOOLS",
+  },
+  {
+    id: "faq-colleges",
+    question: "Can teammates be from different colleges?",
+    answer:
+      "Yes. A team of up to 5 can include people from different colleges.",
+    category: "TEAMS",
   },
 ];
