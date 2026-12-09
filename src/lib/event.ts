@@ -8,6 +8,11 @@ export const CONTACT_EMAIL = "hackon.line2027@gmail.com";
 export const EVENT_START = "2027-02-27T09:00:00+05:30";
 export const EVENT_END = "2027-02-28T09:00:00+05:30";
 
+export const TEAM_MAX = 5;
+
+/** Registration and team changes close when hacking starts */
+export const registrationOpen = (now = Date.now()) => now < Date.parse(EVENT_START);
+
 const calendarParams = new URLSearchParams({
   action: "TEMPLATE",
   text: "Hack On-Line 2027: 24-hour virtual hackathon",

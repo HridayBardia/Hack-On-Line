@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hack On-Line 2027
 
-## Getting Started
+Event website with registration, a participant portal, teams and an organiser admin. Built with Next.js and deployed on Vercel.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill it in (TiDB, Upstash, Gmail, organiser emails).
+3. In TiDB, create the database named at the end of `DATABASE_URL`, then run `npm run db:push` to create the tables.
+4. `npm run dev` and open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without the Upstash or SMTP values, local development counts limits in memory and prints invite emails in the terminal. In production both are required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add every variable from `.env.example` in Vercel, with `BETTER_AUTH_URL=https://www.hackon-line.co.in`. Run `npm run db:push` once against the production database before opening registration, and again after any change to `src/lib/server/schema.ts`.
 
-## Learn More
+Google sign-in runs through Firebase (config in `src/lib/firebase-config.ts`). In Firebase console > Authentication, keep the Google provider on and add the live domain under Settings > Authorised domains. The privacy page is at `/privacy`.
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Purpose |
+|---|---|
+| `/login`, `/register` | Google sign-in and the registration form |
+| `/portal` | Countdown, progress, next step and schedule; `/portal/team`, `/portal/project` (README), `/portal/judging` and `/portal/profile` |
+| `/invite/[token]` | Accept an email invite |
+| `/jury` | Jurors: assigned teams, their READMEs, scoring |
+| `/admin` | Organisers only (`ADMIN_EMAILS`): search, export, Unstop CSV import |
+| `/admin/judging` | Organisers: add jurors, allot teams and times, see results |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Judging
 
-## Deploy on Vercel
+1. Add each juror's Google email in `/admin/judging`. They sign in at `/jury` (no registration form).
+2. Pick a juror, round, teams, first start time (IST), minutes per team and a meeting link. Teams get back-to-back slots and see them in their portal.
+3. Jurors score each criterion from 0 to 10. Weights come from `src/lib/rubric.ts`; the guidance text and README prompt are in `src/lib/judging.ts`.
+4. Scores are visible to organisers and the juror who gave them, not to participants.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Rules the code enforces
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Teams have 1 to 5 members (`TEAM_MAX` in `src/lib/event.ts`), one team per person.
+- Registration and team changes close at `EVENT_START`.
+- Invite links last 7 days and work only for the invited email; the team code works for anyone.
+- Invite emails are limited per person, team and recipient, and to 450 a day overall (Gmail allows about 500).

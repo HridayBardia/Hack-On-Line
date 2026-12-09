@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
-// The site is exported as static files into out/ and served by Cloudflare.
-// Security and caching headers are in public/_headers.
+// Runs on Vercel. The public pages are prerendered; login, portal and admin run on the server.
+// Security headers are in vercel.json.
 const nextConfig: NextConfig = {
-  output: "export",
+  experimental: {
+    // The admin's Unstop CSV upload. Vercel caps request bodies at 4.5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   turbopack: {
     root: __dirname,
     rules: {

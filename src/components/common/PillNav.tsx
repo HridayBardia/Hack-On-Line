@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { TextScramble } from "./TextScramble";
@@ -187,14 +188,12 @@ export function PillNav() {
 
           {/* Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <a
-              href={CALENDAR_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/login"
               className="luxury-button-primary px-3 sm:px-4 py-2 min-h-11 rounded-full text-xs whitespace-nowrap"
             >
-              Add to calendar
-            </a>
+              Register / Log in
+            </Link>
 
             <button
               type="button"
@@ -234,9 +233,14 @@ export function PillNav() {
                   {item.label}
                 </a>
               ))}
-              <p className="pt-3 mt-1 border-t border-white/10 text-center text-sm text-text-muted">
-                Registration opens soon.
-              </p>
+              <a
+                href={CALENDAR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pt-3 mt-1 min-h-11 border-t border-white/10 text-center text-sm text-brand-cyan"
+              >
+                Add to calendar
+              </a>
             </div>
           </div>
         </>

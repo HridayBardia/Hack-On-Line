@@ -20,6 +20,7 @@ export const PAGES = {
   "/guides/how-to-form-a-hackathon-team": ["src/app/guides/how-to-form-a-hackathon-team/page.tsx"],
   "/guides/hackathon-project-ideas-for-beginners": ["src/app/guides/hackathon-project-ideas-for-beginners/page.tsx"],
   "/hackonline/hackonline/tejasw": ["src/lib/crewTejasw.ts", "src/app/hackonline/hackonline/tejasw/page.tsx"],
+  "/privacy": ["src/app/privacy/page.tsx"],
   ...Object.fromEntries(
     ["agriculture", "healthcare", "space", "crypto-privacy", "clean-green-tech"].map((slug) => [`/tracks/${slug}`, [...shared, ...trackPage]])
   ),

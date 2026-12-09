@@ -118,8 +118,7 @@ export const eventSchema = () => ({
   image: [`${SITE_URL}${SHARE_IMAGE.url}`],
   url: `${SITE_URL}/`,
   isAccessibleForFree: true,
-  // No "availability" until registration opens
-  offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/` },
+  offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/login`, availability: "https://schema.org/InStock" },
   organizer: { "@id": ORGANIZATION_ID },
   keywords: tracks.map((track) => `${track.name} hackathon`).join(", "),
 });

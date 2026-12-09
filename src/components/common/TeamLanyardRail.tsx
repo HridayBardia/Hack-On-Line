@@ -34,6 +34,10 @@ export interface LanyardMember {
   instagramUrl?: string;
   /** Witty humorously professional scan prompt */
   scanPhrase?: string;
+  /** Status on the back. Defaults to "Verified Crew". */
+  status?: string;
+  /** Printed under the barcode instead of the generated number. */
+  code?: string;
 }
 
 export interface TeamLanyardRailLabels {
@@ -375,11 +379,12 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
         {/* Bottom Barcode: Previous Format with Direct Instagram Redirect */}
         <a
           href={item.instagramUrl}
+          aria-hidden={item.instagramUrl ? undefined : true}
           target="_blank"
           rel="noopener noreferrer"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
-          title={`Click or scan to view ${item.name}'s verified dossier`}
+          title={item.instagramUrl ? `Click or scan to view ${item.name}'s verified dossier` : undefined}
           className="group/barcode shrink-0 block w-full border-t border-dashed border-white/15 pt-2 z-10 cursor-pointer transition-all hover:border-brand-green/40"
         >
           <svg
@@ -391,10 +396,10 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
             <path d={bars.d} fill="currentColor" />
           </svg>
           <span className="mt-1 block text-center font-mono text-[9px] tracking-[0.32em] text-zinc-400 group-hover/barcode:text-zinc-300 transition-colors">
-            {digits}
+            {item.code || digits}
           </span>
           <span className="mt-1.5 block text-center font-mono text-[9px] font-bold uppercase tracking-wider text-brand-cyan-soft/95 group-hover/barcode:text-brand-cyan-soft transition-colors leading-tight">
-            {item.scanPhrase || "// SCAN TO AUDIT OFF-DUTY COMMITS"}
+            {item.scanPhrase ?? "// SCAN TO AUDIT OFF-DUTY COMMITS"}
           </span>
         </a>
         <Finish />
@@ -419,7 +424,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
           <div className="flex items-center justify-between text-[10px] font-mono mb-1.5">
             <span className="flex items-center gap-1.5 font-bold text-brand-green uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
-              Verified Crew
+              {item.status || "Verified Crew"}
             </span>
             <span className="px-2 py-0.5 rounded font-mono font-bold text-[9.5px] uppercase tracking-wider bg-white/10 text-zinc-300 border border-white/10">
               {item.team || "Steering"}
@@ -463,7 +468,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
         </div>
 
         {/* Bottom: Direct Contact Action Channels */}
-        <div className="shrink-0 pt-2.5 border-t border-white/10 z-10">
+        <div className={`shrink-0 pt-2.5 border-t border-white/10 z-10 ${links.length ? "" : "hidden"}`}>
           <div className="flex items-center justify-between text-[9.5px] font-mono uppercase tracking-wider text-zinc-400 mb-2 font-bold">
             <span>Verified Channels</span>
             <span className="text-brand-green font-bold">● Active</span>

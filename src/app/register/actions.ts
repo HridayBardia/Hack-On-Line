@@ -1,0 +1,69 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { registrationOpen, TEAM_MAX } from "@/lib/event";
+import { type FormState, profileSchema, safeNext } from "@/lib/validation";
+import { getDb } from "@/lib/server/db";
+import { allow } from "@/lib/server/ratelimit";
+import { profiles, unstopRecords } from "@/lib/server/schema";
+import { getProfile, getUser } from "@/lib/server/session";
+import { findTeamByCode, joinByCode, joinUnstopTeam, TeamError } from "@/lib/server/teams";
+
+const fields = ["fullName", "phone", "college", "status", "studyYear", "gradYear", "github"] as const;
+
+/** Creates the registration, or updates it when one exists. */
+export async function saveProfile(_state: FormState, formData: FormData): Promise<FormState> {
+  const user = await getUser();
+  if (!user) return { error: "Your session ended. Sign in again." };
+  if (!(await allow("form", user.id))) return { error: "Too many attempts. Wait a few minutes." };
+
+  const text = (name: string) => String(formData.get(name) ?? "");
+  const parsed = profileSchema.safeParse(Object.fromEntries(fields.map((name) => [name, text(name)])));
+  const existing = await getProfile(user.id);
+  const consented = existing !== null || formData.get("consent") === "on";
+
+  if (!parsed.success || !consented) {
+    const fieldErrors: FormState["fieldErrors"] = parsed.success ? {} : parsed.error.flatten().fieldErrors;
+    if (!consented) fieldErrors!.consent = ["Tick the box to register."];
+    return { error: "Check the highlighted fields.", fieldErrors };
+  }
+
+  const db = getDb();
+  if (existing) {
+    await db.update(profiles).set(parsed.data).where(eq(profiles.userId, user.id));
+    revalidatePath("/portal", "layout");
+    return { message: "Saved." };
+  }
+
+  if (!registrationOpen()) return { error: "Registration has closed." };
+
+  // Check the code before saving, so a typo can be fixed on this screen
+  const code = text("teamCode").trim();
+  if (code) {
+    if (!(await allow("join", user.id))) return { error: "Too many team code attempts. Wait a few minutes." };
+    const team = await findTeamByCode(code);
+    const problem = !team ? "No team has that code." : team.memberCount >= TEAM_MAX ? "That team is full." : null;
+    if (problem) return { error: "Check the highlighted fields.", fieldErrors: { teamCode: [problem] } };
+  }
+
+  await db.insert(profiles).values({ userId: user.id, ...parsed.data, consentAt: new Date() });
+
+  const next = safeNext(formData.get("next"));
+  let notice = "";
+  try {
+    if (code) {
+      await joinByCode(user.id, code);
+    } else if (!next.startsWith("/invite/")) {
+      const [imported] = await db.select().from(unstopRecords).where(eq(unstopRecords.email, user.email)).limit(1);
+      if (imported?.teamName) await joinUnstopTeam(user.id, imported.teamName);
+    }
+  } catch (error) {
+    if (!(error instanceof TeamError)) throw error;
+    notice = "?notice=team"; // registered, but could not be added to the team
+  }
+
+  revalidatePath("/portal", "layout");
+  redirect(notice ? `/portal${notice}` : next);
+}

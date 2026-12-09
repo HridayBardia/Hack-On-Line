@@ -1,14 +1,14 @@
 {
   "/": {
-    "hash": "9756a2e56444b055",
+    "hash": "a5f19aa66e508f71",
     "date": "2026-12-07"
   },
   "/guides/24-hour-virtual-hackathon": {
-    "hash": "e337d8dcd0f0af48",
+    "hash": "469a0046460770d9",
     "date": "2026-12-07"
   },
   "/guides/how-to-form-a-hackathon-team": {
-    "hash": "a8237a872f948e69",
+    "hash": "d56159f97f1fdf3e",
     "date": "2026-12-07"
   },
   "/guides/hackathon-project-ideas-for-beginners": {
@@ -19,24 +19,28 @@
     "hash": "00394e4ed1fbd03a",
     "date": "2026-12-03"
   },
+  "/privacy": {
+    "hash": "1919843ae540003b",
+    "date": "2026-12-07"
+  },
   "/tracks/agriculture": {
-    "hash": "7fcea023f71df7e4",
+    "hash": "78d6a6be3862fb6e",
     "date": "2026-12-07"
   },
   "/tracks/healthcare": {
-    "hash": "7fcea023f71df7e4",
+    "hash": "78d6a6be3862fb6e",
     "date": "2026-12-07"
   },
   "/tracks/space": {
-    "hash": "7fcea023f71df7e4",
+    "hash": "78d6a6be3862fb6e",
     "date": "2026-12-07"
   },
   "/tracks/crypto-privacy": {
-    "hash": "7fcea023f71df7e4",
+    "hash": "78d6a6be3862fb6e",
     "date": "2026-12-07"
   },
   "/tracks/clean-green-tech": {
-    "hash": "7fcea023f71df7e4",
+    "hash": "78d6a6be3862fb6e",
     "date": "2026-12-07"
   }
 }

@@ -55,7 +55,8 @@ function timeAt(step: number) {
 const ARROW =
   "grid size-11 shrink-0 cursor-pointer place-items-center border border-white/15 text-foreground transition-colors hover:border-brand-green hover:text-brand-green disabled:pointer-events-none disabled:opacity-25";
 
-export function JourneySection() {
+/** `embedded` shows the ring inside the portal: same scene, but moved by buttons and dragging, not page scroll. */
+export function JourneySection({ embedded = false }: { embedded?: boolean }) {
   const now = useNow();
   const liveIndex = liveStageIndex(now);
 
@@ -75,9 +76,12 @@ export function JourneySection() {
     viewRef.current?.querySelector("canvas")?.dispatchEvent(new Event("journey:redraw"));
   }, []);
 
-  const { pinned, scrollToStep } = usePinnedScroll(trackRef, COUNT, (step) => {
+  const detachedRef = useRef<HTMLDivElement>(null); // never attached, so nothing pins
+  const { pinned: canPin, scrollToStep } = usePinnedScroll(embedded ? detachedRef : trackRef, COUNT, (step) => {
     if (step !== null) show(step);
   });
+
+  const pinned = canPin && !embedded;
 
   const select = useCallback(
     (next: number) => {
@@ -103,18 +107,18 @@ export function JourneySection() {
 
   return (
     <section id="journey" aria-labelledby="journey-heading" className="w-full">
-      <div ref={trackRef} className="pin-track journey-track">
-        <div ref={viewRef} className="pin-view mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div ref={trackRef} className={embedded ? undefined : "pin-track journey-track"}>
+        <div ref={viewRef} className={embedded ? "w-full" : "pin-view mx-auto w-full max-w-6xl px-4 sm:px-6"}>
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
             <h2 id="journey-heading" className="text-2xl sm:text-4xl text-foreground">
               Explore the 24 hours
             </h2>
             <p className="text-sm text-text-muted">
-              {pinned ? "Scroll to move through time, or scroll back to rewind." : "Pick a stage to see what happens."}
+              {pinned ? "Scroll to move through time, or scroll back to rewind." : embedded ? "Drag the ring or pick a stage. Times are in IST." : "Pick a stage to see what happens."}
             </p>
           </div>
 
-          <div className="journey-stage mt-3 sm:mt-4 flex flex-col overflow-hidden border border-brand-cyan/25 bg-background shadow-[0_0_60px_-20px_rgba(2,226,248,0.45)]">
+          <div className={`${embedded ? "h-[38rem]" : "journey-stage"} mt-3 sm:mt-4 flex flex-col overflow-hidden border border-brand-cyan/25 bg-background shadow-[0_0_60px_-20px_rgba(2,226,248,0.45)]`}>
             <div data-scene className="relative min-h-0 flex-1">
               <div className="absolute inset-0">
                 <TimeRing timeRef={timeRef} labels={LABELS} liveIndex={liveIndex} now={now} onDrag={(steps) => select(index + steps)} />

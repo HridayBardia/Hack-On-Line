@@ -18,6 +18,7 @@ export function GET() {
     `- [Event page](${SITE_URL}/): overview, schedule, tracks, judging, rules and questions`,
     ...GUIDES.map((guide) => `- [${guide.name}](${SITE_URL}${guide.path}): ${guide.summary}`),
     ...tracks.map((track) => `- [${track.name} track](${SITE_URL}/tracks/${track.slug}): ${track.title}`),
+    `- [Register or log in](${SITE_URL}/login)`,
     "",
     "## Schedule (India Standard Time, UTC+5:30)",
     ...STAGES.map((stage) => `- ${formatDay(Date.parse(stage.at))}, ${formatTime(Date.parse(stage.at))}: ${stage.name}. ${stage.detail}`),

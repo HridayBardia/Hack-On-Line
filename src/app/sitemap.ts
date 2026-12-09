@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 // Only published, indexable, canonical pages belong here. Leave out drafts, noindex pages and redirects.
 export default function sitemap(): MetadataRoute.Sitemap {
   const dates: Record<string, { date: string } | undefined> = lastmod;
-  return ["/", ...GUIDES.map((guide) => guide.path), "/hackonline/hackonline/tejasw", ...tracks.map((track) => `/tracks/${track.slug}`)].map((path) => ({
+  return ["/", ...GUIDES.map((guide) => guide.path), "/hackonline/hackonline/tejasw", "/privacy", ...tracks.map((track) => `/tracks/${track.slug}`)].map((path) => ({
     url: absoluteUrl(path),
     lastModified: dates[path]?.date,
   }));

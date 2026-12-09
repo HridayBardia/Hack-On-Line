@@ -81,8 +81,10 @@ export default function TeamGuidePage() {
         </ul>
         <p>Talk and plan as much as you like beforehand. Project code must start after kickoff, with no earlier commits in the repository.</p>
 
-        <h2>When should the team be ready?</h2>
-        <p>Before hacking starts on 27 February 2027. Registration for Hack On-Line opens soon, so agree on your team now and sign up when the link is published.</p>
+        <h2>How do you add teammates on Hack On-Line?</h2>
+        <p>
+          <Link href="/login">Register</Link>, then create a team in your portal. Share its team code, which a teammate can enter while registering, or send an invitation to their email address. Teams lock when hacking starts.
+        </p>
 
         <h2>Read next</h2>
         <ul>

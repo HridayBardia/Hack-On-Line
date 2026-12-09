@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { Calendar } from "lucide-react";
@@ -116,7 +117,10 @@ export function Hero({ ready }: { ready: boolean }) {
           </p>
 
           <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-3">
-            <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <Link href="/login" className="btn btn-primary">
+              Register now
+            </Link>
+            <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <Calendar className="size-4" aria-hidden="true" />
               Add to calendar
             </a>
@@ -124,7 +128,10 @@ export function Hero({ ready }: { ready: boolean }) {
               View tracks
             </a>
           </div>
-          <p data-hero-fade className="mt-3 text-sm text-text-muted">Registration opens soon.</p>
+          <p data-hero-fade className="mt-3 text-sm text-text-muted">
+            Already registered?{" "}
+            <Link href="/login" className="text-brand-cyan underline underline-offset-4">Log in to your portal</Link>
+          </p>
         </div>
 
         {/* Outer element moves with scroll, inner one fades in on load */}

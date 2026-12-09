@@ -22,16 +22,16 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "faq-upcoming",
-    question: "Which upcoming hackathon can I join in 2027?",
+    question: "Which upcoming hackathon can I register for in 2027?",
     answer:
-      "Hack On-Line 2027 is an upcoming free online hackathon on February 27-28, 2027. Registration opens soon. It is open to students, professionals and independent developers, solo or in teams of up to 5.",
+      "Hack On-Line 2027 is an upcoming free online hackathon on February 27–28, 2027, with registration open now until hacking starts at 9:00 AM IST on February 27. It is open to students, professionals and independent developers, solo or in teams of up to 5.",
     category: "UPCOMING",
   },
   {
     id: "faq-register",
     question: "How do I register for Hack On-Line 2027?",
     answer:
-      "Registration opens soon and is free. The registration link will be published on this website. Until then, add the event to your calendar so you do not miss it.",
+      "Register free on this website by signing in with Google and filling in one short form, or register on Unstop. In the participant portal you can create a team, share its team code or invite teammates by email. Registration and team changes close when hacking starts.",
     category: "REGISTRATION",
   },
   {
@@ -87,21 +87,21 @@ export const FAQS: FaqItem[] = [
     id: "faq-beginners",
     question: "Can beginners join the hackathon?",
     answer:
-      "Yes. Any student, professional or independent developer can take part. Pick one small problem, get one complete feature working on a public link, and read our beginner project ideas and preparation guides before the day.",
+      "Yes. Any student, professional or independent developer can register. Pick one small problem, get one complete feature working on a public link, and read our beginner project ideas and preparation guides before the day.",
     category: "BEGINNERS",
   },
   {
     id: "faq-solo",
     question: "Can I participate alone, without a team?",
     answer:
-      "Yes. Solo participants are welcome, and you can also form a team of up to 5 before hacking starts.",
+      "Yes. Solo participants are welcome. If you want teammates later, you can create a team or join one with its team code until hacking starts.",
     category: "TEAMS",
   },
   {
     id: "faq-online",
     question: "Is the hackathon online or offline?",
     answer:
-      "Hack On-Line 2027 is fully online. Judging happens in online meetings, so you never need to visit a venue.",
+      "Hack On-Line 2027 is fully online. Judging happens over meeting links shown in your participant portal, so you never need to visit a venue.",
     category: "FORMAT",
   },
   {
@@ -143,7 +143,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-colleges",
     question: "Can teammates be from different colleges?",
     answer:
-      "Yes. A team of up to 5 can include people from different colleges.",
+      "Yes. A team of up to 5 can include people from different colleges. Share your team code or send an email invitation from the participant portal.",
     category: "TEAMS",
   },
 ];

@@ -80,6 +80,16 @@ export function FooterSection() {
             </div>
             <ul className="space-y-2.5 text-zinc-400">
               <li>
+                <Link href="/login" className="hover:text-white transition-colors">
+                  Register / Log in
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-white transition-colors">
+                  Privacy notice
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://unstop.com"
                   target="_blank"

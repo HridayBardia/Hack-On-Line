@@ -13,9 +13,9 @@ export function ContentPage({ crumb, parent, title, intro, updated, children }: 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.webp" alt="Hack On-Line 2027" width={700} height={475} className="h-10 w-auto" />
         </Link>
-        <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-          Add to calendar
-        </a>
+        <Link href="/login" className="btn btn-primary">
+          Register / Log in
+        </Link>
       </header>
 
       <main className="py-8">
@@ -41,7 +41,12 @@ export function ContentPage({ crumb, parent, title, intro, updated, children }: 
 
       <footer className="border-t border-white/10 pt-6 text-sm leading-relaxed text-text-muted">
         <p>
-          Hack On-Line 2027 is a free, 24-hour online hackathon on 27–28 February 2027, for teams of 1 to 5. Registration opens soon.
+          Hack On-Line 2027 is a free, 24-hour online hackathon on 27–28 February 2027, for teams of 1 to 5.{" "}
+          <Link href="/login" className="text-brand-green underline underline-offset-4">Register</Link>
+          {" · "}
+          <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="text-brand-cyan underline underline-offset-4">Add to calendar</a>
+          {" · "}
+          <Link href="/privacy" className="text-brand-cyan underline underline-offset-4">Privacy</Link>
         </p>
         <p className="mt-3">
           <Link href="/" className="text-brand-green underline underline-offset-4">See the Hack On-Line 2027 event page</Link>

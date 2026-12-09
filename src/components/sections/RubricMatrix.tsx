@@ -12,7 +12,7 @@ export interface Criterion {
 }
 
 /** The pie holds on screen while scrolling moves through the criteria, like the floors in AboutSection */
-export function RubricMatrix({ criteria }: { criteria: Criterion[] }) {
+export function RubricMatrix({ criteria, embedded = false }: { criteria: Criterion[]; embedded?: boolean }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -25,12 +25,15 @@ export function RubricMatrix({ criteria }: { criteria: Criterion[] }) {
   const shares = weights.map((w) => w / 100); // the pie reads these once, when it starts
   const total = weights.slice(0, active + 1).reduce((sum, w) => sum + w, 0);
 
-  const { pinned, scrollToStep } = usePinnedScroll(trackRef, count, (step, progress) => {
+  const detachedRef = useRef<HTMLDivElement>(null); // never attached, so nothing pins
+  const { pinned: canPin, scrollToStep } = usePinnedScroll(embedded ? detachedRef : trackRef, count, (step, progress) => {
     stepRef.current = step;
     if (step === null) return;
     setActive(Math.round(step));
     if (fillRef.current) fillRef.current.style.transform = `scaleX(${progress})`;
   });
+
+  const pinned = canPin && !embedded;
 
   // Clicking a slice scrolls to it, so the scroll position and the slice always agree
   const select = useCallback(
@@ -42,15 +45,17 @@ export function RubricMatrix({ criteria }: { criteria: Criterion[] }) {
 
   return (
     // A tall track: its scroll length is what moves between slices
-    <div ref={trackRef} className="pin-track floors-track -mx-4 sm:-mx-6 mb-16">
-      <div className="pin-view px-4 sm:px-6">
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl text-foreground">Judging Rubrics</h2>
-        <p data-scroll="rise" className="mt-2 max-w-2xl text-sm sm:text-lg leading-relaxed text-text-muted">
-          {pinned ? "Keep scrolling to go through the four criteria that add up to 100%." : "Pick one of the four criteria that add up to 100%."}
-        </p>
+    <div ref={trackRef} className={embedded ? undefined : "pin-track floors-track -mx-4 sm:-mx-6 mb-16"}>
+      <div className={embedded ? undefined : "pin-view px-4 sm:px-6"}>
+        {!embedded && <h2 className="text-2xl sm:text-4xl lg:text-5xl text-foreground">Judging Rubrics</h2>}
+        {!embedded && (
+          <p data-scroll="rise" className="mt-2 max-w-2xl text-sm sm:text-lg leading-relaxed text-text-muted">
+            {pinned ? "Keep scrolling to go through the four criteria that add up to 100%." : "Pick one of the four criteria that add up to 100%."}
+          </p>
+        )}
 
-        <div className="floors-stage mt-4 sm:mt-6 grid gap-px bg-white/10 lg:grid-cols-[1.5fr_1fr]">
-          <div data-scroll="stage" className="floors-scene relative overflow-hidden bg-[radial-gradient(circle_at_50%_55%,#0b1f27_0%,#050607_70%)]">
+        <div className={`${embedded ? "" : "floors-stage"} mt-4 sm:mt-6 grid gap-px bg-white/10 lg:grid-cols-[1.5fr_1fr]`}>
+          <div data-scroll="stage" className={`${embedded ? "h-[24rem] lg:h-[30rem]" : "floors-scene"} relative overflow-hidden bg-[radial-gradient(circle_at_50%_55%,#0b1f27_0%,#050607_70%)]`}>
             <div className="absolute inset-0">
               <RubricPie3D
                 shares={shares}
@@ -107,7 +112,7 @@ export function RubricMatrix({ criteria }: { criteria: Criterion[] }) {
                 return (
                   <li
                     key={item.title}
-                    className={`flex flex-auto flex-col justify-center border-b border-white/10 last:border-b-0 ${selected ? "bg-surface-raised" : "floors-other"}`}
+                    className={`flex flex-auto flex-col justify-center border-b border-white/10 last:border-b-0 ${selected ? "bg-surface-raised" : embedded ? "" : "floors-other"}`}
                   >
                     <h3 className="text-base sm:text-xl">
                       <button

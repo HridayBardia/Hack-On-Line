@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { ContentPage } from "@/components/seo/ContentPage";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { CONTACT_EMAIL } from "@/lib/event";
+import { breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
+
+const TITLE = "Privacy notice | Hack On-Line 2027";
+const DESCRIPTION = "What Hack On-Line collects when you register for the 2027 online hackathon, why we collect it, who can see it, and how to have it removed.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/privacy" });
+
+export default function PrivacyPage() {
+  return (
+    <>
+    <JsonLd data={graph(webPageSchema("/privacy", TITLE, DESCRIPTION), breadcrumbSchema("Privacy notice", "/privacy"))} />
+    <ContentPage crumb="Privacy notice" title="Privacy notice" intro="What we collect when you register for Hack On-Line 2027, and what we do with it.">
+      <h2>What we collect</h2>
+      <p>From Google when you sign in: your name, email address and profile picture.</p>
+      <p>From the registration form: your name, phone number, college (optional), whether you are a student, graduate or professional, your year of study and graduation year, and your GitHub profile (optional).</p>
+      <p>If you registered on Unstop, we may import the details you gave there for this event.</p>
+      <p>When you invite a teammate, we store their email address and send them one invitation email.</p>
+
+      <h2>What we use it for</h2>
+      <p>To run the hackathon: managing registrations and teams, judging, announcements about the event, and prizes. We do not sell your details.</p>
+
+      <h2>Who can see it</h2>
+      <p>The organisers. Your teammates can see your name and email address. Judges assigned to your team can see your name, your college and the README your team uploads. The services that host the site, store the data and send email process it for us.</p>
+
+      <h2>Cookies</h2>
+      <p>Signing in sets a cookie that keeps you logged in.</p>
+
+      <h2>Removing your data</h2>
+      <p>Write to {CONTACT_EMAIL} from your registered address to correct or delete your registration.</p>
+    </ContentPage>
+    </>
+  );
+}
