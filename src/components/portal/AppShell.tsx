@@ -20,7 +20,7 @@ const organiser: NavItem[] = [
   { href: "/admin", label: "Participants", icon: "people" },
   { href: "/admin/judging", label: "Scoring", icon: "scoring" },
   { href: "/admin/mentors", label: "Mentors", icon: "mentor" },
-  { href: "/admin/announcements", label: "News", icon: "news" },
+  { href: "/admin/announcements", label: "Post news", icon: "news" },
 ];
 
 const jury: NavItem[] = [{ href: "/jury", label: "Your teams", icon: "jury" }];
