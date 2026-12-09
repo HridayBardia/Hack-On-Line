@@ -148,18 +148,6 @@ export async function updateSlot(id: string, change: { startsAt: Date; minutes: 
   return { slot: { ...slot, ...change }, warnings };
 }
 
-/** Email addresses of each team's members. */
-export async function teamRecipients(teamIds: string[]) {
-  const byTeam = new Map<string, string[]>();
-  if (!teamIds.length) return byTeam;
-  const rows = await getDb()
-    .select({ teamId: teamMembers.teamId, email: user.email })
-    .from(teamMembers)
-    .innerJoin(user, eq(user.id, teamMembers.userId))
-    .where(inArray(teamMembers.teamId, teamIds));
-  for (const row of rows) byTeam.set(row.teamId, [...(byTeam.get(row.teamId) ?? []), row.email]);
-  return byTeam;
-}
 export async function removeAssignment(id: string) {
   await getDb().transaction(async (tx) => {
     await tx.delete(scores).where(eq(scores.assignmentId, id));

@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -55,7 +55,7 @@ export async function saveProfile(_state: FormState, formData: FormData): Promis
   try {
     if (code) {
       await joinByCode(user.id, code);
-    } else if (!next.startsWith("/invite/")) {
+    } else {
       const [imported] = await db.select().from(unstopRecords).where(eq(unstopRecords.email, user.email)).limit(1);
       if (imported?.teamName) await joinUnstopTeam(user.id, imported.teamName);
     }

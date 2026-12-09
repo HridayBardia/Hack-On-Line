@@ -104,20 +104,6 @@ CREATE TABLE `submissions` (
 	CONSTRAINT `submissions_team_id` PRIMARY KEY(`team_id`)
 );
 --> statement-breakpoint
-CREATE TABLE `team_invites` (
-	`id` varchar(36) NOT NULL,
-	`team_id` varchar(36) NOT NULL,
-	`email` varchar(255) NOT NULL,
-	`token_hash` varchar(64) NOT NULL,
-	`invited_by` varchar(36) NOT NULL,
-	`expires_at` timestamp(3) NOT NULL,
-	`accepted_at` timestamp(3),
-	`created_at` timestamp(3) NOT NULL,
-	CONSTRAINT `team_invites_id` PRIMARY KEY(`id`),
-	CONSTRAINT `team_invites_team_email_uq` UNIQUE(`team_id`,`email`),
-	CONSTRAINT `team_invites_token_uq` UNIQUE(`token_hash`)
-);
---> statement-breakpoint
 CREATE TABLE `team_members` (
 	`user_id` varchar(36) NOT NULL,
 	`team_id` varchar(36) NOT NULL,

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import TeamLanyardRail, { type LanyardMember } from "@/components/common/TeamLanyardRail";
 import { TEAM_MAX } from "@/lib/event";
@@ -39,7 +39,7 @@ export function CrewRail({
         code,
         scanPhrase: code ? "// share this code" : "// make a team first",
         status: "Open seat",
-        bio: code ? `Invite someone by email, or share the code ${code}.` : "Create a team or join one from the Team page.",
+        bio: code ? `Send them the join link, or share the code ${code}.` : "Create a team or join one from the Team page.",
       };
     }
     const lead = member.userId === leaderId;

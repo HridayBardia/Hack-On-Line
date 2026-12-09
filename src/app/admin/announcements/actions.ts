@@ -1,15 +1,10 @@
-"use server";
+﻿"use server";
 
-import { SITE_URL } from "@/lib/event";
 import type { FormState } from "@/lib/validation";
 import { asAdmin } from "@/lib/server/admin-action";
 import * as announcements from "@/lib/server/announcements";
-import { sendAnnouncementEmail } from "@/lib/server/mail";
 
 const refresh = ["/admin/announcements", "/portal", "/portal/announcements"];
-
-// Gmail allows about 500 recipients a day, and invites share that allowance
-const MAX_EMAIL_RECIPIENTS = 400;
 
 export async function postAnnouncement(_state: FormState, formData: FormData) {
   return asAdmin(refresh, async (admin) => {
@@ -20,18 +15,7 @@ export async function postAnnouncement(_state: FormState, formData: FormData) {
 
     await announcements.createAnnouncement({ title, body, pinned: formData.get("pinned") === "on", createdBy: admin.email });
 
-    if (formData.get("email") !== "on") return { message: "Posted to the portal." };
-
-    const recipients = await announcements.registeredEmails();
-    if (recipients.length > MAX_EMAIL_RECIPIENTS) {
-      return { message: `Posted to the portal, but not emailed: ${recipients.length} people is over the ${MAX_EMAIL_RECIPIENTS} a day limit.` };
-    }
-    try {
-      await sendAnnouncementEmail(recipients, title, body, `${SITE_URL}/portal/announcements`);
-    } catch {
-      return { message: "Posted to the portal, but the email could not be sent. Check the SMTP settings." };
-    }
-    return { message: `Posted to the portal and emailed ${recipients.length} people.` };
+    return { message: "Posted to the portal." };
   });
 }
 

@@ -1,4 +1,4 @@
-export interface FaqItem {
+﻿export interface FaqItem {
   id: string;
   question: string;
   answer: string;
@@ -31,7 +31,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-register",
     question: "How do I register for Hack On-Line 2027?",
     answer:
-      "Register free on this website by signing in with Google and filling in one short form, or register on Unstop. In the participant portal you can create a team, share its team code or invite teammates by email. Registration and team changes close when hacking starts.",
+      "Register free on this website by signing in with Google and filling in one short form, or register on Unstop. In the participant portal you can create a team, copy its team code or join link and send it to teammates. Registration and team changes close when hacking starts.",
     category: "REGISTRATION",
   },
   {
@@ -143,7 +143,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-colleges",
     question: "Can teammates be from different colleges?",
     answer:
-      "Yes. A team of up to 5 can include people from different colleges. Share your team code or send an email invitation from the participant portal.",
+      "Yes. A team of up to 5 can include people from different colleges. Copy your team code or join link from the participant portal and send it to them.",
     category: "TEAMS",
   },
 ];

@@ -1,21 +1,19 @@
 ﻿import "server-only";
-import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
-import { and, asc, eq, inArray, isNull, lt, sql } from "drizzle-orm";
+import { randomInt, randomUUID } from "node:crypto";
+import { and, asc, eq, inArray, lt, sql } from "drizzle-orm";
 import { registrationOpen, TEAM_MAX } from "@/lib/event";
 import { normalizeTeamCode } from "@/lib/validation";
 import { affectedRows, getDb, isDuplicateError, type Db } from "./db";
-import { assignments, mentorAssignments, profiles, scores, submissions, teamInvites, teamMembers, teams, user } from "./schema";
+import { assignments, mentorAssignments, profiles, scores, submissions, teamMembers, teams, user } from "./schema";
 
 /** An error whose message is safe to show to the participant. */
 export class TeamError extends Error {}
 
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 
-const INVITE_DAYS = 7;
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L
 
 const newCode = () => `HOL-${Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("")}`;
-const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 const alreadyInTeam = () => new TeamError("You are already in a team. Leave it first to join another.");
 
 function assertOpen() {
@@ -120,7 +118,6 @@ async function unseat(teamId: string, userId: string) {
       if (slots.length) await tx.delete(scores).where(inArray(scores.assignmentId, slots.map((s) => s.id)));
       await tx.delete(assignments).where(eq(assignments.teamId, teamId));
       await tx.delete(submissions).where(eq(submissions.teamId, teamId));
-      await tx.delete(teamInvites).where(eq(teamInvites.teamId, teamId));
       await tx.delete(mentorAssignments).where(eq(mentorAssignments.teamId, teamId));
       await tx.delete(teams).where(eq(teams.id, teamId));
       return;
@@ -156,89 +153,12 @@ export async function resetCode(leaderId: string) {
   await getDb().update(teams).set({ code: newCode() }).where(eq(teams.id, teamId));
 }
 
-/** Creates (or renews) an invite. The raw token only ever goes into the email. */
-export async function createInvite(userId: string, email: string) {
-  assertOpen();
-  const db = getDb();
-  const membership = await membershipOf(userId);
-  if (!membership) throw new TeamError("Create or join a team before inviting people.");
-
-  const [team] = await db.select().from(teams).where(eq(teams.id, membership.teamId)).limit(1);
-  if (team.memberCount >= TEAM_MAX) throw new TeamError(`Your team is already full (${TEAM_MAX} members).`);
-
-  const [invitee] = await db
-    .select({ teamId: teamMembers.teamId })
-    .from(user)
-    .innerJoin(teamMembers, eq(teamMembers.userId, user.id))
-    .where(eq(user.email, email))
-    .limit(1);
-  if (invitee?.teamId === team.id) throw new TeamError("They are already in your team.");
-
-  const token = randomBytes(32).toString("base64url");
-  const fresh = {
-    tokenHash: hashToken(token),
-    invitedBy: userId,
-    expiresAt: new Date(Date.now() + INVITE_DAYS * 86_400_000),
-    acceptedAt: null,
-  };
-  await db
-    .insert(teamInvites)
-    .values({ id: randomUUID(), teamId: team.id, email, ...fresh })
-    .onDuplicateKeyUpdate({ set: fresh });
-
-  return { token, team };
-}
-
-export async function revokeInvite(userId: string, inviteId: string) {
-  const membership = await membershipOf(userId);
-  if (!membership) throw new TeamError("You are not in a team.");
-  await getDb()
-    .delete(teamInvites)
-    .where(and(eq(teamInvites.id, inviteId), eq(teamInvites.teamId, membership.teamId)));
-}
-
-export async function findInvite(token: string) {
-  const [row] = await getDb()
-    .select({
-      id: teamInvites.id,
-      email: teamInvites.email,
-      expiresAt: teamInvites.expiresAt,
-      acceptedAt: teamInvites.acceptedAt,
-      teamId: teams.id,
-      teamName: teams.name,
-      memberCount: teams.memberCount,
-    })
-    .from(teamInvites)
-    .innerJoin(teams, eq(teams.id, teamInvites.teamId))
-    .where(eq(teamInvites.tokenHash, hashToken(token)))
-    .limit(1);
-  return row ?? null;
-}
-
-export async function acceptInvite(current: { id: string; email: string }, token: string) {
-  assertOpen();
-  const invite = await findInvite(token);
-  if (!invite || invite.acceptedAt || invite.expiresAt.getTime() < Date.now()) {
-    throw new TeamError("This invite has expired or was already used.");
-  }
-  if (invite.email !== current.email) throw new TeamError("This invite was sent to a different email address.");
-
-  await getDb().transaction(async (tx) => {
-    const claimed = await tx
-      .update(teamInvites)
-      .set({ acceptedAt: new Date() })
-      .where(and(eq(teamInvites.id, invite.id), isNull(teamInvites.acceptedAt)));
-    if (affectedRows(claimed) === 0) throw new TeamError("This invite has expired or was already used.");
-    await seat(tx, invite.teamId, current.id);
-  });
-}
-
 export async function getTeamView(userId: string) {
   const db = getDb();
   const membership = await membershipOf(userId);
   if (!membership) return null;
 
-  const [[team], members, invites] = await Promise.all([
+  const [[team], members] = await Promise.all([
     db.select().from(teams).where(eq(teams.id, membership.teamId)).limit(1),
     db
       .select({ userId: teamMembers.userId, name: profiles.fullName, email: user.email })
@@ -247,21 +167,14 @@ export async function getTeamView(userId: string) {
       .leftJoin(profiles, eq(profiles.userId, teamMembers.userId))
       .where(eq(teamMembers.teamId, membership.teamId))
       .orderBy(asc(teamMembers.joinedAt)),
-    db
-      .select({ id: teamInvites.id, email: teamInvites.email, expiresAt: teamInvites.expiresAt })
-      .from(teamInvites)
-      .where(and(eq(teamInvites.teamId, membership.teamId), isNull(teamInvites.acceptedAt)))
-      .orderBy(asc(teamInvites.createdAt)),
   ]);
 
-  const now = Date.now();
   return {
     id: team.id,
     name: team.name,
     code: team.code,
     leaderId: team.leaderId,
     members: members.map((m) => ({ ...m, name: m.name ?? m.email })),
-    invites: invites.map((i) => ({ id: i.id, email: i.email, expired: i.expiresAt.getTime() < now })),
   };
 }
 

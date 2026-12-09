@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/seo/ContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -83,7 +83,7 @@ export default function TeamGuidePage() {
 
         <h2>How do you add teammates on Hack On-Line?</h2>
         <p>
-          <Link href="/login">Register</Link>, then create a team in your portal. Share its team code, which a teammate can enter while registering, or send an invitation to their email address. Teams lock when hacking starts.
+          <Link href="/login">Register</Link>, then create a team in your portal. Share its team code, which a teammate can enter while registering, or send them your join link. Teams lock when hacking starts.
         </p>
 
         <h2>Read next</h2>

@@ -1,7 +1,7 @@
 ﻿import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHeader, Panel } from "@/components/portal/AppShell";
-import { AddJurorForm, AssignForm, EditSlot, RemindTeam, RemoveAssignment, RemoveJuror } from "@/components/portal/JudgingAdmin";
+import { AddJurorForm, AssignForm, EditSlot, RemoveAssignment, RemoveJuror } from "@/components/portal/JudgingAdmin";
 import { ROUNDS, roundName } from "@/lib/judging";
 import { formatDay, formatTime } from "@/lib/schedule";
 import { listAssignments, listJurors, listTeams, results } from "@/lib/server/judging";
@@ -19,7 +19,7 @@ export default async function JudgingAdminPage() {
 
   return (
     <>
-      <PageHeader title="Scoring">Add jurors, give them teams and times (edit any slot to give a team its own link), email teams, and follow the results.</PageHeader>
+      <PageHeader title="Scoring">Add jurors, give them teams and times (edit any slot to give a team its own link), and follow the results.</PageHeader>
 
       <Panel title="Jurors">
         <AddJurorForm />
@@ -66,7 +66,6 @@ export default async function JudgingAdminPage() {
                   <td className={cell}>
                     <div className="flex flex-wrap items-start gap-x-4">
                       <EditSlot id={a.id} startsAtIst={istField(a.startsAt)} minutes={a.minutes} meetingLink={a.meetingLink} />
-                      <RemindTeam id={a.id} />
                       <RemoveAssignment id={a.id} team={a.team} />
                     </div>
                   </td>

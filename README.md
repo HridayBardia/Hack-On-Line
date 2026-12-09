@@ -1,15 +1,15 @@
-# Hack On-Line 2027
+﻿# Hack On-Line 2027
 
 Event website with registration, a participant portal, teams and an organiser admin. Built with Next.js and deployed on Vercel.
 
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill it in (TiDB, Upstash, Gmail, organiser emails).
+2. Copy `.env.example` to `.env.local` and fill it in (TiDB, Upstash, organiser emails).
 3. In TiDB, create the database named at the end of `DATABASE_URL`, then run `npm run db:push` to create the tables.
 4. `npm run dev` and open http://localhost:3000.
 
-Without the Upstash or SMTP values, local development counts limits in memory and prints invite emails in the terminal. In production both are required.
+Without the Upstash values, local development counts limits in memory. In production they are required. The site sends no email: teammates join with a team code or a join link.
 
 ## Deploy
 
@@ -23,7 +23,7 @@ Google sign-in runs through Firebase (config in `src/lib/firebase-config.ts`). I
 |---|---|
 | `/login`, `/register` | Google sign-in and the registration form |
 | `/portal` | Countdown, progress, next step and schedule; `/portal/team`, `/portal/project` (README), `/portal/judging` and `/portal/profile` |
-| `/invite/[token]` | Accept an email invite |
+| `/mentor` | Mentors (added in `/admin/mentors`): their teams |
 | `/jury` | Jurors: assigned teams, their READMEs, scoring |
 | `/admin` | Organisers only (`ADMIN_EMAILS`): search, export, Unstop CSV import |
 | `/admin/judging` | Organisers: add jurors, allot teams and times, see results |
@@ -39,5 +39,4 @@ Google sign-in runs through Firebase (config in `src/lib/firebase-config.ts`). I
 
 - Teams have 1 to 5 members (`TEAM_MAX` in `src/lib/event.ts`), one team per person.
 - Registration and team changes close at `EVENT_START`.
-- Invite links last 7 days and work only for the invited email; the team code works for anyone.
-- Invite emails are limited per person, team and recipient, and to 450 a day overall (Gmail allows about 500).
+- A join link is `/register?code=HOL-XXXXXX`; it is the team code in a link, and anyone with it can join until the team is full or the leader makes a new code.

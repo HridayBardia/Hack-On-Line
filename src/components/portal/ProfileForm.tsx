@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
@@ -44,7 +44,7 @@ export function ProfileForm({ email, values, mode, next, teamCode, intro }: Prop
   const [pass, setPass] = useState({ name: values.fullName ?? "", college: values.college ?? "", code: teamCode ?? "" });
   const error = (name: string) => state.fieldErrors?.[name]?.[0];
   const registering = mode === "register";
-  const invited = next?.startsWith("/invite/");
+
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
@@ -131,7 +131,7 @@ export function ProfileForm({ email, values, mode, next, teamCode, intro }: Prop
         <Input label="College or university" optional name="college" autoComplete="organization" maxLength={150} defaultValue={values.college ?? ""} error={error("college")} />
       </Group>
 
-      {registering && !invited && (
+      {registering && (
         <Group title="Your team">
           <Input
             label="Team code"

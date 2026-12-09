@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { postAnnouncement, removeAnnouncement, togglePin } from "@/app/admin/announcements/actions";
 import { Checkbox, FormMessage, Input, SubmitButton, useFormAction } from "@/components/ui/form";
@@ -20,12 +20,9 @@ export function PostForm() {
           rows={6}
           className="w-full border border-white/12 border-b-white/30 bg-black/40 px-3.5 py-3 text-base text-foreground placeholder:text-text-muted/50 focus:border-brand-cyan focus:outline-2 focus:outline-brand-cyan/30"
         />
-        <p className="mt-1.5 text-sm text-text-muted">Plain text. Blank lines start a new paragraph. Links are not clickable, so paste them in full.</p>
+        <p className="mt-1.5 text-sm text-text-muted">Plain text. Blank lines start a new paragraph.</p>
       </div>
-      <div className="grid gap-1 sm:grid-cols-2">
-        <Checkbox name="pinned">Pin to the top of everyone&apos;s portal</Checkbox>
-        <Checkbox name="email">Also email everyone registered</Checkbox>
-      </div>
+      <Checkbox name="pinned">Pin to the top of everyone&apos;s portal</Checkbox>
       <FormMessage state={state} />
       <SubmitButton pending={pending}>Post announcement</SubmitButton>
     </form>

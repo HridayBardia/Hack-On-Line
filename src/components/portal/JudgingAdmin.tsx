@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { addJuror, assignTeams, remindTeam, removeAssignment, removeJuror, updateSlot } from "@/app/admin/judging/actions";
-import { Checkbox, FormMessage, Input, Select, SubmitButton, useFormAction } from "@/components/ui/form";
+import { addJuror, assignTeams, removeAssignment, removeJuror, updateSlot } from "@/app/admin/judging/actions";
+import { FormMessage, Input, Select, SubmitButton, useFormAction } from "@/components/ui/form";
 import { ROUNDS } from "@/lib/judging";
 import type { FormState } from "@/lib/validation";
 
@@ -65,7 +65,6 @@ export function AssignForm({
         </div>
       </fieldset>
 
-      <Checkbox name="notify">Email each team its time and meeting link</Checkbox>
       <FormMessage state={state} />
       <SubmitButton pending={pending}>Assign slots</SubmitButton>
     </form>
@@ -100,10 +99,6 @@ export function RemoveAssignment({ id, team }: { id: string; team: string }) {
 }
 
 
-export function RemindTeam({ id }: { id: string }) {
-  return <ConfirmAction action={remindTeam.bind(null, id)} confirm="Email this team its time and meeting link again?" label="Remind" danger={false} />;
-}
-
 /** Edits one slot in place: time, length and meeting link (each team can have its own). */
 export function EditSlot({ id, startsAtIst, minutes, meetingLink }: { id: string; startsAtIst: string; minutes: number; meetingLink: string }) {
   const { state, pending, formProps } = useFormAction(updateSlot.bind(null, id));
@@ -114,7 +109,6 @@ export function EditSlot({ id, startsAtIst, minutes, meetingLink }: { id: string
         <Input label="Starts (IST)" name="startsAt" type="datetime-local" required defaultValue={startsAtIst} className="[color-scheme:dark]" />
         <Input label="Minutes" name="minutes" type="number" min={5} max={180} required defaultValue={minutes} />
         <Input label="Meeting link" name="meetingLink" type="url" required defaultValue={meetingLink} />
-        <Checkbox name="notify">Email the team the change</Checkbox>
         <FormMessage state={state} />
         <SubmitButton pending={pending}>Save</SubmitButton>
       </form>

@@ -1,4 +1,4 @@
-import { boolean, index, int, json, mediumtext, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+﻿import { boolean, index, int, json, mediumtext, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 const createdAt = () => timestamp("created_at", { fsp: 3 }).notNull().$defaultFn(() => new Date());
 const updatedAt = () =>
@@ -106,21 +106,6 @@ export const teamMembers = mysqlTable(
     joinedAt: createdAt(),
   },
   (t) => [index("team_members_team_idx").on(t.teamId)],
-);
-
-export const teamInvites = mysqlTable(
-  "team_invites",
-  {
-    id: id().primaryKey(),
-    teamId: id("team_id").notNull(),
-    email: varchar("email", { length: 255 }).notNull(),
-    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
-    invitedBy: id("invited_by").notNull(),
-    expiresAt: date("expires_at").notNull(),
-    acceptedAt: date("accepted_at"),
-    createdAt: createdAt(),
-  },
-  (t) => [uniqueIndex("team_invites_team_email_uq").on(t.teamId, t.email), uniqueIndex("team_invites_token_uq").on(t.tokenHash)],
 );
 
 /* ---------- Submissions and judging ---------- */

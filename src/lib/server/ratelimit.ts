@@ -1,15 +1,10 @@
-import "server-only";
+﻿import "server-only";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
 const rules = {
   join: { limit: 10, window: "10 m" }, // team code attempts per person
-  invite: { limit: 10, window: "1 d" }, // invite emails per person
-  teamInvite: { limit: 20, window: "1 d" }, // invite emails per team
-  recipient: { limit: 3, window: "1 d" }, // emails to one address
   form: { limit: 30, window: "10 m" }, // other form submits per person
-  // Gmail allows roughly 500 a day, so stop short of that
-  mailDaily: { limit: 450, window: "1 d" },
 } as const;
 
 export type Rule = keyof typeof rules;

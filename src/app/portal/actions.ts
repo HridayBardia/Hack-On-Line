@@ -1,11 +1,10 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
-import { EVENT_END, SITE_URL } from "@/lib/event";
+import { EVENT_END } from "@/lib/event";
 import { README_MAX_BYTES } from "@/lib/judging";
 import { saveSubmission } from "@/lib/server/judging";
-import { emailSchema, type FormState, teamNameSchema } from "@/lib/validation";
-import { sendInviteEmail } from "@/lib/server/mail";
+import { type FormState, teamNameSchema } from "@/lib/validation";
 import { allow, type Rule } from "@/lib/server/ratelimit";
 import { type CurrentUser, getProfile, getUser } from "@/lib/server/session";
 import * as teamService from "@/lib/server/teams";
@@ -13,7 +12,7 @@ import * as teamService from "@/lib/server/teams";
 /** Every action checks the session itself: actions can be called without the page. */
 async function run(
   rule: Rule,
-  work: (user: CurrentUser, fullName: string) => Promise<FormState | void>,
+  work: (user: CurrentUser) => Promise<FormState | void>,
 ): Promise<FormState> {
   const user = await getUser();
   if (!user) return { error: "Your session ended. Sign in again." };
@@ -22,7 +21,7 @@ async function run(
   if (!(await allow(rule, user.id))) return { error: "Too many attempts. Try again later." };
 
   try {
-    const result = await work(user, profile.fullName);
+    const result = await work(user);
     revalidatePath("/portal", "layout");
     return result ?? {};
   } catch (error) {
@@ -76,46 +75,4 @@ export async function removeMember(memberId: string) {
 
 export async function resetCode() {
   return run("form", (user) => teamService.resetCode(user.id));
-}
-
-export async function revokeInvite(inviteId: string) {
-  return run("form", (user) => teamService.revokeInvite(user.id, inviteId));
-}
-
-export async function sendInvite(_state: FormState, formData: FormData) {
-  return run("form", async (user, fullName) => {
-    const email = emailSchema.safeParse(formData.get("email") ?? "");
-    if (!email.success) return { fieldErrors: { email: [email.error.issues[0].message] } };
-    if (email.data === user.email) return { fieldErrors: { email: ["That is your own address."] } };
-
-    const current = await teamService.getTeamView(user.id);
-    if (!current) return { error: "Create or join a team before inviting people." };
-    const shareInstead = `Share your team code ${current.code} with them instead.`;
-
-    // Checked before creating the invite: renewing it would break a link already sent
-    const withinLimits =
-      (await allow("invite", user.id)) &&
-      (await allow("teamInvite", current.id)) &&
-      (await allow("recipient", email.data)) &&
-      (await allow("mailDaily", "all"));
-    if (!withinLimits) return { error: `Today's email limit is reached. ${shareInstead}` };
-
-    const { token, team } = await teamService.createInvite(user.id, email.data);
-
-    // The link uses the configured address, never the request's Host header
-    const base = (process.env.BETTER_AUTH_URL || SITE_URL).replace(/\/$/, "");
-    try {
-      await sendInviteEmail({
-        to: email.data,
-        teamName: team.name,
-        inviterName: fullName,
-        code: team.code,
-        link: `${base}/invite/${token}`,
-      });
-    } catch (error) {
-      console.error(error);
-      return { error: `The email could not be sent. ${shareInstead}` };
-    }
-    return { message: `Invite sent to ${email.data}.` };
-  });
 }

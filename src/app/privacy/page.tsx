@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { ContentPage } from "@/components/seo/ContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT_EMAIL } from "@/lib/event";
@@ -18,13 +18,13 @@ export default function PrivacyPage() {
       <p>From Google when you sign in: your name, email address and profile picture.</p>
       <p>From the registration form: your name, phone number, college (optional), whether you are a student, graduate or professional, your year of study and graduation year, and your GitHub profile (optional).</p>
       <p>If you registered on Unstop, we may import the details you gave there for this event.</p>
-      <p>When you invite a teammate, we store their email address and send them one invitation email.</p>
+      <p>We do not send emails. Teammates join with a team code or join link that you share yourself.</p>
 
       <h2>What we use it for</h2>
       <p>To run the hackathon: managing registrations and teams, judging, announcements about the event, and prizes. We do not sell your details.</p>
 
       <h2>Who can see it</h2>
-      <p>The organisers. Your teammates can see your name and email address. Judges assigned to your team can see your name, your college and the README your team uploads. The services that host the site, store the data and send email process it for us.</p>
+      <p>The organisers. Your teammates can see your name and email address. Judges assigned to your team can see your name, your college and the README your team uploads. Mentors assigned to your team can see your name and college. The services that host the site and store the data process it for us.</p>
 
       <h2>Cookies</h2>
       <p>Signing in sets a cookie that keeps you logged in.</p>

@@ -1,11 +1,9 @@
-"use server";
+﻿"use server";
 
-import { ROUNDS, roundName } from "@/lib/judging";
-import { formatDay, formatTime } from "@/lib/schedule";
+import { ROUNDS } from "@/lib/judging";
 import { emailSchema, type FormState } from "@/lib/validation";
 import { asAdmin } from "@/lib/server/admin-action";
 import * as judging from "@/lib/server/judging";
-import { sendSlotEmail } from "@/lib/server/mail";
 
 const refresh = ["/admin/judging", "/portal/judging", "/jury"];
 
@@ -18,32 +16,6 @@ function parseLink(value: FormDataEntryValue | null) {
 }
 
 const validMinutes = (minutes: number) => Number.isInteger(minutes) && minutes >= 5 && minutes <= 180;
-
-/** Emails the teams about their slots. Returns a sentence about how it went, or "" if nothing was sent. */
-async function emailTeams(slots: { teamId: string; team: string; round: number; startsAt: Date; minutes: number; meetingLink: string }[], reminder = false) {
-  const recipients = await judging.teamRecipients(slots.map((s) => s.teamId));
-  let sent = 0;
-  try {
-    for (const slot of slots) {
-      const to = recipients.get(slot.teamId) ?? [];
-      if (!to.length) continue;
-      const start = slot.startsAt.getTime();
-      await sendSlotEmail({
-        recipients: to,
-        team: slot.team,
-        round: roundName(slot.round),
-        when: `${formatDay(start)}, ${formatTime(start)}`,
-        minutes: slot.minutes,
-        meetingLink: slot.meetingLink,
-        reminder,
-      });
-      sent++;
-    }
-  } catch {
-    return ` Emails stopped after ${sent} team(s): check the SMTP settings.`;
-  }
-  return ` Emailed ${sent} team(s).`;
-}
 
 const warningText = (warnings: string[]) => (warnings.length ? ` Heads up: ${[...new Set(warnings)].join(" ")}` : "");
 
@@ -79,7 +51,7 @@ export async function assignTeams(_state: FormState, formData: FormData) {
 
     const everyTeam = await judging.listTeams();
     const known = new Map(everyTeam.map((t) => [t.id, t.name]));
-    const { assigned, skipped, written, warnings } = await judging.assignTeams({
+    const { assigned, skipped, warnings } = await judging.assignTeams({
       jurorEmail,
       round,
       teamIds: teamIds.filter((id) => known.has(id)),
@@ -88,16 +60,8 @@ export async function assignTeams(_state: FormState, formData: FormData) {
       meetingLink,
     });
 
-    let mailed = "";
-    if (formData.get("notify") === "on" && written.length) {
-      const saved = await Promise.all(written.map((teamId) => judging.teamSlots(teamId).then((s) => ({ teamId, slot: s.find((x) => x.round === round) }))));
-      mailed = await emailTeams(
-        saved.flatMap(({ teamId, slot }) => (slot ? [{ teamId, team: known.get(teamId) ?? "", round, startsAt: slot.startsAt, minutes: slot.minutes, meetingLink: slot.meetingLink }] : [])),
-      );
-    }
-
     return {
-      message: `Assigned ${assigned} team(s).${skipped ? ` Skipped ${skipped} where the juror is a member.` : ""}${mailed}${warningText(warnings)}`,
+      message: `Assigned ${assigned} team(s).${skipped ? ` Skipped ${skipped} where the juror is a member.` : ""}${warningText(warnings)}`,
     };
   });
 }
@@ -115,17 +79,7 @@ export async function updateSlot(id: string, _state: FormState, formData: FormDa
     const result = await judging.updateSlot(id, { startsAt, minutes, meetingLink });
     if (!result) return { error: "That slot no longer exists." };
 
-    const mailed = formData.get("notify") === "on" ? await emailTeams([result.slot]) : "";
-    return { message: `Saved.${mailed}${warningText(result.warnings)}` };
-  });
-}
-
-/** Emails a team its slot again. There is no scheduler, so organisers press this when a round is near. */
-export async function remindTeam(id: string) {
-  return asAdmin(refresh, async () => {
-    const slot = await judging.getSlot(id);
-    if (!slot) return { error: "That slot no longer exists." };
-    return { message: (await emailTeams([slot], true)).trim() };
+    return { message: `Saved.${warningText(result.warnings)}` };
   });
 }
 
