@@ -4,7 +4,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { type Scores, weightedTotal } from "@/lib/judging";
 import { formatDay, formatTime } from "@/lib/schedule";
 import { chain, findClashes, type SlotLike } from "@/lib/slots";
-import { getDb } from "./db";
+import { affectedRows, getDb } from "./db";
 import { assignments, jurors, profiles, scores, submissions, teamMembers, teams, user } from "./schema";
 
 // Callers check who is asking (participant, juror or organiser) before using these.
@@ -14,11 +14,54 @@ export async function getSubmission(teamId: string) {
   return row ?? null;
 }
 
-export async function saveSubmission(teamId: string, userId: string, readme: string) {
-  await getDb()
+/** Whether this juror has at least one slot with the team. */
+export async function jurorAssignedTo(jurorEmail: string, teamId: string) {
+  const [row] = await getDb()
+    .select({ id: assignments.id })
+    .from(assignments)
+    .where(and(eq(assignments.jurorEmail, jurorEmail), eq(assignments.teamId, teamId)))
+    .limit(1);
+  return Boolean(row);
+}
+
+/** Every team's submitted links, by team id, for the organisers' export. */
+export async function listSubmissionLinks() {
+  const rows = await getDb()
+    .select({ teamId: submissions.teamId, liveUrl: submissions.liveUrl, repoUrl: submissions.repoUrl })
+    .from(submissions);
+  return new Map(rows.map((r) => [r.teamId, r]));
+}
+
+/** Whether a team has submitted, and when, without loading the README itself (up to 200 KB). */
+export async function getSubmissionStatus(teamId: string) {
+  const [row] = await getDb()
+    .select({ updatedAt: submissions.updatedAt, liveUrl: submissions.liveUrl, repoUrl: submissions.repoUrl })
+    .from(submissions)
+    .where(eq(submissions.teamId, teamId))
+    .limit(1);
+  return row ?? null;
+}
+
+/**
+ * Saves a team's project. With a README it creates or replaces the submission;
+ * without one it updates only the links of the submission already there.
+ * Returns false when there is no README yet and none was given.
+ */
+export async function saveSubmission(teamId: string, userId: string, project: { readme?: string; liveUrl: string; repoUrl: string }) {
+  const { readme, liveUrl, repoUrl } = project;
+  const db = getDb();
+  if (readme === undefined) {
+    const updated = await db
+      .update(submissions)
+      .set({ liveUrl, repoUrl, uploadedBy: userId, updatedAt: new Date() })
+      .where(eq(submissions.teamId, teamId));
+    return affectedRows(updated) > 0;
+  }
+  await db
     .insert(submissions)
-    .values({ teamId, uploadedBy: userId, readme })
-    .onDuplicateKeyUpdate({ set: { uploadedBy: userId, readme, updatedAt: new Date() } });
+    .values({ teamId, uploadedBy: userId, readme, liveUrl, repoUrl })
+    .onDuplicateKeyUpdate({ set: { uploadedBy: userId, readme, liveUrl, repoUrl, updatedAt: new Date() } });
+  return true;
 }
 
 /** A team's judging slots. Jurors on the same call appear as one slot. */

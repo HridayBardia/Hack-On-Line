@@ -1,10 +1,11 @@
 ﻿"use server";
 
 import { revalidatePath } from "next/cache";
-import { EVENT_END } from "@/lib/event";
+import { EVENT_START, submissionsOpen } from "@/lib/event";
 import { README_MAX_BYTES } from "@/lib/judging";
 import { saveSubmission } from "@/lib/server/judging";
-import { type FormState, teamNameSchema } from "@/lib/validation";
+import { publicRepoProblem } from "@/lib/server/review/github";
+import { type FormState, liveUrlSchema, repoUrlSchema, teamNameSchema } from "@/lib/validation";
 import { allow, type Rule } from "@/lib/server/ratelimit";
 import { type CurrentUser, getProfile, getUser } from "@/lib/server/session";
 import * as teamService from "@/lib/server/teams";
@@ -39,23 +40,42 @@ export async function createTeam(_state: FormState, formData: FormData) {
   });
 }
 
-export async function uploadReadme(_state: FormState, formData: FormData) {
+/** The project: README.md, live link and GitHub repo, accepted only between kickoff and code freeze. */
+export async function submitProject(_state: FormState, formData: FormData) {
   return run("form", async (user) => {
-    if (Date.now() >= Date.parse(EVENT_END)) return { error: "Uploads closed at code freeze." };
+    const now = Date.now();
+    if (now < Date.parse(EVENT_START)) return { error: "Submissions open when hacking starts, 27 Feb at 9:00 AM IST." };
+    if (!submissionsOpen(now)) return { error: "Submissions closed at code freeze." };
 
     const team = await teamService.getTeamView(user.id);
     if (!team) return { error: "Create or join a team first." };
 
+    const liveUrl = liveUrlSchema.safeParse(String(formData.get("liveUrl") ?? ""));
+    const repoUrl = repoUrlSchema.safeParse(String(formData.get("repoUrl") ?? ""));
+    const fieldErrors: NonNullable<FormState["fieldErrors"]> = {};
+    if (!liveUrl.success) fieldErrors.liveUrl = [liveUrl.error.issues[0].message];
+    if (!repoUrl.success) fieldErrors.repoUrl = [repoUrl.error.issues[0].message];
+
+    // The README is optional once one is in, so a team can fix only its links
+    let readme: string | undefined;
     const file = formData.get("readme");
-    if (!(file instanceof File) || file.size === 0) return { error: "Choose your README.md file." };
-    if (!/\.(md|markdown)$/i.test(file.name)) return { error: "The file must be a .md file." };
-    if (file.size > README_MAX_BYTES) return { error: `Keep the file under ${README_MAX_BYTES / 1000} KB.` };
+    if (file instanceof File && file.size > 0) {
+      if (!/\.(md|markdown)$/i.test(file.name)) fieldErrors.readme = ["The file must be a .md file."];
+      else if (file.size > README_MAX_BYTES) fieldErrors.readme = [`Keep the file under ${README_MAX_BYTES / 1000} KB.`];
+      else {
+        readme = (await file.text()).trim();
+        if (!readme || readme.includes("\u0000")) fieldErrors.readme = ["That file is empty or is not plain text."];
+      }
+    }
+    if (Object.keys(fieldErrors).length || !liveUrl.success || !repoUrl.success) return { error: "Check the highlighted fields.", fieldErrors };
 
-    const text = (await file.text()).trim();
-    if (!text || text.includes("\u0000")) return { error: "That file is empty or is not plain text." };
+    // Judges must be able to open it, so a private or missing repository is caught now, not at judging
+    const repoProblem = await publicRepoProblem(repoUrl.data);
+    if (repoProblem) return { error: "Check the highlighted fields.", fieldErrors: { repoUrl: [repoProblem] } };
 
-    await saveSubmission(team.id, user.id, text);
-    return { message: "README uploaded. Judges will see this version." };
+    const saved = await saveSubmission(team.id, user.id, { readme, liveUrl: liveUrl.data, repoUrl: repoUrl.data });
+    if (!saved) return { error: "Check the highlighted fields.", fieldErrors: { readme: ["Choose your README.md file."] } };
+    return { message: readme ? "Project submitted. Judges will see this README and these links." : "Links updated." };
   });
 }
 

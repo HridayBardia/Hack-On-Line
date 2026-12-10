@@ -1,7 +1,7 @@
 ﻿import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import { getDb } from "./db";
-import { getSubmission } from "./judging";
+import { getSubmissionStatus } from "./judging";
 import { mentorAssignments, mentors, profiles, teamMembers, teams, user } from "./schema";
 
 // Callers check who is asking (organiser, mentor or participant) before using these.
@@ -89,11 +89,13 @@ export async function mentorTeams(mentorEmail: string) {
     .innerJoin(profiles, eq(profiles.userId, teamMembers.userId))
     .where(inArray(teamMembers.teamId, mine.map((t) => t.id)))
     .orderBy(asc(teamMembers.joinedAt));
-  const submissions = await Promise.all(mine.map((t) => getSubmission(t.id)));
+  const submissions = await Promise.all(mine.map((t) => getSubmissionStatus(t.id)));
 
   return mine.map((team, i) => ({
     ...team,
     members: members.filter((m) => m.teamId === team.id),
     hasReadme: submissions[i] !== null,
+    liveUrl: submissions[i]?.liveUrl ?? null,
+    repoUrl: submissions[i]?.repoUrl ?? null,
   }));
 }

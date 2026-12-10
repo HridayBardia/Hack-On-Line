@@ -19,6 +19,7 @@ const participant: NavItem[] = [
 const organiser: NavItem[] = [
   { href: "/admin", label: "Participants", icon: "people" },
   { href: "/admin/judging", label: "Scoring", icon: "scoring" },
+  { href: "/admin/reviews", label: "Code reviews", icon: "review" },
   { href: "/admin/mentors", label: "Mentors", icon: "mentor" },
   { href: "/admin/announcements", label: "Post news", icon: "news" },
 ];

@@ -9,7 +9,7 @@ import { JoinFromLink } from "@/components/portal/JoinFromLink";
 import { Slot } from "@/components/portal/Slot";
 import { CALENDAR_URL, CONTACT_EMAIL, EVENT_START, teamsOpen, TEAM_MAX } from "@/lib/event";
 import { listAnnouncements } from "@/lib/server/announcements";
-import { getSubmission, teamSlots } from "@/lib/server/judging";
+import { getSubmissionStatus, teamSlots } from "@/lib/server/judging";
 import { mentorOfTeam } from "@/lib/server/mentors";
 import { requireRegistered } from "@/lib/server/session";
 import { siteBase } from "@/lib/server/site";
@@ -22,7 +22,7 @@ export default async function PortalPage({ searchParams }: PageProps<"/portal">)
   const { user, profile } = await requireRegistered("/portal");
   const [query, team, news] = await Promise.all([searchParams, getTeamView(user.id), listAnnouncements(3)]);
   const open = teamsOpen();
-  const [slots, submission, mentor] = team ? await Promise.all([teamSlots(team.id), getSubmission(team.id), mentorOfTeam(team.id)]) : [[], null, null];
+  const [slots, submission, mentor] = team ? await Promise.all([teamSlots(team.id), getSubmissionStatus(team.id), mentorOfTeam(team.id)]) : [[], null, null];
   const linkCode = typeof query.code === "string" ? normalizeTeamCode(query.code) : "";
   // A team comes first: anyone without one is asked to create or join before anything else
   if (!team && !linkCode) redirect(query.notice === "team" ? "/portal/team?notice=team" : "/portal/team");
@@ -38,13 +38,15 @@ export default async function PortalPage({ searchParams }: PageProps<"/portal">)
     : open && seatsLeft > 0
       ? { text: "Send the link or code below to your teammates.", label: "", href: "" }
       : !submission
-        ? { text: started ? "Judges read your README before they meet you." : "Get your README ready before the sprint.", label: "Open your project", href: "/portal/project" }
-        : { text: "Your README is in. Check your judging time.", label: "See judging slots", href: "/portal/judging" };
+        ? started
+          ? { text: "Submit your README, live link and GitHub repo before code freeze, 28 Feb at 9:00 AM IST.", label: "Submit your project", href: "/portal/project" }
+          : { text: "You're all set. Project submissions open when hacking starts, 27 Feb at 9:00 AM IST.", label: "See what to submit", href: "/portal/project" }
+        : { text: "Your project is in. Check your judging time.", label: "See judging slots", href: "/portal/judging" };
 
   const steps = [
     { label: "Registered", detail: "Done", done: true, href: "/portal/profile", icon: UserCheck },
     { label: "Team", detail: team ? `${team.members.length} of ${TEAM_MAX} seats filled` : "Not set up", done: !!team, href: "/portal/team", icon: Users },
-    { label: "README", detail: submission ? "Uploaded" : "Not uploaded", done: !!submission, href: "/portal/project", icon: FileText },
+    { label: "Project", detail: submission ? "Submitted" : started ? "Not submitted" : "Opens 27 Feb, 9:00 AM", done: !!submission, href: "/portal/project", icon: FileText },
     { label: "Judging", detail: slots.length ? "Time set" : "Waiting for a time", done: slots.length > 0, href: "/portal/judging", icon: Video },
     { label: "Awards", detail: "28 Feb, 6:30 PM", done: false, href: "/portal", icon: Trophy },
   ];

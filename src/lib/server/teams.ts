@@ -5,7 +5,7 @@ import { alias } from "drizzle-orm/mysql-core";
 import { teamsOpen, TEAM_MAX } from "@/lib/event";
 import { normalizeTeamCode } from "@/lib/validation";
 import { affectedRows, getDb, isDuplicateError, type Db } from "./db";
-import { assignments, mentorAssignments, profiles, scores, submissions, teamMembers, teams, user } from "./schema";
+import { assignments, codeReviews, mentorAssignments, profiles, scores, submissions, teamMembers, teams, user } from "./schema";
 
 /** An error whose message is safe to show to the participant. */
 export class TeamError extends Error {}
@@ -122,6 +122,7 @@ async function unseat(teamId: string, userId: string) {
       if (slots.length) await tx.delete(scores).where(inArray(scores.assignmentId, slots.map((s) => s.id)));
       await tx.delete(assignments).where(eq(assignments.teamId, teamId));
       await tx.delete(submissions).where(eq(submissions.teamId, teamId));
+      await tx.delete(codeReviews).where(eq(codeReviews.teamId, teamId));
       await tx.delete(mentorAssignments).where(eq(mentorAssignments.teamId, teamId));
       await tx.delete(teams).where(eq(teams.id, teamId));
       return;

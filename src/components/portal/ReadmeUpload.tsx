@@ -1,15 +1,26 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Clock, Copy } from "lucide-react";
 import { useState } from "react";
-import { uploadReadme } from "@/app/portal/actions";
-import { FileDrop, FormMessage, SubmitButton, useFormAction } from "@/components/ui/form";
+import { submitProject } from "@/app/portal/actions";
+import { FileDrop, FormMessage, Input, SubmitButton, useFormAction } from "@/components/ui/form";
 import { README_PROMPT } from "@/lib/judging";
 import { Panel } from "./AppShell";
+import { SubmissionGuide } from "./SubmissionGuide";
 
-export function ReadmeUpload({ uploaded, open }: { uploaded: boolean; open: boolean }) {
-  const { state, pending, formProps } = useFormAction(uploadReadme);
+type Props = {
+  /** Whether a README is already in, so the file becomes optional */
+  uploaded: boolean;
+  /** "before" kickoff, "open" while hacking, "closed" after code freeze */
+  window: "before" | "open" | "closed";
+  liveUrl?: string | null;
+  repoUrl?: string | null;
+};
+
+export function ReadmeUpload({ uploaded, window: phase, liveUrl, repoUrl }: Props) {
+  const { state, pending, formProps } = useFormAction(submitProject);
   const [copied, setCopied] = useState(false);
+  const error = (name: string) => state.fieldErrors?.[name]?.[0];
 
   const copy = async () => {
     try {
@@ -22,6 +33,8 @@ export function ReadmeUpload({ uploaded, open }: { uploaded: boolean; open: bool
   };
 
   return (
+    <>
+    {phase !== "closed" && <SubmissionGuide />}
     <div className="grid items-start gap-5 xl:grid-cols-2">
       <Panel title="1. Copy this prompt">
         <p className="-mt-3 mb-4 text-sm text-text-muted">Paste it into your AI coding assistant inside your project, then check what it writes.</p>
@@ -39,18 +52,55 @@ export function ReadmeUpload({ uploaded, open }: { uploaded: boolean; open: bool
         </div>
       </Panel>
 
-      <Panel title="2. Upload your README.md" tone={open ? "go" : undefined}>
-        {open ? (
-          <form {...formProps}>
-            <p className="-mt-3 mb-4 text-sm text-text-muted">Uploading again replaces the earlier file.</p>
-            <FileDrop id="readme" name="readme" aria-label="README.md file" prompt="README.md" accept=".md,.markdown,text/markdown" required />
-            <FormMessage state={state} className="mt-3" />
-            <SubmitButton pending={pending} className="mt-4 w-full">{uploaded ? "Replace README" : "Upload README"}</SubmitButton>
+      <Panel title="2. Submit your project" tone={phase === "open" ? "go" : undefined}>
+        {phase === "open" ? (
+          <form {...formProps} className="space-y-4">
+            <p className="-mt-3 text-sm text-text-muted">All three are required. Submitting again replaces what you sent before.</p>
+            <Input
+              label="Live link"
+              name="liveUrl"
+              type="url"
+              inputMode="url"
+              required
+              maxLength={500}
+              placeholder="https://your-app.vercel.app"
+              defaultValue={liveUrl ?? ""}
+              error={error("liveUrl")}
+              hint="Your public deployment. Localhost links are not accepted."
+            />
+            <Input
+              label="GitHub repository"
+              name="repoUrl"
+              required
+              maxLength={300}
+              placeholder="https://github.com/team/project"
+              defaultValue={repoUrl ?? ""}
+              error={error("repoUrl")}
+              hint="Must be public. Paste the main link, like https://github.com/your-team/your-project. We check it opens when you submit."
+            />
+            <div>
+              <p className="mb-1.5 text-sm font-medium text-foreground">
+                README.md {uploaded && <span className="font-normal text-text-muted">(already uploaded; add a file only to replace it)</span>}
+              </p>
+              <FileDrop id="readme" name="readme" aria-label="README.md file" prompt="README.md" accept=".md,.markdown,text/markdown" required={!uploaded} />
+              {error("readme") && <p className="mt-1.5 text-sm text-danger-soft">{error("readme")}</p>}
+            </div>
+            <FormMessage state={state} />
+            <SubmitButton pending={pending} className="w-full">{uploaded ? "Update submission" : "Submit project"}</SubmitButton>
           </form>
+        ) : phase === "before" ? (
+          <div className="flex gap-3 text-text-muted">
+            <Clock className="mt-0.5 size-5 shrink-0 text-brand-cyan" aria-hidden="true" />
+            <p>
+              Submissions open when hacking starts, <strong className="text-foreground">27 Feb at 9:00 AM IST</strong>, and close at code freeze,{" "}
+              <strong className="text-foreground">28 Feb at 9:00 AM IST</strong>. You will submit your README.md, your live link and your GitHub repository here.
+            </p>
+          </div>
         ) : (
-          <p className="text-text-muted">Uploads closed at code freeze.</p>
+          <p className="text-text-muted">Submissions closed at code freeze.</p>
         )}
       </Panel>
     </div>
+    </>
   );
 }

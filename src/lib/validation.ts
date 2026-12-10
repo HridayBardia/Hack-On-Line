@@ -27,6 +27,31 @@ export function safeNext(value: unknown, fallback = "/portal"): string {
   return typeof value === "string" && /^\/(?![/\\])[\w\-./]*(\?[\w\-=&%]*)?$/.test(value) ? value : fallback;
 }
 
+/** A live, public deployment: http(s) only, and never a local or private address */
+export const liveUrlSchema = z
+  .string()
+  .trim()
+  .min(1, "Add the link where your project is live.")
+  .max(500, "Keep the link under 500 characters.")
+  .transform((v) => (/^https?:\/\//i.test(v) ? v : `https://${v}`))
+  .refine((v) => {
+    try {
+      const { protocol, hostname } = new URL(v);
+      const local = /^(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?$)/i.test(hostname) || hostname.endsWith(".local");
+      return (protocol === "https:" || protocol === "http:") && hostname.includes(".") && !local;
+    } catch {
+      return false;
+    }
+  }, "Enter a public link, like https://your-app.vercel.app. Localhost links are not accepted.");
+
+/** A GitHub repository, stored as https://github.com/owner/repo */
+export const repoUrlSchema = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, ""))
+  .refine((v) => /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/.test(v), "Enter your GitHub repository link, like https://github.com/team/project.")
+  .transform((v) => `https://github.com/${v}`);
+
 const optionalText = (max: number) =>
   z
     .string()

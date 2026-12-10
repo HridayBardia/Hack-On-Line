@@ -1,6 +1,7 @@
 import { Video } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHeader, Panel } from "@/components/portal/AppShell";
+import { ProjectLinks } from "@/components/portal/ProjectLinks";
 import { CONTACT_EMAIL } from "@/lib/event";
 import { getMentor, mentorTeams } from "@/lib/server/mentors";
 import { requireUser } from "@/lib/server/session";
@@ -50,8 +51,13 @@ export default async function MentorPage() {
           <li key={team.id}>
             <Panel title={team.name} aside={<span className="font-mono text-sm text-brand-cyan">{team.code}</span>}>
               <p className={`text-sm ${team.hasReadme ? "text-brand-green" : "text-text-muted"}`}>
-                {team.hasReadme ? "README uploaded" : "No README yet"}
+                {team.hasReadme ? "Project submitted" : "Not submitted yet"}
               </p>
+              {team.hasReadme && (
+                <div className="mt-3">
+                  <ProjectLinks liveUrl={team.liveUrl} repoUrl={team.repoUrl} />
+                </div>
+              )}
               <ul className="mt-3 divide-y divide-white/10 text-sm">
                 {team.members.map((m, i) => (
                   <li key={i} className="py-2 text-text-muted">

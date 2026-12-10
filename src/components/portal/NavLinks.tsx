@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { ClipboardList, FileText, Gavel, GraduationCap, House, Megaphone, UserRound, Users, UsersRound, Video } from "lucide-react";
+import { ClipboardList, FileText, Gavel, GraduationCap, House, Megaphone, ScanSearch, UserRound, Users, UsersRound, Video } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,7 +8,7 @@ import { useState } from "react";
 import { RollText } from "@/components/fx/RollText";
 import { cn } from "@/lib/utils";
 
-const icons = { home: House, team: Users, project: FileText, judging: Video, profile: UserRound, people: UsersRound, scoring: ClipboardList, jury: Gavel, news: Megaphone, mentor: GraduationCap };
+const icons = { home: House, team: Users, project: FileText, judging: Video, profile: UserRound, people: UsersRound, scoring: ClipboardList, jury: Gavel, news: Megaphone, mentor: GraduationCap, review: ScanSearch };
 
 export type NavItem = { href: string; label: string; icon: keyof typeof icons };
 

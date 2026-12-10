@@ -17,6 +17,9 @@ export const TEAM_MAX = 5;
 /** New registrations close at REGISTRATION_END */
 export const registrationOpen = (now = Date.now()) => now < Date.parse(REGISTRATION_END);
 
+/** Projects (README, live link, repo) can be submitted only while hacking: from kickoff to code freeze */
+export const submissionsOpen = (now = Date.now()) => now >= Date.parse(EVENT_START) && now < Date.parse(EVENT_END);
+
 /** People already registered can still form and change teams until hacking starts */
 export const teamsOpen = (now = Date.now()) => now < Date.parse(EVENT_START);
 

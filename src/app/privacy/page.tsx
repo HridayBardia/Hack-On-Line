@@ -26,6 +26,9 @@ export default function PrivacyPage() {
       <h2>Who can see it</h2>
       <p>The organisers. Your teammates can see your name and email address. Judges assigned to your team can see your name, your college and the README your team uploads. Mentors assigned to your team can see your name and college. The services that host the site and store the data process it for us.</p>
 
+      <h2>Your project&apos;s code</h2>
+      <p>The GitHub repository you submit must be public. To help the judges, we check it with automated tools: our own checks look for committed passwords and keys and for commits made outside the hackathon, and an AI service (through OpenRouter) summarises the code and its quality. Anything that looks like a password or key is removed before code is sent to the AI service. The results are seen only by the organisers and the judges assigned to your team, and they are a guide for the judges, not a score.</p>
+
       <h2>Cookies</h2>
       <p>Signing in sets a cookie that keeps you logged in.</p>
 

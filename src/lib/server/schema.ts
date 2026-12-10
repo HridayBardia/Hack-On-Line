@@ -113,7 +113,29 @@ export const teamMembers = mysqlTable(
 export const submissions = mysqlTable("submissions", {
   teamId: id("team_id").primaryKey(),
   readme: mediumtext("readme").notNull(),
+  /** The team's public deployment; required from the form, nullable for rows saved before it existed */
+  liveUrl: varchar("live_url", { length: 500 }),
+  /** https://github.com/owner/repo */
+  repoUrl: varchar("repo_url", { length: 500 }),
   uploadedBy: id("uploaded_by").notNull(),
+  updatedAt: updatedAt(),
+});
+
+/**
+ * The automatic code review of a team's repository, for organisers and jurors only.
+ * One per team; running it again replaces it. `report` holds the checks and the AI review.
+ */
+export const codeReviews = mysqlTable("code_reviews", {
+  teamId: id("team_id").primaryKey(),
+  /** running, done or failed */
+  status: varchar("status", { length: 16 }).notNull(),
+  repoUrl: varchar("repo_url", { length: 500 }).notNull(),
+  commitSha: varchar("commit_sha", { length: 64 }),
+  report: json("report"),
+  model: varchar("model", { length: 120 }),
+  error: text("error"),
+  requestedBy: varchar("requested_by", { length: 255 }).notNull(),
+  createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
 

@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, Panel } from "@/components/portal/AppShell";
 import { Markdown } from "@/components/portal/Markdown";
+import { ProjectLinks } from "@/components/portal/ProjectLinks";
 import { ReadmeUpload } from "@/components/portal/ReadmeUpload";
-import { EVENT_END } from "@/lib/event";
+import { EVENT_START, submissionsOpen } from "@/lib/event";
 import { formatDay, formatTime } from "@/lib/schedule";
 import { getSubmission } from "@/lib/server/judging";
 import { requireRegistered } from "@/lib/server/session";
 import { getTeamView } from "@/lib/server/teams";
 
-export const metadata: Metadata = { title: "Your project | Hack On-Line 2027", description: "Upload your team's README.md before code freeze.", robots: { index: false } };
+export const metadata: Metadata = { title: "Your project | Hack On-Line 2027", description: "Submit your team's README.md, live link and GitHub repository during the hackathon.", robots: { index: false } };
 
 // The sections the prompt asks for, matched loosely against the README's headings
 const SECTIONS = [
@@ -29,6 +30,8 @@ export default async function ProjectPage() {
   const team = await getTeamView(user.id);
   const submission = team ? await getSubmission(team.id) : null;
   const uploadedAt = submission?.updatedAt.getTime();
+  const now = new Date().getTime();
+  const phase = submissionsOpen(now) ? "open" : now < Date.parse(EVENT_START) ? "before" : "closed";
 
   const headings = submission?.readme.split("\n").filter((line) => /^#{1,4}\s/.test(line)) ?? [];
   const checks = SECTIONS.map((s) => ({ ...s, found: headings.some((h) => s.match.test(h)) }));
@@ -37,7 +40,7 @@ export default async function ProjectPage() {
   return (
     <>
       <PageHeader title="Your project">
-        Judges read your README.md before they meet you. One per team, open until code freeze on 28 Feb, 9:00 AM IST.
+        Submit your README.md, live link and GitHub repository. One submission per team, open from kickoff (27 Feb, 9:00 AM IST) until code freeze (28 Feb, 9:00 AM IST).
       </PageHeader>
 
       {!team ? (
@@ -47,7 +50,7 @@ export default async function ProjectPage() {
         </Panel>
       ) : (
         <>
-          <ReadmeUpload uploaded={!!submission} open={new Date().getTime() < Date.parse(EVENT_END)} />
+          <ReadmeUpload uploaded={!!submission} window={phase} liveUrl={submission?.liveUrl} repoUrl={submission?.repoUrl} />
           {submission && uploadedAt && (
             <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_19rem]">
               <Panel
@@ -55,10 +58,13 @@ export default async function ProjectPage() {
                 aside={
                   <span className="flex items-center gap-2 text-sm text-brand-green">
                     <CircleCheck className="size-4 shrink-0" aria-hidden="true" />
-                    Uploaded {formatDay(uploadedAt)}, {formatTime(uploadedAt)} IST
+                    Submitted {formatDay(uploadedAt)}, {formatTime(uploadedAt)} IST
                   </span>
                 }
               >
+                <div className="mb-5">
+                  <ProjectLinks liveUrl={submission.liveUrl} repoUrl={submission.repoUrl} />
+                </div>
                 <div tabIndex={0} className="max-h-[32rem] overflow-y-auto pr-2">
                   <Markdown>{submission.readme}</Markdown>
                 </div>
