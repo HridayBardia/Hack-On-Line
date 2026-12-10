@@ -77,52 +77,93 @@ export function useScrollScenes(ready: boolean) {
     let scenes: HTMLElement[] = [];
     const headings = new Map<HTMLElement, { split: SplitText; tween: gsap.core.Timeline }>();
 
+    // Measuring an element forces the browser to lay out the page, so sizes are kept
+    // between frames and only measured again after the layout changes. Elements inside a
+    // pinned (sticky) view move while scrolling, so their position is read every frame.
+    type Box = { top: number; height: number; enter: number; leave: number; live: boolean };
+    const boxes = new Map<HTMLElement, Box>();
+    let pageHeight = 0;
+    let measuredFor = -1;
+    let dirty = true;
+
+    const measure = (viewport: number) => {
+      boxes.clear();
+      pageHeight = document.documentElement.scrollHeight;
+      const box = (element: HTMLElement, leave: number) =>
+        boxes.set(element, {
+          top: pageTop(element),
+          height: element.offsetHeight,
+          enter: enterDistance(element, 0.24, viewport),
+          leave: leaveDistance(element, leave),
+          live: element.closest(".pin-view") !== null,
+        });
+      for (const element of scenes) box(element, viewport * (element.dataset.scroll === "depth" ? 0.5 : 0.24));
+      headings.forEach((_, heading) => box(heading, viewport * 0.16));
+      measuredFor = viewport;
+      dirty = false;
+    };
+
     const update = () => {
       frame = 0;
       const viewport = window.innerHeight;
+      if (dirty || measuredFor !== viewport) measure(viewport);
       const scroll = window.scrollY;
-      const remaining = document.documentElement.scrollHeight - viewport - scroll;
+      const remaining = pageHeight - viewport - scroll;
+      const topOf = (element: HTMLElement, box: Box) => (box.live ? pageTop(element) : box.top);
 
       // 0 to 1 as an element comes up from the bottom edge. Near the end of the page
       // it can't rise any further, so the last stretch of scrolling completes it.
       const entered = (top: number, distance: number) =>
         Math.max(clamp((viewport - (top - scroll)) / (viewport * distance)), clamp(1 - remaining / (viewport * distance)));
 
+      // Read everything first, then write, so the browser lays out the page once per frame
+      const writes: [HTMLElement, string, string][] = [];
       for (const element of scenes) {
         const scene = SCENES[element.dataset.scroll ?? ""];
-        if (!scene) continue;
-        const top = pageTop(element);
-        const bottom = top + element.offsetHeight - scroll;
+        const box = boxes.get(element);
+        if (!scene || !box) continue;
+        const top = topOf(element, box);
+        const bottom = top + box.height - scroll;
         // Keyboard users must always see what they have focused
         const focused = element.contains(document.activeElement) && document.activeElement?.matches(":focus-visible");
 
-        const waiting = !scene.enter || focused ? 0 : Math.pow(1 - entered(top, enterDistance(element, 0.24, viewport)), 2);
-        const leaveFrom = leaveDistance(element, viewport * (element.dataset.scroll === "depth" ? 0.5 : 0.24));
-        const gone = focused ? 0 : clamp((leaveFrom - bottom) / leaveFrom);
+        const waiting = !scene.enter || focused ? 0 : Math.pow(1 - entered(top, box.enter), 2);
+        const gone = focused ? 0 : clamp((box.leave - bottom) / box.leave);
 
         if (waiting < 0.002 && gone < 0.002) {
-          element.style.transform = "";
-          element.style.opacity = "";
+          writes.push([element, "", ""]);
           continue;
         }
         const mix = (key: keyof Pose) => (scene.enter?.[key] ?? 0) * waiting + (scene.exit[key] ?? 0) * gone;
         // whole pixels keep text crisp
         const shift = `translate3d(0, ${Math.round(mix("y"))}px, 0)`;
-        element.style.transform =
+        const transform =
           element.dataset.scroll === "stage" ? `perspective(1100px) ${shift} rotateX(${mix("rx")}deg) scale(${1 + mix("scale")})` : shift;
-        element.style.opacity = String(clamp(1 - waiting) * (1 - 0.85 * gone));
+        writes.push([element, transform, String(clamp(1 - waiting) * (1 - 0.85 * gone))]);
       }
 
+      const progress: [gsap.core.Timeline, number][] = [];
       headings.forEach(({ tween }, heading) => {
-        const top = pageTop(heading);
-        const bottom = top + heading.offsetHeight - scroll;
-        const leaving = clamp(bottom / leaveDistance(heading, viewport * 0.16));
-        tween.progress(Math.min(entered(top, enterDistance(heading, 0.24, viewport)), leaving));
+        const box = boxes.get(heading);
+        if (!box) return;
+        const top = topOf(heading, box);
+        const bottom = top + box.height - scroll;
+        progress.push([tween, Math.min(entered(top, box.enter), clamp(bottom / box.leave))]);
       });
+
+      for (const [element, transform, opacity] of writes) {
+        if (element.style.transform !== transform) element.style.transform = transform;
+        if (element.style.opacity !== opacity) element.style.opacity = opacity;
+      }
+      for (const [tween, value] of progress) tween.progress(value);
     };
 
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const remeasure = () => {
+      dirty = true;
+      schedule();
     };
 
     // Picks up sections that load later
@@ -139,17 +180,17 @@ export function useScrollScenes(ready: boolean) {
           .fromTo(heading, { y: 28 }, { y: 0, ease: "power2.out", duration: 1 }, 0);
         headings.set(heading, { split, tween });
       });
-      schedule();
+      remeasure();
     };
 
     collect();
     const mutations = new MutationObserver(collect);
     mutations.observe(root, { childList: true, subtree: true });
     // Opening a track changes the height of everything below it
-    const resizes = new ResizeObserver(schedule);
+    const resizes = new ResizeObserver(remeasure);
     resizes.observe(root);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("resize", remeasure, { passive: true });
     root.addEventListener("focusin", schedule);
 
     return () => {
@@ -157,7 +198,7 @@ export function useScrollScenes(ready: boolean) {
       mutations.disconnect();
       resizes.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", remeasure);
       root.removeEventListener("focusin", schedule);
       scenes.forEach((element) => {
         element.style.transform = "";

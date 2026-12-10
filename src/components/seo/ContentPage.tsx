@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AccountLink } from "@/components/common/AccountLink";
 import { CALENDAR_URL } from "@/lib/event";
 
 /** Layout for the text pages. No scripts of its own, so they load fast. */
@@ -13,9 +14,7 @@ export function ContentPage({ crumb, parent, title, intro, updated, children }: 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.webp" alt="Hack On-Line 2027" width={700} height={475} className="h-10 w-auto" />
         </Link>
-        <Link href="/login" className="btn btn-primary">
-          Register / Log in
-        </Link>
+        <AccountLink className="btn btn-primary" />
       </header>
 
       <main className="py-8">

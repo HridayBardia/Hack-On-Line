@@ -7,6 +7,7 @@ import { SplitText } from "gsap/SplitText";
 import { Calendar } from "lucide-react";
 import { Countdown } from "../Countdown";
 import { CALENDAR_URL } from "@/lib/event";
+import { useSignedIn } from "@/hooks/useSignedIn";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText);
@@ -15,6 +16,7 @@ if (typeof window !== "undefined") {
 const facts = [
   { label: "Entry", value: "Free" },
   { label: "Prize pool", value: "Up to ₹15,000" },
+  { label: "Register by", value: "30 Jan 2027" },
   { label: "Team size", value: "1–5" },
   { label: "Problem tracks", value: "5" },
 ];
@@ -24,6 +26,7 @@ const rotatingPhrases = ["5 problem tracks.", "Free to enter.", "Prizes up to �
 /** `ready` turns true when the intro screen starts to close. */
 export function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
+  const signedIn = useSignedIn();
 
   useEffect(() => {
     if (!ready || !ref.current) return;
@@ -118,8 +121,8 @@ export function Hero({ ready }: { ready: boolean }) {
           </p>
 
           <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/login" className="btn btn-primary">
-              Register now
+            <Link href={signedIn ? "/portal" : "/login"} className="btn btn-primary">
+              {signedIn ? "Go to portal" : "Register now"}
             </Link>
             <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <Calendar className="size-4" aria-hidden="true" />
@@ -130,8 +133,14 @@ export function Hero({ ready }: { ready: boolean }) {
             </a>
           </div>
           <p data-hero-fade className="mt-3 text-sm text-text-muted">
-            Already registered?{" "}
-            <Link href="/login" className="text-brand-cyan underline underline-offset-4">Log in to your portal</Link>
+            {signedIn ? (
+              "You're signed in. Your team, project and judging times are in the portal."
+            ) : (
+              <>
+                Already registered?{" "}
+                <Link href="/login" className="text-brand-cyan underline underline-offset-4">Log in to your portal</Link>
+              </>
+            )}
           </p>
         </div>
 

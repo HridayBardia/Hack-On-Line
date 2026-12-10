@@ -48,8 +48,10 @@ export async function listParticipants({ search = "", page = 1, all = false } = 
       studyYear: profiles.studyYear,
       gradYear: profiles.gradYear,
       github: profiles.github,
+      teamId: teams.id,
       team: teams.name,
       teamCode: teams.code,
+      teamLeaderId: teams.leaderId,
       onUnstop: unstopRecords.email,
       registeredAt: profiles.createdAt,
     })
@@ -62,6 +64,30 @@ export async function listParticipants({ search = "", page = 1, all = false } = 
     .orderBy(desc(profiles.createdAt));
 
   return all ? query : query.limit(PAGE_SIZE + 1).offset((page - 1) * PAGE_SIZE);
+}
+
+export type Participant = Awaited<ReturnType<typeof listParticipants>>[number];
+
+/** Registered participants grouped by team, largest teams first; people without a team come last. */
+export async function listByTeam(search = "") {
+  const rows = await listParticipants({ search, all: true });
+  const groups = new Map<string, { id: string; name: string; code: string; leaderId: string; members: Participant[] }>();
+  const noTeam: Participant[] = [];
+  for (const row of rows) {
+    if (!row.teamId || !row.team || !row.teamCode || !row.teamLeaderId) {
+      noTeam.push(row);
+      continue;
+    }
+    const group = groups.get(row.teamId) ?? { id: row.teamId, name: row.team, code: row.teamCode, leaderId: row.teamLeaderId, members: [] };
+    group.members.push(row);
+    groups.set(row.teamId, group);
+  }
+  const teamList = [...groups.values()].sort((a, b) => b.members.length - a.members.length || a.name.localeCompare(b.name));
+  // The leader first, then everyone else by name
+  for (const team of teamList) {
+    team.members.sort((a, b) => Number(b.userId === team.leaderId) - Number(a.userId === team.leaderId) || a.name.localeCompare(b.name));
+  }
+  return { teams: teamList, noTeam };
 }
 
 /** Imported from Unstop but not yet registered on this site. */

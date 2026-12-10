@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const COUNT_MS = 1600;
-const WELCOME_MS = 450;
-const EXIT_MS = 750;
+// Kept short: the page is ready long before this finishes, so a long intro only feels slow
+const COUNT_MS = 800;
+const WELCOME_MS = 250;
+const EXIT_MS = 500;
+const SEEN_KEY = "hol-intro-seen";
 
 const words = ["Hack On-Line 2027", "24-hour virtual hackathon", "5 problem tracks", "Free entry", "Prizes up to ₹15,000"];
 
@@ -35,7 +37,13 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
     };
     skipRef.current = exit;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Played once per visit: coming back to the home page goes straight to it
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {}
+    const reduced = seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
     const count = (now: number) => {
       const t = Math.min(1, (now - start) / COUNT_MS);

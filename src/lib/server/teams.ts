@@ -1,7 +1,8 @@
 ﻿import "server-only";
 import { randomInt, randomUUID } from "node:crypto";
 import { and, asc, eq, inArray, lt, sql } from "drizzle-orm";
-import { registrationOpen, TEAM_MAX } from "@/lib/event";
+import { alias } from "drizzle-orm/mysql-core";
+import { teamsOpen, TEAM_MAX } from "@/lib/event";
 import { normalizeTeamCode } from "@/lib/validation";
 import { affectedRows, getDb, isDuplicateError, type Db } from "./db";
 import { assignments, mentorAssignments, profiles, scores, submissions, teamMembers, teams, user } from "./schema";
@@ -17,7 +18,7 @@ const newCode = () => `HOL-${Array.from({ length: 6 }, () => CODE_ALPHABET[rando
 const alreadyInTeam = () => new TeamError("You are already in a team. Leave it first to join another.");
 
 function assertOpen() {
-  if (!registrationOpen()) throw new TeamError("Teams are locked because the hackathon has started.");
+  if (!teamsOpen()) throw new TeamError("Teams are locked because the hackathon has started.");
 }
 
 async function membershipOf(userId: string) {
@@ -51,16 +52,19 @@ async function seat(tx: Tx, teamId: string, userId: string) {
 
 // Allowed after the start too: a solo participant needs a team to submit and be judged,
 // and nobody else can join it once teams are locked.
-export async function createTeam(userId: string, name: string, unstopRef?: string) {
-  const db = getDb();
-  if (await membershipOf(userId)) throw alreadyInTeam();
-
-  const [taken] = await db
+export async function teamNameTaken(name: string) {
+  const [taken] = await getDb()
     .select({ id: teams.id })
     .from(teams)
     .where(sql`lower(${teams.name}) = ${name.toLowerCase()}`)
     .limit(1);
-  if (taken) throw new TeamError("That team name is taken. Try another.");
+  return Boolean(taken);
+}
+
+export async function createTeam(userId: string, name: string, unstopRef?: string) {
+  const db = getDb();
+  if (await membershipOf(userId)) throw alreadyInTeam();
+  if (await teamNameTaken(name)) throw new TeamError("That team name is taken. Try another.");
 
   const teamId = randomUUID();
   // Retried only if the random code happens to exist already
@@ -154,27 +158,34 @@ export async function resetCode(leaderId: string) {
 }
 
 export async function getTeamView(userId: string) {
-  const db = getDb();
-  const membership = await membershipOf(userId);
-  if (!membership) return null;
+  // One query: my membership row finds the team, then every member of that team
+  const mine = alias(teamMembers, "mine");
+  const rows = await getDb()
+    .select({
+      id: teams.id,
+      name: teams.name,
+      code: teams.code,
+      leaderId: teams.leaderId,
+      memberId: teamMembers.userId,
+      memberName: profiles.fullName,
+      email: user.email,
+    })
+    .from(mine)
+    .innerJoin(teams, eq(teams.id, mine.teamId))
+    .innerJoin(teamMembers, eq(teamMembers.teamId, mine.teamId))
+    .innerJoin(user, eq(user.id, teamMembers.userId))
+    .leftJoin(profiles, eq(profiles.userId, teamMembers.userId))
+    .where(eq(mine.userId, userId))
+    .orderBy(asc(teamMembers.joinedAt));
+  if (rows.length === 0) return null;
 
-  const [[team], members] = await Promise.all([
-    db.select().from(teams).where(eq(teams.id, membership.teamId)).limit(1),
-    db
-      .select({ userId: teamMembers.userId, name: profiles.fullName, email: user.email })
-      .from(teamMembers)
-      .innerJoin(user, eq(user.id, teamMembers.userId))
-      .leftJoin(profiles, eq(profiles.userId, teamMembers.userId))
-      .where(eq(teamMembers.teamId, membership.teamId))
-      .orderBy(asc(teamMembers.joinedAt)),
-  ]);
-
+  const [team] = rows;
   return {
     id: team.id,
     name: team.name,
     code: team.code,
     leaderId: team.leaderId,
-    members: members.map((m) => ({ ...m, name: m.name ?? m.email })),
+    members: rows.map((m) => ({ userId: m.memberId, name: m.memberName ?? m.email, email: m.email })),
   };
 }
 

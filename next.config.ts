@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 // Runs on Vercel. The public pages are prerendered; login, portal and admin run on the server.
+// Server code runs in Singapore (vercel.json "regions"), next to the TiDB database, so each query is a short trip.
 // Security headers are in vercel.json.
 const nextConfig: NextConfig = {
   experimental: {

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { Panel } from "@/components/portal/AppShell";
 import { AuthShell, BrandLogo } from "@/components/portal/AuthShell";
 import { ProfileForm } from "@/components/portal/ProfileForm";
-import { CONTACT_EMAIL, registrationOpen } from "@/lib/event";
+import { CONTACT_EMAIL, REGISTRATION_DEADLINE_TEXT, registrationOpen, teamsOpen } from "@/lib/event";
 import { getDb } from "@/lib/server/db";
 import { getJuror } from "@/lib/server/judging";
 import { unstopRecords } from "@/lib/server/schema";
@@ -49,13 +49,14 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
 
   return (
     <AuthShell signedIn>
-      {registrationOpen() ? (
+      {registrationOpen() || (imported && teamsOpen()) ? (
         <ProfileForm
           mode="register"
           intro={intro}
           email={user.email}
           next={next}
           teamCode={code}
+          unstopTeam={code ? null : imported?.teamName}
           values={{
             fullName: imported?.name ?? user.name,
             phone: imported?.phone ?? "",
@@ -65,7 +66,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
       ) : (
         <Panel className="mx-auto max-w-lg">
           {intro}
-          <p className="mt-5 text-text-muted">Registration has closed. Questions? Write to {CONTACT_EMAIL}.</p>
+          <p className="mt-5 text-text-muted">Registration closed on {REGISTRATION_DEADLINE_TEXT}. Questions? Write to {CONTACT_EMAIL}.</p>
         </Panel>
       )}
     </AuthShell>

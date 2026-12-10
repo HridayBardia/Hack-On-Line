@@ -24,14 +24,14 @@ export const FAQS: FaqItem[] = [
     id: "faq-upcoming",
     question: "Which upcoming hackathon can I register for in 2027?",
     answer:
-      "Hack On-Line 2027 is an upcoming free online hackathon on February 27–28, 2027, with registration open now until hacking starts at 9:00 AM IST on February 27. It is open to students, professionals and independent developers, solo or in teams of up to 5.",
+      "Hack On-Line 2027 is an upcoming free online hackathon on February 27–28, 2027, with registration open now until January 30, 2027 (11:59 PM IST). It is open to students, professionals and independent developers, solo or in teams of up to 5.",
     category: "UPCOMING",
   },
   {
     id: "faq-register",
     question: "How do I register for Hack On-Line 2027?",
     answer:
-      "Register free on this website by signing in with Google and filling in one short form, or register on Unstop. In the participant portal you can create a team, copy its team code or join link and send it to teammates. Registration and team changes close when hacking starts.",
+      "Register free on this website by signing in with Google and filling in one short form, or register on Unstop. In the participant portal you can create a team, copy its team code or join link and send it to teammates. Registration closes on January 30, 2027 at 11:59 PM IST. Registered participants can still form and change teams until hacking starts.",
     category: "REGISTRATION",
   },
   {
@@ -94,8 +94,15 @@ export const FAQS: FaqItem[] = [
     id: "faq-solo",
     question: "Can I participate alone, without a team?",
     answer:
-      "Yes. Solo participants are welcome. If you want teammates later, you can create a team or join one with its team code until hacking starts.",
+      "Yes. Solo participants are welcome. If you want teammates later, you can create a team or join one with its team code until hacking starts. Your teammates must also register by January 30, 2027.",
     category: "TEAMS",
+  },
+  {
+    id: "faq-deadline",
+    question: "What is the last date to register for Hack On-Line 2027?",
+    answer:
+      "The last date to register is January 30, 2027, at 11:59 PM IST. Registration is free, on this website or on Unstop. After that, registered participants can still form and change teams until hacking starts at 9:00 AM IST on February 27, 2027.",
+    category: "DEADLINE",
   },
   {
     id: "faq-online",

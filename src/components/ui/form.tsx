@@ -2,6 +2,7 @@
 
 import { FileUp } from "lucide-react";
 import { type ComponentProps, type FormEvent, type ReactNode, startTransition, useActionState, useId, useState } from "react";
+import { PacmanLoader } from "@/components/common/PacmanLoader";
 import type { FormState } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
@@ -107,7 +108,7 @@ export function SubmitButton({ pending, className, children, variant = "primary"
       disabled={pending || props.disabled}
       className={cn("btn disabled:cursor-wait disabled:opacity-60", variant === "primary" ? "btn-primary" : "btn-secondary", className)}
     >
-      {pending ? "Please wait…" : children}
+      {pending ? <PacmanLoader label="Please wait" size="sm" className="pacman-inline" /> : children}
     </button>
   );
 }

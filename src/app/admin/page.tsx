@@ -4,7 +4,8 @@ import Link from "next/link";
 import { PageHeader, Panel } from "@/components/portal/AppShell";
 import { Avatar } from "@/components/portal/Avatar";
 import { ImportForm } from "@/components/portal/ImportForm";
-import { getCounts, listParticipants, listUnclaimed, PAGE_SIZE } from "@/lib/server/admin";
+import { getCounts, listByTeam, listParticipants, listUnclaimed, PAGE_SIZE, type Participant } from "@/lib/server/admin";
+import { TEAM_MAX } from "@/lib/event";
 import { requireAdmin } from "@/lib/server/session";
 
 export const metadata: Metadata = { title: "Admin | Hack On-Line 2027", description: "Organiser view of participants, teams and Unstop imports.", robots: { index: false } };
@@ -16,10 +17,18 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const query = await searchParams;
   const search = typeof query.q === "string" ? query.q.slice(0, 100) : "";
   const page = Math.max(1, Math.floor(Number(query.page)) || 1);
+  // Team-wise is the default; the flat list is one click away
+  const byTeam = query.view !== "people";
 
-  const [counts, rows, unclaimed] = await Promise.all([getCounts(), listParticipants({ search, page }), listUnclaimed(50)]);
+  const [counts, rows, grouped, unclaimed] = await Promise.all([
+    getCounts(),
+    byTeam ? Promise.resolve([]) : listParticipants({ search, page }),
+    byTeam ? listByTeam(search) : Promise.resolve(null),
+    listUnclaimed(50),
+  ]);
   const participants = rows.slice(0, PAGE_SIZE);
-  const pageLink = (target: number) => `/admin?${new URLSearchParams({ ...(search && { q: search }), page: String(target) })}`;
+  const pageLink = (target: number) => `/admin?${new URLSearchParams({ view: "people", ...(search && { q: search }), page: String(target) })}`;
+  const viewLink = (people: boolean) => `/admin?${new URLSearchParams({ ...(people && { view: "people" }), ...(search && { q: search }) })}`;
 
   const stats = [
     { label: "Registered here", value: counts.registered },
@@ -52,8 +61,32 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         ))}
       </dl>
 
-      <Panel title="Participants" className="mt-5">
+      <Panel
+        title="Participants"
+        className="mt-5"
+        aside={
+          <nav aria-label="View" className="flex gap-1 text-sm">
+            {[
+              { label: "By team", people: false },
+              { label: "All participants", people: true },
+            ].map((tab) => {
+              const current = tab.people !== byTeam;
+              return (
+                <Link
+                  key={tab.label}
+                  href={viewLink(tab.people)}
+                  aria-current={current ? "page" : undefined}
+                  className={`chamfer px-3 py-1.5 ${current ? "bg-brand-green font-semibold text-black" : "bg-white/6 text-text-muted hover:text-foreground"}`}
+                >
+                  {tab.label}
+                </Link>
+              );
+            })}
+          </nav>
+        }
+      >
         <form action="/admin" className="flex gap-3">
+          {!byTeam && <input type="hidden" name="view" value="people" />}
           <label htmlFor="q" className="sr-only">Search participants</label>
           <input
             id="q"
@@ -66,6 +99,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           <button type="submit" className="btn btn-secondary">Search</button>
         </form>
 
+        {grouped && <TeamGroups teams={grouped.teams} noTeam={grouped.noTeam} />}
+
+        {!grouped && (
+        <>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[46rem] text-left text-sm">
             <thead className="border-b border-white/10 text-text-muted">
@@ -115,6 +152,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           {page > 1 && <Link href={pageLink(page - 1)} className="underline underline-offset-4">Previous</Link>}
           {rows.length > PAGE_SIZE && <Link href={pageLink(page + 1)} className="underline underline-offset-4">Next</Link>}
         </nav>
+        </>
+        )}
       </Panel>
 
       <Panel title="Import from Unstop" className="mt-5">
@@ -134,5 +173,67 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         )}
       </Panel>
     </>
+  );
+}
+
+type TeamGroup = Awaited<ReturnType<typeof listByTeam>>["teams"][number];
+
+/** One card per team, with the leader first, then the people who have no team yet. */
+function TeamGroups({ teams, noTeam }: { teams: TeamGroup[]; noTeam: Participant[] }) {
+  if (teams.length === 0 && noTeam.length === 0) return <p className="py-4 text-text-muted">No participants found.</p>;
+  return (
+    <div className="mt-5 space-y-5">
+      <p className="text-sm text-text-muted">
+        {teams.length} {teams.length === 1 ? "team" : "teams"} · {teams.reduce((n, t) => n + t.members.length, 0)} people in teams · {noTeam.length} without a team
+      </p>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {teams.map((team) => (
+          <section key={team.id} className={`panel p-5 ${team.members.length >= TEAM_MAX ? "panel-go" : "panel-info"}`}>
+            <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-lg break-words text-foreground">{team.name}</h3>
+              <span className="font-mono text-xs text-brand-cyan">
+                {team.code} · {team.members.length}/{TEAM_MAX}
+              </span>
+            </header>
+            <ul className="mt-3 divide-y divide-white/10 text-sm">
+              {team.members.map((m) => (
+                <MemberRow key={m.userId} member={m} leader={m.userId === team.leaderId} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {noTeam.length > 0 && (
+        <section className="panel p-5">
+          <h3 className="text-lg text-foreground">No team yet ({noTeam.length})</h3>
+          <ul className="mt-3 divide-y divide-white/10 text-sm">
+            {noTeam.map((m) => (
+              <MemberRow key={m.userId} member={m} />
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function MemberRow({ member, leader }: { member: Participant; leader?: boolean }) {
+  return (
+    <li className="flex items-start gap-3 py-2.5">
+      <Avatar name={member.name} className="size-8 text-xs" />
+      <div className="min-w-0 flex-1">
+        <p className="text-foreground">
+          {member.name}
+          {leader && <span className="ml-2 chamfer bg-brand-green/15 px-2 py-0.5 text-xs font-semibold text-brand-green">Leader</span>}
+          {member.onUnstop && <span className="ml-2 text-xs text-brand-cyan">Unstop</span>}
+        </p>
+        <p className="break-all text-text-muted">
+          {member.email} · {member.phone}
+        </p>
+        <p className="text-xs text-text-muted">
+          {[member.college, member.status, member.studyYear ? `year ${member.studyYear}` : null].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+    </li>
   );
 }

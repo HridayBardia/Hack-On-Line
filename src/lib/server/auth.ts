@@ -14,6 +14,9 @@ function createAuth() {
     secret,
     baseURL: process.env.BETTER_AUTH_URL,
     database: drizzleAdapter(getDb(), { provider: "mysql", schema }),
+    // The session is kept in a signed cookie for 5 minutes, so most pages skip a database lookup.
+    // Signing out clears it at once; a session ended elsewhere stops working within 5 minutes.
+    session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
     plugins: [firebaseSignIn(), nextCookies()], // nextCookies must stay last
   });
 }

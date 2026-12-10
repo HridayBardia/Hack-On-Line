@@ -3,13 +3,13 @@
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { registrationOpen, TEAM_MAX } from "@/lib/event";
-import { type FormState, profileSchema, safeNext } from "@/lib/validation";
+import { REGISTRATION_DEADLINE_TEXT, registrationOpen, TEAM_MAX, teamsOpen } from "@/lib/event";
+import { type FormState, profileSchema, safeNext, teamNameSchema } from "@/lib/validation";
 import { getDb } from "@/lib/server/db";
 import { allow } from "@/lib/server/ratelimit";
 import { profiles, unstopRecords } from "@/lib/server/schema";
 import { getProfile, getUser } from "@/lib/server/session";
-import { findTeamByCode, joinByCode, joinUnstopTeam, TeamError } from "@/lib/server/teams";
+import { createTeam, findTeamByCode, joinByCode, joinUnstopTeam, TeamError, teamNameTaken } from "@/lib/server/teams";
 
 const fields = ["fullName", "phone", "college", "status", "studyYear", "gradYear", "github"] as const;
 
@@ -37,15 +37,28 @@ export async function saveProfile(_state: FormState, formData: FormData): Promis
     return { message: "Saved." };
   }
 
-  if (!registrationOpen()) return { error: "Registration has closed." };
+  // People who registered on Unstop before the deadline can still finish here until hacking starts
+  const [imported] = await db.select().from(unstopRecords).where(eq(unstopRecords.email, user.email)).limit(1);
+  if (!registrationOpen() && !(imported && teamsOpen())) return { error: `Registration closed on ${REGISTRATION_DEADLINE_TEXT}.` };
 
-  // Check the code before saving, so a typo can be fixed on this screen
+  // Everyone chooses a team while registering. Check the choice before saving,
+  // so a typo or a taken name can be fixed on this screen.
+  const choice = text("teamChoice");
   const code = text("teamCode").trim();
-  if (code) {
+  let teamName = "";
+  if (choice === "join") {
+    if (!code) return { error: "Check the highlighted fields.", fieldErrors: { teamCode: ["Enter the code your team leader sent you."] } };
     if (!(await allow("join", user.id))) return { error: "Too many team code attempts. Wait a few minutes." };
     const team = await findTeamByCode(code);
     const problem = !team ? "No team has that code." : team.memberCount >= TEAM_MAX ? "That team is full." : null;
     if (problem) return { error: "Check the highlighted fields.", fieldErrors: { teamCode: [problem] } };
+  } else if (choice === "create") {
+    const name = teamNameSchema.safeParse(text("teamName"));
+    if (!name.success) return { error: "Check the highlighted fields.", fieldErrors: { teamName: [name.error.issues[0].message] } };
+    if (await teamNameTaken(name.data)) return { error: "Check the highlighted fields.", fieldErrors: { teamName: ["That team name is taken. Try another."] } };
+    teamName = name.data;
+  } else if (!(choice === "unstop" && imported?.teamName)) {
+    return { error: "Check the highlighted fields.", fieldErrors: { teamChoice: ["Choose to create a team or join one."] } };
   }
 
   await db.insert(profiles).values({ userId: user.id, ...parsed.data, consentAt: new Date() });
@@ -53,12 +66,9 @@ export async function saveProfile(_state: FormState, formData: FormData): Promis
   const next = safeNext(formData.get("next"));
   let notice = "";
   try {
-    if (code) {
-      await joinByCode(user.id, code);
-    } else {
-      const [imported] = await db.select().from(unstopRecords).where(eq(unstopRecords.email, user.email)).limit(1);
-      if (imported?.teamName) await joinUnstopTeam(user.id, imported.teamName);
-    }
+    if (choice === "join") await joinByCode(user.id, code);
+    else if (choice === "create") await createTeam(user.id, teamName);
+    else if (imported?.teamName) await joinUnstopTeam(user.id, imported.teamName);
   } catch (error) {
     if (!(error instanceof TeamError)) throw error;
     notice = "?notice=team"; // registered, but could not be added to the team

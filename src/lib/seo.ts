@@ -1,7 +1,7 @@
 // Metadata and structured data for every page. Only state facts that the site itself shows.
 import type { Metadata } from "next";
 import { TEJASW_CARD } from "@/lib/crewTejasw";
-import { CONTACT_EMAIL, EVENT_END, EVENT_START, SITE_NAME, SITE_URL } from "@/lib/event";
+import { CONTACT_EMAIL, EVENT_END, EVENT_START, REGISTRATION_END, SITE_NAME, SITE_URL } from "@/lib/event";
 import { FAQS } from "@/lib/faq";
 import { tracks } from "@/lib/tracks";
 
@@ -118,7 +118,7 @@ export const eventSchema = () => ({
   image: [`${SITE_URL}${SHARE_IMAGE.url}`],
   url: `${SITE_URL}/`,
   isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/login`, availability: "https://schema.org/InStock" },
+  offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/login`, availability: "https://schema.org/InStock", validThrough: REGISTRATION_END },
   organizer: { "@id": ORGANIZATION_ID },
   keywords: [
     ...tracks.map((track) => `${track.name} hackathon`),

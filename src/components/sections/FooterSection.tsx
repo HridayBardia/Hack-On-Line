@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink, ArrowUp, Clock } from "lucide-react";
+import { AccountLink } from "@/components/common/AccountLink";
 import { GUIDES } from "@/lib/guide";
 import { tracks } from "@/lib/tracks";
 
@@ -80,9 +81,7 @@ export function FooterSection() {
             </div>
             <ul className="space-y-2.5 text-zinc-400">
               <li>
-                <Link href="/login" className="hover:text-white transition-colors">
-                  Register / Log in
-                </Link>
+                <AccountLink className="hover:text-white transition-colors" />
               </li>
               <li>
                 <Link href="/prizes" className="hover:text-white transition-colors">

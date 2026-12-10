@@ -42,7 +42,7 @@ export const PRIZE_QUESTIONS = [
   {
     question: "Who is eligible for prizes and rewards?",
     answer:
-      "All prizes and rewards are subject to registration. Only participants who have completed their registration on this website or on Unstop before hacking starts at 9:00 AM IST on February 27, 2027 are eligible.",
+      "All prizes and rewards are subject to registration. Only participants who have completed their registration on this website or on Unstop by January 30, 2027 (11:59 PM IST) are eligible.",
   },
   {
     question: "Do solo participants get the certificate and AI credits?",

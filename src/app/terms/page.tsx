@@ -16,7 +16,7 @@ export default function TermsPage() {
     <JsonLd data={graph(webPageSchema("/terms", TITLE, DESCRIPTION), breadcrumbSchema("Terms and conditions", "/terms"))} />
     <ContentPage crumb="Terms and conditions" title="Terms and conditions" intro="The terms for taking part in Hack On-Line 2027. By registering, you agree to them.">
       <h2>Eligibility and registration</h2>
-      <p>Hack On-Line 2027 is free to enter and open to students, professionals and independent developers worldwide. Register on this website or on Unstop. Registration and team changes close when hacking starts at 9:00 AM IST on February 27, 2027.</p>
+      <p>Hack On-Line 2027 is free to enter and open to students, professionals and independent developers worldwide. Register on this website or on Unstop. Registration closes on January 30, 2027 at 11:59 PM IST. Registered participants can form and change teams until hacking starts at 9:00 AM IST on February 27, 2027.</p>
 
       <h2>Teams</h2>
       <p>Teams have 1 to 5 members. Solo participants are welcome, and teammates can be from different colleges.</p>

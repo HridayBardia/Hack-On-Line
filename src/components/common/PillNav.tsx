@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { TextScramble } from "./TextScramble";
+import { AccountLink } from "./AccountLink";
 import { RollText } from "@/components/fx/RollText";
 import { CALENDAR_URL } from "@/lib/event";
 
 const navItems = [
   { id: "tracks", label: "Tracks" },
+  { id: "prizes", label: "Prizes" },
   { id: "about", label: "About" },
   { id: "rules", label: "Rubrics" },
   { id: "faq", label: "FAQ" },
@@ -188,12 +189,7 @@ export function PillNav() {
 
           {/* Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <Link
-              href="/login"
-              className="luxury-button-primary px-3 sm:px-4 py-2 min-h-11 rounded-full text-xs whitespace-nowrap"
-            >
-              Register / Log in
-            </Link>
+            <AccountLink className="luxury-button-primary px-3 sm:px-4 py-2 min-h-11 rounded-full text-xs whitespace-nowrap" />
 
             <button
               type="button"

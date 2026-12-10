@@ -1,12 +1,13 @@
 import { Calendar, Check, FileText, Flag, Trophy, UserCheck, Users, Video } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Countdown } from "@/components/Countdown";
 import { Panel } from "@/components/portal/AppShell";
 import { InviteCard } from "@/components/portal/InviteCard";
 import { JoinFromLink } from "@/components/portal/JoinFromLink";
 import { Slot } from "@/components/portal/Slot";
-import { CALENDAR_URL, CONTACT_EMAIL, EVENT_START, registrationOpen, TEAM_MAX } from "@/lib/event";
+import { CALENDAR_URL, CONTACT_EMAIL, EVENT_START, teamsOpen, TEAM_MAX } from "@/lib/event";
 import { listAnnouncements } from "@/lib/server/announcements";
 import { getSubmission, teamSlots } from "@/lib/server/judging";
 import { mentorOfTeam } from "@/lib/server/mentors";
@@ -20,9 +21,11 @@ export const metadata: Metadata = { title: "Participant portal | Hack On-Line 20
 export default async function PortalPage({ searchParams }: PageProps<"/portal">) {
   const { user, profile } = await requireRegistered("/portal");
   const [query, team, news] = await Promise.all([searchParams, getTeamView(user.id), listAnnouncements(3)]);
-  const open = registrationOpen();
+  const open = teamsOpen();
   const [slots, submission, mentor] = team ? await Promise.all([teamSlots(team.id), getSubmission(team.id), mentorOfTeam(team.id)]) : [[], null, null];
   const linkCode = typeof query.code === "string" ? normalizeTeamCode(query.code) : "";
+  // A team comes first: anyone without one is asked to create or join before anything else
+  if (!team && !linkCode) redirect(query.notice === "team" ? "/portal/team?notice=team" : "/portal/team");
 
   const now = new Date().getTime();
   const started = now >= Date.parse(EVENT_START);

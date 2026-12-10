@@ -2,6 +2,7 @@
 
 import { Plus, UserPlus, Users } from "lucide-react";
 import { createTeam, joinTeam, leaveTeam, removeMember, resetCode } from "@/app/portal/actions";
+import { PacmanLoader } from "@/components/common/PacmanLoader";
 import { FormMessage, Input, SubmitButton, useFormAction } from "@/components/ui/form";
 import { TEAM_MAX } from "@/lib/event";
 import type { FormState } from "@/lib/validation";
@@ -150,7 +151,7 @@ function ActionLink({
           danger ? "text-danger-soft hover:text-danger" : "text-text-muted hover:text-foreground"
         }`}
       >
-        {pending ? "Please wait…" : label}
+        {pending ? <PacmanLoader label="Please wait" size="sm" className="pacman-inline" /> : label}
       </button>
       <FormMessage state={state} />
     </form>

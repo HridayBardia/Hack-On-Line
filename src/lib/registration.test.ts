@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { EVENT_START, registrationOpen, TEAM_MAX } from "./event";
+import { EVENT_START, REGISTRATION_END, registrationOpen, teamsOpen, TEAM_MAX } from "./event";
 import { normalizeTeamCode, safeNext } from "./validation";
 
 describe("registrationOpen", () => {
+  const end = Date.parse(REGISTRATION_END);
+  it("is open on 30 January, 11:59 PM IST", () => expect(registrationOpen(Date.parse("2027-01-30T23:59:00+05:30"))).toBe(true));
+  it("closes at midnight IST after 30 January", () => expect(registrationOpen(end)).toBe(false));
+  it("stays closed when hacking starts", () => expect(registrationOpen(Date.parse(EVENT_START))).toBe(false));
+});
+
+describe("teamsOpen", () => {
   const start = Date.parse(EVENT_START);
-  it("is open before hacking starts", () => expect(registrationOpen(start - 1)).toBe(true));
-  it("closes the moment hacking starts", () => expect(registrationOpen(start)).toBe(false));
-  it("stays closed afterwards", () => expect(registrationOpen(start + 86_400_000)).toBe(false));
+  it("stays open after registration closes", () => expect(teamsOpen(Date.parse(REGISTRATION_END) + 1)).toBe(true));
+  it("closes the moment hacking starts", () => expect(teamsOpen(start)).toBe(false));
 });
 
 describe("team size", () => {

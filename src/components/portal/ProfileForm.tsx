@@ -25,9 +25,16 @@ type Props = {
   mode: "register" | "edit";
   next?: string;
   teamCode?: string;
+  /** Team name from an Unstop registration; that person joins it without choosing */
+  unstopTeam?: string | null;
   /** Heading shown above the pass */
   intro?: ReactNode;
 };
+
+const TEAM_CHOICES = [
+  { value: "create", label: "Create a new team", hint: "You'll be the leader" },
+  { value: "join", label: "Join with a code", hint: "From your team leader" },
+] as const;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -38,9 +45,11 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function ProfileForm({ email, values, mode, next, teamCode, intro }: Props) {
+export function ProfileForm({ email, values, mode, next, teamCode, unstopTeam, intro }: Props) {
   const { state, pending, formProps } = useFormAction(saveProfile);
   const [status, setStatus] = useState(values.status ?? "");
+  // A join link arrives with its code, so joining is already chosen
+  const [teamChoice, setTeamChoice] = useState<string>(teamCode ? "join" : "");
   const [pass, setPass] = useState({ name: values.fullName ?? "", college: values.college ?? "", code: teamCode ?? "" });
   const error = (name: string) => state.fieldErrors?.[name]?.[0];
   const registering = mode === "register";
@@ -133,19 +142,68 @@ export function ProfileForm({ email, values, mode, next, teamCode, intro }: Prop
 
       {registering && (
         <Group title="Your team">
-          <Input
-            label="Team code"
-            optional
-            name="teamCode"
-            maxLength={14}
-            placeholder="HOL-XXXXXX"
-            autoCapitalize="characters"
-            autoComplete="off"
-            className="font-mono tracking-widest uppercase"
-            defaultValue={teamCode}
-            error={error("teamCode")}
-            hint="Got one from a teammate? Enter it to join their team. You can also do this later."
-          />
+          {unstopTeam ? (
+            <>
+              <input type="hidden" name="teamChoice" value="unstop" />
+              <p className="border border-brand-cyan/30 bg-brand-cyan/5 p-3 text-sm text-brand-cyan-soft">
+                You&apos;ll join your Unstop team, <strong className="text-foreground">{unstopTeam}</strong>.
+              </p>
+            </>
+          ) : (
+            <>
+              <fieldset>
+                <legend className="mb-1.5 text-sm font-medium text-foreground">Create a team or join one</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {TEAM_CHOICES.map((choice) => (
+                    <label key={choice.value} className="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="teamChoice"
+                        value={choice.value}
+                        required
+                        checked={teamChoice === choice.value}
+                        onChange={() => setTeamChoice(choice.value)}
+                        className="peer sr-only"
+                      />
+                      <span className="chamfer flex h-full min-h-14 flex-col items-center justify-center bg-white/6 px-3 py-2 text-center text-sm font-medium text-text-muted transition-colors peer-checked:bg-brand-green peer-checked:text-black peer-focus-visible:underline hover:text-foreground">
+                        {choice.label}
+                        <span className="text-xs font-normal opacity-80">{choice.hint}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                {error("teamChoice") && <p className="mt-1.5 text-sm text-danger-soft">{error("teamChoice")}</p>}
+              </fieldset>
+
+              {teamChoice === "create" && (
+                <Input
+                  label="Team name"
+                  name="teamName"
+                  required
+                  minLength={2}
+                  maxLength={40}
+                  autoComplete="off"
+                  error={error("teamName")}
+                  hint="Required. You get a code and link to send your teammates. Building alone? Make a team of one."
+                />
+              )}
+              {teamChoice === "join" && (
+                <Input
+                  label="Team code"
+                  name="teamCode"
+                  required
+                  maxLength={14}
+                  placeholder="HOL-XXXXXX"
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                  className="font-mono tracking-widest uppercase"
+                  defaultValue={teamCode}
+                  error={error("teamCode")}
+                  hint="The code your team leader sent you."
+                />
+              )}
+            </>
+          )}
         </Group>
       )}
 
