@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/event";
 import { FAQS } from "@/lib/faq";
 import { GUIDES } from "@/lib/guide";
+import { PRIZES_PATH, REWARDS } from "@/lib/rewards";
 import { evaluationCriteria } from "@/lib/rubric";
 import { STAGES, formatDay, formatTime } from "@/lib/schedule";
 import { tracks } from "@/lib/tracks";
@@ -12,13 +13,19 @@ export function GET() {
   const text = [
     "# Hack On-Line 2027",
     "",
-    "> Free 24-hour online hackathon, 27 to 28 February 2027 (9:00 AM to 9:00 AM IST). Teams of 1 to 5, five tracks, open worldwide.",
+    "> Free 24-hour online hackathon, 27 to 28 February 2027 (9:00 AM to 9:00 AM IST). Teams of 1 to 5, five tracks, open worldwide. Prize pool up to ₹15,000; every registered participant gets a certificate, AI credits and goodies.",
     "",
     "## Pages",
     `- [Event page](${SITE_URL}/): overview, schedule, tracks, judging, rules and questions`,
     ...GUIDES.map((guide) => `- [${guide.name}](${SITE_URL}${guide.path}): ${guide.summary}`),
     ...tracks.map((track) => `- [${track.name} track](${SITE_URL}/tracks/${track.slug}): ${track.title}`),
+    `- [Prizes and rewards](${SITE_URL}${PRIZES_PATH}): prizes up to ₹15,000, plus a certificate, AI credits and goodies for every registered participant`,
+    `- [Terms and conditions](${SITE_URL}/terms)`,
     `- [Register or log in](${SITE_URL}/login)`,
+    "",
+    "## Prizes and rewards",
+    ...REWARDS.map((reward) => `- ${reward.name} (${reward.who}): ${reward.detail}`),
+    "- All prizes and rewards are subject to registration.",
     "",
     "## Schedule (India Standard Time, UTC+5:30)",
     ...STAGES.map((stage) => `- ${formatDay(Date.parse(stage.at))}, ${formatTime(Date.parse(stage.at))}: ${stage.name}. ${stage.detail}`),

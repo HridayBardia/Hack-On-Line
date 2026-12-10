@@ -120,17 +120,38 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "faq-prizes",
-    question: "What is the prize pool for Hack On-Line 2027?",
+    question: "What are the prizes and rewards at Hack On-Line 2027?",
     answer:
-      "The prize pool is yet to be decided. It will be announced on this website.",
+      "Every participant gets a certificate, AI credits and goodies from our sponsors, plus exposure to tech and software industry experts who judge every project. The top 10 teams present live in the final round. The winning teams share a cash prize pool of up to ₹15,000. All prizes and rewards are subject to registration.",
     category: "PRIZES",
   },
   {
     id: "faq-certificates",
-    question: "Will participants get a certificate?",
+    question: "Is this a free online hackathon with a certificate?",
     answer:
-      "Yes. Participants get a certificate, along with online credits and freebies from our sponsors.",
-    category: "REWARDS",
+      "Yes. Hack On-Line 2027 is free to enter, and every participant gets a certificate of participation, along with AI credits and goodies from our sponsors.",
+    category: "CERTIFICATE",
+  },
+  {
+    id: "faq-ai-credits",
+    question: "Do participants get free AI credits?",
+    answer:
+      "Yes. Every participant gets AI credits from our sponsors, so you can use AI models and tools in your project during the hackathon and keep building after it.",
+    category: "AI CREDITS",
+  },
+  {
+    id: "faq-goodies",
+    question: "Are there goodies or swag for participants?",
+    answer:
+      "Yes. Participants get goodies from our sponsors, in addition to their certificate and AI credits.",
+    category: "GOODIES",
+  },
+  {
+    id: "faq-exposure",
+    question: "What exposure do participants get?",
+    answer:
+      "Your project is reviewed by a panel of tech and software industry experts over three judging rounds, and the top 10 teams present live to the judges in the final round. It is a chance to get feedback on your work and show it to people working in the industry.",
+    category: "EXPOSURE",
   },
   {
     id: "faq-ai-tools",

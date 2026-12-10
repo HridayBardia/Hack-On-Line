@@ -21,6 +21,8 @@ export const PAGES = {
   "/guides/hackathon-project-ideas-for-beginners": ["src/app/guides/hackathon-project-ideas-for-beginners/page.tsx"],
   "/hackonline/hackonline/tejasw": ["src/lib/crewTejasw.ts", "src/app/hackonline/hackonline/tejasw/page.tsx"],
   "/privacy": ["src/app/privacy/page.tsx"],
+  "/terms": ["src/app/terms/page.tsx"],
+  "/prizes": ["src/app/prizes/page.tsx", "src/lib/rewards.ts"],
   ...Object.fromEntries(
     ["agriculture", "healthcare", "space", "crypto-privacy", "clean-green-tech"].map((slug) => [`/tracks/${slug}`, [...shared, ...trackPage]])
   ),

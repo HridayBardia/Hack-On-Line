@@ -6,7 +6,7 @@ const COUNT_MS = 1600;
 const WELCOME_MS = 450;
 const EXIT_MS = 750;
 
-const words = ["Hack On-Line 2027", "24-hour virtual hackathon", "5 problem tracks", "Free entry"];
+const words = ["Hack On-Line 2027", "24-hour virtual hackathon", "5 problem tracks", "Free entry", "Prizes up to ₹15,000"];
 
 type Phase = "loading" | "welcome" | "exit" | "gone";
 

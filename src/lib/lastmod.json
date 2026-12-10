@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "a5f19aa66e508f71",
-    "date": "2026-12-07"
+    "hash": "c4ac62570865b6e7",
+    "date": "2026-12-10"
   },
   "/guides/24-hour-virtual-hackathon": {
     "hash": "469a0046460770d9",
     "date": "2026-12-07"
   },
   "/guides/how-to-form-a-hackathon-team": {
-    "hash": "d56159f97f1fdf3e",
-    "date": "2026-12-07"
+    "hash": "d6e95a820540866f",
+    "date": "2026-12-10"
   },
   "/guides/hackathon-project-ideas-for-beginners": {
     "hash": "19c3e5c7b59def4d",
@@ -20,8 +20,16 @@
     "date": "2026-12-03"
   },
   "/privacy": {
-    "hash": "1919843ae540003b",
-    "date": "2026-12-07"
+    "hash": "ff39488efacd5a43",
+    "date": "2026-12-10"
+  },
+  "/terms": {
+    "hash": "74680f1507f1e33a",
+    "date": "2026-12-10"
+  },
+  "/prizes": {
+    "hash": "1bddbced9e5a6ca8",
+    "date": "2026-12-10"
   },
   "/tracks/agriculture": {
     "hash": "78d6a6be3862fb6e",

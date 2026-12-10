@@ -85,8 +85,18 @@ export function FooterSection() {
                 </Link>
               </li>
               <li>
+                <Link href="/prizes" className="hover:text-white transition-colors">
+                  Prizes: certificate, AI credits &amp; goodies
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="hover:text-white transition-colors">
                   Privacy notice
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  Terms and conditions
                 </Link>
               </li>
               <li>

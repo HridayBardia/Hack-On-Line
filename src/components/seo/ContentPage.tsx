@@ -41,10 +41,12 @@ export function ContentPage({ crumb, parent, title, intro, updated, children }: 
 
       <footer className="border-t border-white/10 pt-6 text-sm leading-relaxed text-text-muted">
         <p>
-          Hack On-Line 2027 is a free, 24-hour online hackathon on 27–28 February 2027, for teams of 1 to 5.{" "}
+          Hack On-Line 2027 is a free, 24-hour online hackathon on 27–28 February 2027, for teams of 1 to 5, with prizes up to ₹15,000.{" "}
           <Link href="/login" className="text-brand-green underline underline-offset-4">Register</Link>
           {" · "}
           <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="text-brand-cyan underline underline-offset-4">Add to calendar</a>
+          {" · "}
+          <Link href="/prizes" className="text-brand-cyan underline underline-offset-4">Prizes and rewards</Link>
           {" · "}
           <Link href="/privacy" className="text-brand-cyan underline underline-offset-4">Privacy</Link>
         </p>

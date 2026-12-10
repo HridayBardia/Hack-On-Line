@@ -5,9 +5,9 @@ import { CONTACT_EMAIL, EVENT_END, EVENT_START, SITE_NAME, SITE_URL } from "@/li
 import { FAQS } from "@/lib/faq";
 import { tracks } from "@/lib/tracks";
 
-export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Global Online Hackathon";
+export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Online Hackathon with Certificate";
 export const HOME_DESCRIPTION =
-  "Upcoming free online hackathon: Hack On-Line 2027, 27–28 February. 24 hours, five tracks, teams of 1–5. Open to students and developers worldwide.";
+  "Free 24-hour online hackathon, 27–28 Feb 2027. Prizes up to ₹15,000, plus a certificate, AI credits and goodies for every participant. Teams of 1–5.";
 
 const SHARE_IMAGE = { url: "/og-hack-on-line-2027.png", width: 1200, height: 630, alt: "Hack On-Line 2027: free 24-hour online hackathon, 27–28 February" };
 
@@ -120,7 +120,13 @@ export const eventSchema = () => ({
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/login`, availability: "https://schema.org/InStock" },
   organizer: { "@id": ORGANIZATION_ID },
-  keywords: tracks.map((track) => `${track.name} hackathon`).join(", "),
+  keywords: [
+    ...tracks.map((track) => `${track.name} hackathon`),
+    "online hackathon with certificate",
+    "hackathon prize pool",
+    "hackathon AI credits",
+    "hackathon goodies",
+  ].join(", "),
 });
 
 /** Matches the crew card on the home page; add nothing here that the card does not show */

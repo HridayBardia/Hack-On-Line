@@ -14,11 +14,12 @@ if (typeof window !== "undefined") {
 
 const facts = [
   { label: "Entry", value: "Free" },
+  { label: "Prize pool", value: "Up to ₹15,000" },
   { label: "Team size", value: "1–5" },
   { label: "Problem tracks", value: "5" },
 ];
 
-const rotatingPhrases = ["5 problem tracks.", "Free to enter.", "Teams of 1 to 5.", "100% online."];
+const rotatingPhrases = ["5 problem tracks.", "Free to enter.", "Prizes up to ₹15,000.", "Teams of 1 to 5.", "100% online."];
 
 /** `ready` turns true when the intro screen starts to close. */
 export function Hero({ ready }: { ready: boolean }) {

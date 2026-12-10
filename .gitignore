@@ -52,3 +52,7 @@ next-env.d.ts
 
 # Search Console tokens (see docs/seo/SEARCH_CONSOLE_AUTOMATION.md)
 .env.gsc
+
+# private local files (never commit)
+/file.enc
+/tejasw_public_profile_ai_knowledge_base.md

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, Mail } from "lucide-react";
+import Link from "next/link";
 import { FAQS } from "@/lib/faq";
 
 export function FaqSection() {
@@ -92,6 +93,13 @@ export function FaqSection() {
           );
         })}
       </div>
+
+      <p className="mt-6 text-sm text-zinc-400">
+        Prizes up to ₹15,000, and every registered participant gets a certificate, AI credits and goodies.{" "}
+        <Link href="/prizes" className="text-white font-medium underline underline-offset-4 hover:text-brand-green">
+          See all prizes and rewards →
+        </Link>
+      </p>
 
       {/* Contact Prompt */}
       <motion.div

@@ -12,6 +12,7 @@ const row1: MarqueeItem[] = [
   { text: "HACK ON-LINE 2027", badge: "FEB 27–28", outline: false },
   { text: "24-HOUR VIRTUAL SPRINT", outline: true },
   { text: "5 ENGINEERING TRACKS", badge: "₹0 ENTRY", outline: false },
+  { text: "PRIZES UP TO ₹15,000", badge: "+ CERTIFICATE", outline: false },
   { text: "ZERO SLIDE DECKS", outline: true },
   { text: "PRODUCTION RUNTIMES ONLY", badge: "NO MOCKS", outline: false },
 ];
@@ -20,6 +21,7 @@ const row2: MarqueeItem[] = [
   { text: "LIVE CLOUD DEPLOYMENT", badge: "REQUIRED", outline: false },
   { text: "FRESH COMMITS ONLY", outline: true },
   { text: "ACTIVE INDUSTRY PEER REVIEW", badge: "3 ROUNDS", outline: false },
+  { text: "AI CREDITS & GOODIES", badge: "EVERY PARTICIPANT", outline: false },
   { text: "INTERROGATION MATRIX", outline: true },
   { text: "ORIGINAL CODE ONLY", badge: "FROM SCRATCH", outline: false },
 ];
