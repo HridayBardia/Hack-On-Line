@@ -131,7 +131,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                     {p.email}
                     <span className="block">{p.phone}</span>
                   </td>
-                  <td className={`${cell} text-text-muted`}>{p.college ?? "-"}</td>
+                  <td className={`${cell} text-text-muted`}>{p.college ?? "-"}{p.branch && <span className="block text-xs">{p.branch}</span>}</td>
                   <td className={`${cell} text-text-muted`}>
                     {p.status}
                     {p.studyYear ? `, year ${p.studyYear}` : ""}
@@ -231,7 +231,7 @@ function MemberRow({ member, leader }: { member: Participant; leader?: boolean }
           {member.email} · {member.phone}
         </p>
         <p className="text-xs text-text-muted">
-          {[member.college, member.status, member.studyYear ? `year ${member.studyYear}` : null].filter(Boolean).join(" · ")}
+          {[member.college, member.branch, member.status, member.studyYear ? `year ${member.studyYear}` : null].filter(Boolean).join(" · ")}
         </p>
       </div>
     </li>

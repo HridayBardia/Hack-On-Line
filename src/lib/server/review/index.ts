@@ -89,78 +89,84 @@ async function finish(teamId: string, set: Partial<typeof codeReviews.$inferInse
   await getDb().update(codeReviews).set({ ...set, updatedAt: new Date() }).where(eq(codeReviews.teamId, teamId));
 }
 
+/** Reads a repository and reviews it, without saving anything. Throws if GitHub can't be read. */
+export async function buildReport(repoUrl: string, readme: string | null) {
+  const snap = await snapshot(repoUrl);
+  const tree = snap.tree;
+
+  // Our own checks first: these never depend on the AI
+  const envPaths = tree.filter((f) => isEnvFile(f.path) && !isGenerated(f.path)).map((f) => f.path).slice(0, 10);
+  const keyFiles = tree.filter((f) => isKeyFile(f.path) && !isGenerated(f.path)).map((f) => f.path).slice(0, 20);
+  const chosen = pickFiles(tree);
+  const readmePath = tree.find((f) => /^readme\.md$/i.test(f.path))?.path;
+  const files = await readFiles(snap, [...new Set([...envPaths, ".gitignore", ...(readmePath ? [readmePath] : []), ...chosen.map((f) => f.path)])]);
+
+  const envFiles = envPaths.flatMap((path) => (files.has(path) ? [readEnvFile(path, files.get(path)!)] : [{ path, keys: [], filled: 0 }]));
+  const findings = [...files]
+    .filter(([path]) => !isEnvFile(path))
+    .flatMap(([path, text]) => findSecrets(path, text))
+    .slice(0, 50);
+  const kickoff = Date.parse(EVENT_START);
+  const freeze = Date.parse(EVENT_END);
+  const report: ReviewReport = {
+    repo: { url: repoUrl, branch: snap.branch, sha: snap.sha },
+    commits: {
+      total: snap.commits.total,
+      first: snap.commits.first,
+      last: snap.commits.last,
+      beforeKickoff: snap.commits.dates.filter((d) => Date.parse(d) < kickoff).length,
+      afterFreeze: snap.commits.dates.filter((d) => Date.parse(d) >= freeze).length,
+    },
+    structure: { ...describeStructure(tree), truncated: snap.truncated },
+    secrets: { envFiles, keyFiles, findings, gitignoreCoversEnv: gitignoreCoversEnv(files.get(".gitignore") ?? null) },
+    filesRead: 0,
+    ai: null,
+    aiError: null,
+  };
+
+  // The snapshot the AI reads: file list, then file contents, secrets removed, within the budget
+  const listing = tree.filter((f) => !isGenerated(f.path)).slice(0, 500).map((f) => f.path).join("\n");
+  let repository = `## File list (${tree.length} files${snap.truncated ? ", list cut short by GitHub" : ""})\n${listing}\n`;
+  if (readme) repository += `\n## README the team submitted\n${redactSecrets(readme.slice(0, 8_000))}\n`;
+  for (const file of chosen) {
+    const text = files.get(file.path);
+    if (text === undefined) continue;
+    const block = `\n## File: ${file.path}\n${redactSecrets(text.slice(0, PER_FILE))}${text.length > PER_FILE ? "\n[... file cut short ...]" : ""}\n`;
+    if (repository.length + block.length > AI_BUDGET) continue;
+    repository += block;
+    report.filesRead++;
+  }
+
+  const facts = [
+    "## Facts from our automatic checks",
+    `Repository: ${repoUrl} (branch ${snap.branch}, commit ${snap.sha.slice(0, 7)})`,
+    `Commits: ${report.commits.total}; first ${report.commits.first ?? "unknown"}; last ${report.commits.last ?? "unknown"}`,
+    `Hackathon window: ${EVENT_START} to ${EVENT_END}. Commits dated before kickoff: ${report.commits.beforeKickoff}. After code freeze: ${report.commits.afterFreeze}.`,
+    `Environment files committed: ${envFiles.length ? envFiles.map((e) => e.path).join(", ") : "none"}`,
+    `Secret-looking values found: ${findings.length}`,
+    `Generated folders committed: ${report.structure.generatedCommitted.join(", ") || "none"}`,
+    `Tests: ${report.structure.hasTests ? "yes" : "none found"}; CI: ${report.structure.hasCi ? "yes" : "no"}; linter config: ${report.structure.hasLinter ? "yes" : "no"}`,
+  ].join("\n");
+
+  let model = reviewModel();
+  try {
+    const result = await aiReview(facts, repository);
+    report.ai = result.review;
+    model = result.model;
+  } catch (error) {
+    report.aiError = error instanceof ReviewError ? error.message : "The AI review failed. The automatic checks below are complete.";
+    if (!(error instanceof ReviewError)) console.error("AI review failed", error);
+  }
+
+  return { report, model };
+}
+
 /** Runs the whole review and stores the result. Never throws: failures are saved on the row. */
 export async function runReview(teamId: string, repoUrl: string) {
   try {
-    const snap = await snapshot(repoUrl);
-    const tree = snap.tree;
-
-    // Our own checks first: these never depend on the AI
-    const envPaths = tree.filter((f) => isEnvFile(f.path) && !isGenerated(f.path)).map((f) => f.path).slice(0, 10);
-    const keyFiles = tree.filter((f) => isKeyFile(f.path) && !isGenerated(f.path)).map((f) => f.path).slice(0, 20);
-    const chosen = pickFiles(tree);
-    const readmePath = tree.find((f) => /^readme\.md$/i.test(f.path))?.path;
-    const files = await readFiles(snap, [...new Set([...envPaths, ".gitignore", ...(readmePath ? [readmePath] : []), ...chosen.map((f) => f.path)])]);
-
-    const envFiles = envPaths.flatMap((path) => (files.has(path) ? [readEnvFile(path, files.get(path)!)] : [{ path, keys: [], filled: 0 }]));
-    const findings = [...files]
-      .filter(([path]) => !isEnvFile(path))
-      .flatMap(([path, text]) => findSecrets(path, text))
-      .slice(0, 50);
-    const kickoff = Date.parse(EVENT_START);
-    const freeze = Date.parse(EVENT_END);
-    const report: ReviewReport = {
-      repo: { url: repoUrl, branch: snap.branch, sha: snap.sha },
-      commits: {
-        total: snap.commits.total,
-        first: snap.commits.first,
-        last: snap.commits.last,
-        beforeKickoff: snap.commits.dates.filter((d) => Date.parse(d) < kickoff).length,
-        afterFreeze: snap.commits.dates.filter((d) => Date.parse(d) >= freeze).length,
-      },
-      structure: { ...describeStructure(tree), truncated: snap.truncated },
-      secrets: { envFiles, keyFiles, findings, gitignoreCoversEnv: gitignoreCoversEnv(files.get(".gitignore") ?? null) },
-      filesRead: 0,
-      ai: null,
-      aiError: null,
-    };
-
-    // The snapshot the AI reads: file list, then file contents, secrets removed, within the budget
     const [submission] = await getDb().select({ readme: submissions.readme }).from(submissions).where(eq(submissions.teamId, teamId)).limit(1);
-    const listing = tree.filter((f) => !isGenerated(f.path)).slice(0, 500).map((f) => f.path).join("\n");
-    let repository = `## File list (${tree.length} files${snap.truncated ? ", list cut short by GitHub" : ""})\n${listing}\n`;
-    if (submission?.readme) repository += `\n## README the team submitted\n${redactSecrets(submission.readme.slice(0, 8_000))}\n`;
-    for (const file of chosen) {
-      const text = files.get(file.path);
-      if (text === undefined) continue;
-      const block = `\n## File: ${file.path}\n${redactSecrets(text.slice(0, PER_FILE))}${text.length > PER_FILE ? "\n[... file cut short ...]" : ""}\n`;
-      if (repository.length + block.length > AI_BUDGET) continue;
-      repository += block;
-      report.filesRead++;
-    }
-
-    const facts = [
-      "## Facts from our automatic checks",
-      `Repository: ${repoUrl} (branch ${snap.branch}, commit ${snap.sha.slice(0, 7)})`,
-      `Commits: ${report.commits.total}; first ${report.commits.first ?? "unknown"}; last ${report.commits.last ?? "unknown"}`,
-      `Hackathon window: ${EVENT_START} to ${EVENT_END}. Commits dated before kickoff: ${report.commits.beforeKickoff}. After code freeze: ${report.commits.afterFreeze}.`,
-      `Environment files committed: ${envFiles.length ? envFiles.map((e) => e.path).join(", ") : "none"}`,
-      `Secret-looking values found: ${findings.length}`,
-      `Generated folders committed: ${report.structure.generatedCommitted.join(", ") || "none"}`,
-      `Tests: ${report.structure.hasTests ? "yes" : "none found"}; CI: ${report.structure.hasCi ? "yes" : "no"}; linter config: ${report.structure.hasLinter ? "yes" : "no"}`,
-    ].join("\n");
-
-    let model = reviewModel();
-    try {
-      const result = await aiReview(facts, repository);
-      report.ai = result.review;
-      model = result.model;
-    } catch (error) {
-      report.aiError = error instanceof ReviewError ? error.message : "The AI review failed. The automatic checks below are complete.";
-      if (!(error instanceof ReviewError)) console.error("AI review failed", error);
-    }
-
-    await finish(teamId, { status: "done", commitSha: snap.sha, report, model, error: null });
+    const { report, model } = await buildReport(repoUrl, submission?.readme ?? null);
+    await finish(teamId, { status: "done", commitSha: report.repo.sha, report, model, error: null });
   } catch (error) {
     if (!(error instanceof ReviewError)) console.error("Code review failed", error);
     await finish(teamId, { status: "failed", error: error instanceof ReviewError ? error.message : "Something went wrong while reviewing. Try again." });

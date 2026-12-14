@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
 import { Checkbox, FormMessage, Input, Select, SubmitButton, useFormAction } from "@/components/ui/form";
 import { saveProfile } from "@/app/register/actions";
+import { DIAL_CODES, splitPhone } from "@/lib/countries";
 import { STATUSES, STUDY_YEARS } from "@/lib/validation";
 import { Panel } from "./AppShell";
 import { PassCard } from "./PassCard";
@@ -12,6 +13,7 @@ export type ProfileValues = {
   fullName?: string;
   phone?: string;
   college?: string | null;
+  branch?: string | null;
   status?: string;
   studyYear?: number | null;
   gradYear?: number | null;
@@ -36,6 +38,9 @@ const TEAM_CHOICES = [
   { value: "join", label: "Join with a code", hint: "From your team leader" },
 ] as const;
 
+/** Suggestions only: any branch can be typed */
+const BRANCHES = ["Computer Science", "Information Technology", "Artificial Intelligence and Data Science", "Electronics and Communication", "Electrical", "Mechanical", "Civil", "Chemical", "Biotechnology", "BCA", "MCA", "B.Sc.", "Commerce", "Management", "Design"];
+
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-4 border-b border-white/10 pb-7">
@@ -53,7 +58,7 @@ export function ProfileForm({ email, values, mode, next, teamCode, unstopTeam, i
   const [pass, setPass] = useState({ name: values.fullName ?? "", college: values.college ?? "", code: teamCode ?? "" });
   const error = (name: string) => state.fieldErrors?.[name]?.[0];
   const registering = mode === "register";
-
+  const phone = splitPhone(values.phone ?? "");
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
@@ -80,9 +85,14 @@ export function ProfileForm({ email, values, mode, next, teamCode, unstopTeam, i
       {next && <input type="hidden" name="next" value={next} />}
 
       <Group title="About you">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Full name" name="fullName" autoComplete="name" required maxLength={100} defaultValue={values.fullName} error={error("fullName")} />
-          <Input label="Phone number" name="phone" type="tel" autoComplete="tel" required maxLength={20} placeholder="+91 98765 43210" defaultValue={values.phone} error={error("phone")} />
+        <Input label="Full name" name="fullName" autoComplete="name" required maxLength={100} defaultValue={values.fullName} error={error("fullName")} />
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+          <Select label="Country code" name="phoneCode" autoComplete="tel-country-code" required defaultValue={phone.code} error={error("phoneCode")}>
+            {DIAL_CODES.map((c) => (
+              <option key={c.code} value={c.code}>{c.code} {c.name}</option>
+            ))}
+          </Select>
+          <Input label="Phone number" name="phone" type="tel" autoComplete="tel-national" required maxLength={20} placeholder="98765 43210" defaultValue={phone.number} error={error("phone")} />
         </div>
         <Input label="Email" type="email" value={email} disabled hint="From your Google account." />
         <Input label="GitHub username or link" optional name="github" maxLength={200} defaultValue={values.github ?? ""} error={error("github")} />
@@ -137,7 +147,11 @@ export function ProfileForm({ email, values, mode, next, teamCode, unstopTeam, i
           </div>
         )}
 
-        <Input label="College or university" optional name="college" autoComplete="organization" maxLength={150} defaultValue={values.college ?? ""} error={error("college")} />
+        <Input label="College or university" name="college" autoComplete="organization" required minLength={2} maxLength={150} defaultValue={values.college ?? ""} error={error("college")} />
+        <Input label="Branch" name="branch" list="branches" required minLength={2} maxLength={100} placeholder="Computer Science" defaultValue={values.branch ?? ""} error={error("branch")} />
+        <datalist id="branches">
+          {BRANCHES.map((branch) => <option key={branch} value={branch} />)}
+        </datalist>
       </Group>
 
       {registering && (

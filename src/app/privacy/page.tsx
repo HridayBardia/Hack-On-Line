@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { ContentPage } from "@/components/seo/ContentPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT_EMAIL } from "@/lib/event";
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <ContentPage crumb="Privacy notice" title="Privacy notice" intro="What we collect when you register for Hack On-Line 2027, and what we do with it.">
       <h2>What we collect</h2>
       <p>From Google when you sign in: your name, email address and profile picture.</p>
-      <p>From the registration form: your name, phone number, college (optional), whether you are a student, graduate or professional, your year of study and graduation year, and your GitHub profile (optional).</p>
+      <p>From the registration form: your name, phone number, college, branch, whether you are a student, graduate or professional, your year of study and graduation year, and your GitHub profile (optional).</p>
       <p>If you registered on Unstop, we may import the details you gave there for this event.</p>
       <p>We do not send emails. Teammates join with a team code or join link that you share yourself.</p>
 

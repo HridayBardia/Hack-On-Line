@@ -1,4 +1,4 @@
-﻿import { boolean, index, int, json, mediumtext, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { boolean, index, int, json, mediumtext, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 const createdAt = () => timestamp("created_at", { fsp: 3 }).notNull().$defaultFn(() => new Date());
 const updatedAt = () =>
@@ -73,6 +73,7 @@ export const profiles = mysqlTable("profiles", {
   fullName: varchar("full_name", { length: 100 }).notNull(),
   phone: varchar("phone", { length: 20 }).notNull(),
   college: varchar("college", { length: 150 }),
+  branch: varchar("branch", { length: 100 }),
   status: varchar("status", { length: 20 }).notNull(),
   studyYear: int("study_year"),
   gradYear: int("grad_year"),

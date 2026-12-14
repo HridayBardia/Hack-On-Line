@@ -44,6 +44,7 @@ export async function listParticipants({ search = "", page = 1, all = false } = 
       email: user.email,
       phone: profiles.phone,
       college: profiles.college,
+      branch: profiles.branch,
       status: profiles.status,
       studyYear: profiles.studyYear,
       gradYear: profiles.gradYear,

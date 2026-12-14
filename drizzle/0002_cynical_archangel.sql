@@ -1,0 +1,1 @@
+ALTER TABLE `profiles` ADD `branch` varchar(100);

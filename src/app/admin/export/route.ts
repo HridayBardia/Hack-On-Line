@@ -8,12 +8,12 @@ export async function GET() {
 
   const [registered, unclaimed] = await Promise.all([listParticipants({ all: true }), listUnclaimed()]);
   const rows = [
-    ["Name", "Email", "Phone", "College", "Status", "Study year", "Graduation year", "GitHub", "Team", "Team code", "Source", "Registered at"],
+    ["Name", "Email", "Phone", "College", "Branch", "Status", "Study year", "Graduation year", "GitHub", "Team", "Team code", "Source", "Registered at"],
     ...registered.map((p) => [
-      p.name, p.email, p.phone, p.college, p.status, p.studyYear, p.gradYear, p.github, p.team, p.teamCode,
+      p.name, p.email, p.phone, p.college, p.branch, p.status, p.studyYear, p.gradYear, p.github, p.team, p.teamCode,
       p.onUnstop ? "Site + Unstop" : "Site", p.registeredAt.toISOString(),
     ]),
-    ...unclaimed.map((p) => [p.name, p.email, p.phone, p.college, "", "", "", "", p.team, "", "Unstop only", ""]),
+    ...unclaimed.map((p) => [p.name, p.email, p.phone, p.college, "", "", "", "", "", p.team, "", "Unstop only", ""]),
   ];
 
   return new Response("﻿" + toCsv(rows), {

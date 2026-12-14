@@ -52,28 +52,25 @@ export const repoUrlSchema = z
   .refine((v) => /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/.test(v), "Enter your GitHub repository link, like https://github.com/team/project.")
   .transform((v) => `https://github.com/${v}`);
 
-const optionalText = (max: number) =>
-  z
-    .string()
-    .trim()
-    .max(max, `Keep this under ${max} characters.`)
-    .transform((v) => v || null);
-
 const optionalYear = z
   .string()
   .trim()
   .transform((v) => (v ? Number(v) : null))
   .refine((v) => v === null || (Number.isInteger(v) && v >= 1980 && v <= 2035), "Enter a year between 1980 and 2035.");
 
+/** A number typed with its own "+code" wins over the dropdown, as browser autofill often does that */
+const fullPhone = (code: string, number: string) => (number.startsWith("+") ? number : `${code}${code === "+91" ? number.replace(/^0/, "") : number}`);
+
 export const profileSchema = z
   .object({
     fullName: z.string().trim().min(2, "Enter your full name.").max(100, "Keep this under 100 characters."),
+    phoneCode: z.string().regex(/^\+\d{1,4}$/, "Choose your country code."),
     phone: z
       .string()
       .trim()
-      .transform((v) => v.replace(/[\s\-().]/g, ""))
-      .refine((v) => /^\+?\d{7,15}$/.test(v), "Enter a valid phone number, with country code if outside India."),
-    college: optionalText(150),
+      .transform((v) => v.replace(/[\s\-().]/g, "")),
+    college: z.string().trim().min(2, "Enter your college name.").max(150, "Keep this under 150 characters."),
+    branch: z.string().trim().min(2, "Enter your branch.").max(100, "Keep this under 100 characters."),
     status: z.enum(["student", "graduate", "professional"], "Choose one."),
     studyYear: z
       .string()
@@ -88,6 +85,10 @@ export const profileSchema = z
       .transform((v) => (v ? `https://github.com/${v}` : null)),
   })
   .superRefine((data, ctx) => {
+    const phone = fullPhone(data.phoneCode, data.phone);
+    if (!/^\+\d{8,15}$/.test(phone) || (phone.startsWith("+91") && phone.length !== 13)) {
+      ctx.addIssue({ code: "custom", path: ["phone"], message: "Enter a valid phone number. Indian numbers have 10 digits." });
+    }
     if (data.status === "student" && data.studyYear === null) {
       ctx.addIssue({ code: "custom", path: ["studyYear"], message: "Choose your year of study." });
     }
@@ -95,7 +96,7 @@ export const profileSchema = z
       ctx.addIssue({ code: "custom", path: ["gradYear"], message: "Enter your graduation year." });
     }
   })
-  .transform((data) => ({ ...data, studyYear: data.status === "student" ? data.studyYear : null }));
+  .transform(({ phoneCode, ...data }) => ({ ...data, phone: fullPhone(phoneCode, data.phone), studyYear: data.status === "student" ? data.studyYear : null }));
 
 export const teamNameSchema = z
   .string()

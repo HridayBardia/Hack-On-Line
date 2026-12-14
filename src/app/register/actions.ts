@@ -1,17 +1,19 @@
-﻿"use server";
+"use server";
 
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { REGISTRATION_DEADLINE_TEXT, registrationOpen, TEAM_MAX, teamsOpen } from "@/lib/event";
 import { type FormState, profileSchema, safeNext, teamNameSchema } from "@/lib/validation";
+import { WHATSAPP_INVITE_COOKIE } from "@/lib/whatsapp";
 import { getDb } from "@/lib/server/db";
 import { allow } from "@/lib/server/ratelimit";
 import { profiles, unstopRecords } from "@/lib/server/schema";
 import { getProfile, getUser } from "@/lib/server/session";
 import { createTeam, findTeamByCode, joinByCode, joinUnstopTeam, TeamError, teamNameTaken } from "@/lib/server/teams";
 
-const fields = ["fullName", "phone", "college", "status", "studyYear", "gradYear", "github"] as const;
+const fields = ["fullName", "phoneCode", "phone", "college", "branch", "status", "studyYear", "gradYear", "github"] as const;
 
 /** Creates the registration, or updates it when one exists. */
 export async function saveProfile(_state: FormState, formData: FormData): Promise<FormState> {
@@ -73,6 +75,9 @@ export async function saveProfile(_state: FormState, formData: FormData): Promis
     if (!(error instanceof TeamError)) throw error;
     notice = "?notice=team"; // registered, but could not be added to the team
   }
+
+  // The portal reads this to invite the new participant to the WhatsApp community
+  (await cookies()).set(WHATSAPP_INVITE_COOKIE, "1", { path: "/", maxAge: 60 * 60 * 24, sameSite: "lax" });
 
   revalidatePath("/portal", "layout");
   redirect(notice ? `/portal${notice}` : next);
