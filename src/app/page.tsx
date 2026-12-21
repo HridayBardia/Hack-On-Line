@@ -9,6 +9,7 @@ import {
   faqSchema,
   graph,
   pageMetadata,
+  partnerSchemas,
   webPageSchema,
 } from "@/lib/seo";
 
@@ -22,7 +23,8 @@ export default function Page() {
           webPageSchema("/", HOME_TITLE, HOME_DESCRIPTION),
           eventSchema(),
           faqSchema(),
-          crewPersonSchema()
+          crewPersonSchema(),
+          ...partnerSchemas()
         )}
       />
       <HomeView />

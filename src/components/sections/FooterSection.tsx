@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ExternalLink, ArrowUp, Clock } from "lucide-react";
 import { AccountLink } from "@/components/common/AccountLink";
 import { GUIDES } from "@/lib/guide";
+import { PARTNERS } from "@/lib/partners";
 import { tracks } from "@/lib/tracks";
 
 export function FooterSection() {
@@ -72,6 +73,38 @@ export function FooterSection() {
           </div>
         </div>
 
+        {/* Partner logos */}
+        <div className="mb-12 flex flex-col items-center gap-4 sm:mb-16 sm:flex-row sm:justify-between">
+          <a href="#partners" className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">
+            Event partners
+          </a>
+          <ul className="flex flex-wrap items-center justify-center gap-3">
+            {PARTNERS.map((partner) => (
+              <li key={partner.id}>
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${partner.name}, ${partner.role}`}
+                  className="flex h-14 min-w-28 items-center justify-center rounded-xl bg-white px-4 transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    width={partner.logoWidth}
+                    height={partner.logoHeight}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ height: Math.min(partner.logoShowHeight, 40), width: "auto" }}
+                    className="object-contain"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Directory Grid */}
         <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-12 sm:mb-16">
           {/* Col 1 */}
@@ -105,7 +138,7 @@ export function FooterSection() {
                   rel="noreferrer"
                   className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  <span>Unstop Portal</span>
+                  <span>Unstop (Hosting &amp; Outreach Partner)</span>
                   <ExternalLink className="w-3 h-3 text-zinc-600" />
                 </a>
               </li>

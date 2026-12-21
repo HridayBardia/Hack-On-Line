@@ -13,6 +13,7 @@ import { JourneySection } from "@/components/sections/JourneySection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { TracksSection } from "@/components/sections/TracksSection";
 import { PrizesSection } from "@/components/sections/PrizesSection";
+import { PartnersSection } from "@/components/sections/PartnersSection";
 import { RulesSection } from "@/components/sections/RulesSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FooterSection } from "@/components/sections/FooterSection";
@@ -65,6 +66,9 @@ export function HomeView() {
 
         {/* Prize pool and what every participant gets */}
         <PrizesSection />
+
+        {/* Unstop, Fueler and UptoSkills */}
+        <PartnersSection />
 
         <AboutSection />
 

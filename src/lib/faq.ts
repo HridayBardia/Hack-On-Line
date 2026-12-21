@@ -161,6 +161,27 @@ export const FAQS: FaqItem[] = [
     category: "EXPOSURE",
   },
   {
+    id: "faq-partners",
+    question: "Who are the partners of Hack On-Line 2027?",
+    answer:
+      "Hack On-Line 2027 is run with three partners. Unstop is the Official Hosting and Outreach Partner, where you can also register. Fueler is the Proof of Work Partner. UptoSkills is the Platform and Community Partner.",
+    category: "PARTNERS",
+  },
+  {
+    id: "faq-fueler",
+    question: "What do participants get from Fueler?",
+    answer:
+      "Fueler is the Proof of Work Partner. Every registered participant gets a Fueler Digital Bundle, every member of the winning teams (up to 15 winners) gets Fueler Pro, and participants hear about hiring opportunities from companies on Fueler. Redemption details are sent to registered participants before the event. Perks stay subject to Fueler's own terms.",
+    category: "PARTNERS",
+  },
+  {
+    id: "faq-internships",
+    question: "Can I get an internship or career opportunity through the hackathon?",
+    answer:
+      "Possibly. UptoSkills, the Platform and Community Partner, offers AI-powered assessments and AI interviews, plus internship and career guidance for deserving participants, subject to eligibility and the opportunities available. Fueler also shares hiring opportunities from companies on its platform. Nothing is guaranteed.",
+    category: "CAREERS",
+  },
+  {
     id: "faq-ai-tools",
     question: "Are AI coding tools allowed in the hackathon?",
     answer:

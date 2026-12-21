@@ -11,6 +11,7 @@ import { CALENDAR_URL } from "@/lib/event";
 const navItems = [
   { id: "tracks", label: "Tracks" },
   { id: "prizes", label: "Prizes" },
+  { id: "partners", label: "Partners" },
   { id: "about", label: "About" },
   { id: "rules", label: "Rubrics" },
   { id: "faq", label: "FAQ" },

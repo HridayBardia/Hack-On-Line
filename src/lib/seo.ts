@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { TEJASW_CARD } from "@/lib/crewTejasw";
 import { CONTACT_EMAIL, EVENT_END, EVENT_START, REGISTRATION_END, SITE_NAME, SITE_URL } from "@/lib/event";
 import { FAQS } from "@/lib/faq";
+import { PARTNERS } from "@/lib/partners";
 import { tracks } from "@/lib/tracks";
 
-export const HOME_TITLE = "Hack On-Line 2027 | Free 24-Hour Online Hackathon with Certificate";
+// Title stays under 60 characters and the description under 160, so Google shows them in full
+export const HOME_TITLE = "Hack On-Line 2027: Free Online Hackathon with Certificate";
 export const HOME_DESCRIPTION =
-  "Free 24-hour online hackathon, 27–28 Feb 2027. Prizes up to ₹15,000, plus a certificate, AI credits and goodies for every participant. Teams of 1–5.";
+  "Free 24-hour online hackathon on 27–28 Feb 2027 with Unstop, Fueler and UptoSkills. Prizes up to ₹15,000, certificate for all, teams of 1–5. Register free.";
 
 const SHARE_IMAGE = { url: "/og-hack-on-line-2027.png", width: 1200, height: 630, alt: "Hack On-Line 2027: free 24-hour online hackathon, 27–28 February" };
 
@@ -120,14 +122,37 @@ export const eventSchema = () => ({
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: 0, priceCurrency: "INR", url: `${SITE_URL}/login`, availability: "https://schema.org/InStock", validThrough: REGISTRATION_END },
   organizer: { "@id": ORGANIZATION_ID },
+  // Partners support the event with products, perks and outreach, so they are listed as contributors
+  contributor: PARTNERS.map((partner) => ({ "@id": partnerId(partner.id) })),
   keywords: [
-    ...tracks.map((track) => `${track.name} hackathon`),
+    "online hackathon 2027",
+    "free online hackathon India",
     "online hackathon with certificate",
+    "student hackathon February 2027",
+    "hackathon on Unstop",
+    "hackathon with internship opportunities",
+    "hackathon with AI assessment and AI interview",
+    "proof of work hackathon",
+    "24-hour hackathon",
+    ...tracks.map((track) => `${track.name} hackathon`),
     "hackathon prize pool",
     "hackathon AI credits",
     "hackathon goodies",
   ].join(", "),
 });
+
+const partnerId = (id: string) => `${SITE_URL}/#partner-${id}`;
+
+/** The event's partners. They match the Partners section on the home page. */
+export const partnerSchemas = () =>
+  PARTNERS.map((partner) => ({
+    "@type": "Organization",
+    "@id": partnerId(partner.id),
+    name: partner.name,
+    url: partner.url,
+    logo: `${SITE_URL}${partner.logo}`,
+    description: partner.about,
+  }));
 
 /** Matches the crew card on the home page; add nothing here that the card does not show */
 export const crewPersonSchema = () => ({
