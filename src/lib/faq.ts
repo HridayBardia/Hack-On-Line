@@ -164,7 +164,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-partners",
     question: "Who are the partners of Hack On-Line 2027?",
     answer:
-      "Hack On-Line 2027 is run with three partners. Unstop is the Official Hosting and Outreach Partner, where you can also register. Fueler is the Proof of Work Partner. UptoSkills is the Platform and Community Partner.",
+      "Hack On-Line 2027 is run with four partners. Unstop is the Official Hosting and Outreach Partner, where you can also register. Fueler is the Proof of Work Partner. UptoSkills is the Platform and Community Partner. Eventopia is the Official Media Partner.",
     category: "PARTNERS",
   },
   {

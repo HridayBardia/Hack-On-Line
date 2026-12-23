@@ -9,7 +9,7 @@ import { tracks } from "@/lib/tracks";
 // Title stays under 60 characters and the description under 160, so Google shows them in full
 export const HOME_TITLE = "Hack On-Line 2027: Free Online Hackathon with Certificate";
 export const HOME_DESCRIPTION =
-  "Free 24-hour online hackathon on 27–28 Feb 2027 with Unstop, Fueler and UptoSkills. Prizes up to ₹15,000, certificate for all, teams of 1–5. Register free.";
+  "Free 24-hour online hackathon on 27–28 Feb 2027 with Unstop, Fueler, UptoSkills and Eventopia. Prizes up to ₹15,000, certificate for all, teams of 1–5.";
 
 const SHARE_IMAGE = { url: "/og-hack-on-line-2027.png", width: 1200, height: 630, alt: "Hack On-Line 2027: free 24-hour online hackathon, 27–28 February" };
 

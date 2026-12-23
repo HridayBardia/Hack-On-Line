@@ -96,7 +96,7 @@ export function FooterSection() {
                     height={partner.logoHeight}
                     loading="lazy"
                     decoding="async"
-                    style={{ height: Math.min(partner.logoShowHeight, 40), width: "auto" }}
+                    style={{ height: Math.min(partner.logoShowHeight, 40), width: "auto", maxWidth: 130 }}
                     className="object-contain"
                   />
                 </a>

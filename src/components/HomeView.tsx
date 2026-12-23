@@ -67,7 +67,7 @@ export function HomeView() {
         {/* Prize pool and what every participant gets */}
         <PrizesSection />
 
-        {/* Unstop, Fueler and UptoSkills */}
+        {/* Unstop, Fueler, UptoSkills and Eventopia */}
         <PartnersSection />
 
         <AboutSection />

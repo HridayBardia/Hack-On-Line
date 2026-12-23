@@ -14,7 +14,7 @@ export function GET() {
   const text = [
     "# Hack On-Line 2027",
     "",
-    "> Free 24-hour online hackathon, 27 to 28 February 2027 (9:00 AM to 9:00 AM IST). Register free by 30 January 2027 (11:59 PM IST). Teams of 1 to 5, five tracks, open worldwide. Prize pool up to ₹15,000; every registered participant gets a certificate, AI credits and goodies. Partners: Unstop (hosting and outreach), Fueler (proof of work) and UptoSkills (platform and community).",
+    "> Free 24-hour online hackathon, 27 to 28 February 2027 (9:00 AM to 9:00 AM IST). Register free by 30 January 2027 (11:59 PM IST). Teams of 1 to 5, five tracks, open worldwide. Prize pool up to ₹15,000; every registered participant gets a certificate, AI credits and goodies. Partners: Unstop (hosting and outreach), Fueler (proof of work), UptoSkills (platform and community) and Eventopia (media).",
     "",
     "## Pages",
     `- [Event page](${SITE_URL}/): overview, schedule, tracks, judging, rules and questions`,

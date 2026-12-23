@@ -18,7 +18,7 @@ export interface Partner {
   gives: string[];
 }
 
-export const PARTNERS_HEADING = "Our partners: Unstop, Fueler and UptoSkills";
+export const PARTNERS_HEADING = "Our partners: Unstop, Fueler, UptoSkills and Eventopia";
 
 export const PARTNERS: Partner[] = [
   {
@@ -76,9 +76,30 @@ export const PARTNERS: Partner[] = [
       "Swag and rewards for the winning teams",
     ],
   },
+  {
+    id: "eventopia",
+    name: "Eventopia",
+    role: "Official Media Partner",
+    // The MoU promises a do-follow link, so never add rel="nofollow" or "sponsored" to it
+    url: "https://eventopia.in",
+    // Official wordmark from eventopia.in. Their brand rules: do not recolour, distort or rotate it
+    logo: "/partners/eventopia.svg",
+    logoWidth: 300,
+    logoHeight: 60,
+    logoShowHeight: 40,
+    // A lighter tint of their purple (#6C4294), which is too dark to read on our cards
+    accent: "#B98AE6",
+    about:
+      "Eventopia is an event discovery platform where students find college fests, hackathons and workshops across India. It promotes the hackathon across its platform, its social channels and its active community of 5,000+ students.",
+    gives: [
+      "One place to discover college fests, hackathons and workshops across India",
+      "Hack On-Line 2027 shared with Eventopia's student community",
+      "Event promotion on Eventopia's official social media channels",
+    ],
+  },
 ];
 
 export const PARTNERS_PATH = "/#partners";
 
 /** One line naming all partners, for answers and descriptions */
-export const PARTNER_NAMES = "Unstop, Fueler and UptoSkills";
+export const PARTNER_NAMES = "Unstop, Fueler, UptoSkills and Eventopia";
