@@ -22,7 +22,7 @@ export default function TermsPage() {
       <p>Teams have 1 to 5 members. Solo participants are welcome, and teammates can be from different colleges.</p>
 
       <h2>Submission rules</h2>
-      <p>All project code must be written during the event: commits must be timestamped after 9:00 AM IST on February 27, 2027. Each project needs a live public deployment URL; localhost demos are disqualified. Each team also submits an unedited 2-minute screencast showing the live product and its code. AI coding tools are allowed, but your team must be able to explain the project to the judges.</p>
+      <p>Problem statements are released at 8:45 AM IST on February 27, 2027, 15 minutes before hacking starts at 9:00 AM IST. All project code must be written during the event: commits must be timestamped after 9:00 AM IST on February 27, 2027. Each project needs a live public deployment URL; localhost demos are disqualified. Each team also submits an unedited 2-minute screencast showing the live product and its code. AI coding tools are allowed, but your team must be able to explain the project to the judges.</p>
 
       <h2>Judging</h2>
       <p>Projects are judged by a panel of tech and software industry experts over three rounds. The top 10 teams present live in the final round. The judges&apos; decisions are final.</p>

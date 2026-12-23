@@ -16,7 +16,7 @@ export function RulesSection() {
       icon: FileCode,
       accent: "#02E2F8",
       detail:
-        "Any Git repository containing commits made before February 27, 2027, 9:00 AM IST is flagged and disqualified to ensure 100% fair play.",
+        "Problem statements come out at 8:45 AM IST and building starts at 9:00 AM. Any Git repository containing commits made before February 27, 2027, 9:00 AM IST is flagged and disqualified to ensure 100% fair play.",
       terminalCmd: "git log --reverse --format='%h %ad' | head -n 1",
       terminalExpected: "First commit timestamp >= 2027-02-27T09:00:00 IST",
     },

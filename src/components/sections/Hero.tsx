@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { Calendar } from "lucide-react";
 import { Countdown } from "../Countdown";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { CALENDAR_URL } from "@/lib/event";
 import { useSignedIn } from "@/hooks/useSignedIn";
 
@@ -120,7 +121,11 @@ export function Hero({ ready }: { ready: boolean }) {
             A free 24-hour online hackathon for developers and students worldwide, on 27–28 February 2027 from 9:00 AM to 9:00 AM IST.
           </p>
 
-          <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-3">
+          <div data-hero-fade className="mt-5 max-w-xl">
+            <StatementNotice />
+          </div>
+
+          <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-3">
             <Link href={signedIn ? "/portal" : "/login"} className="btn btn-primary">
               {signedIn ? "Go to portal" : "Register now"}
             </Link>

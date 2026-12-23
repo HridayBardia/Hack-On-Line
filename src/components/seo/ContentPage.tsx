@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AccountLink } from "@/components/common/AccountLink";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { CALENDAR_URL } from "@/lib/event";
 
 /** Layout for the text pages. No scripts of its own, so they load fast. */
@@ -35,6 +36,7 @@ export function ContentPage({ crumb, parent, title, intro, updated, children }: 
             <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.
           </p>
         )}
+        <StatementNotice className="mt-6" />
         <div className="content-body">{children}</div>
       </main>
 

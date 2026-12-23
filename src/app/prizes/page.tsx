@@ -72,7 +72,8 @@ export default function PrizesPage() {
         <h2>How do I qualify?</h2>
         <ol>
           <li><Link href="/login">Register for free</Link> on this website, or on Unstop, by January 30, 2027 (11:59 PM IST).</li>
-          <li>Build alone or in a team of up to 5, in one of the five tracks.</li>
+          <li>Read the problem statements at 8:45 AM IST on February 27, 2027, 15 minutes before hacking starts, and choose one.</li>
+          <li>Build from 9:00 AM IST, alone or in a team of up to 5, in one of the five tracks.</li>
           <li>Submit a working project on a live public link before code freeze.</li>
         </ol>
         <p>All prizes and rewards are subject to registration. See the <Link href="/terms">terms and conditions</Link>.</p>

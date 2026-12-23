@@ -16,7 +16,8 @@ const DESCRIPTION =
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: GUIDE_PATH });
 
 const plan = [
-  ["9 AM to 11 AM", "Read the statements, choose one problem and write down what the finished demo will show. Create the repository and deploy an empty app to its public link."],
+  ["8:45 AM to 9 AM", "The problem statements come out. Read them with your team and choose one. No project code yet."],
+  ["9 AM to 11 AM", "Write down what the finished demo will show. Create the repository and deploy an empty app to its public link."],
   ["11 AM to 6 PM", "Build one complete path from input to result. By the first judging round it should run on the public link, even if it looks plain."],
   ["6 PM to 2 AM", "Act on what you learned in round 1. Add the second most important feature and handle the obvious errors."],
   ["2 AM to 8 AM", "Take turns sleeping. Stop adding features, fix what breaks and test on a phone. Be ready for round 2 at 8 AM."],

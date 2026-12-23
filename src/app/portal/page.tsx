@@ -2,6 +2,7 @@ import { Calendar, Check, FileText, Flag, Trophy, UserCheck, Users, Video } from
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { Countdown } from "@/components/Countdown";
 import { Panel } from "@/components/portal/AppShell";
 import { InviteCard } from "@/components/portal/InviteCard";
@@ -40,7 +41,7 @@ export default async function PortalPage({ searchParams }: PageProps<"/portal">)
       : !submission
         ? started
           ? { text: "Submit your README, live link and GitHub repo before code freeze, 28 Feb at 9:00 AM IST.", label: "Submit your project", href: "/portal/project" }
-          : { text: "You're all set. Project submissions open when hacking starts, 27 Feb at 9:00 AM IST.", label: "See what to submit", href: "/portal/project" }
+          : { text: "You're all set. Be online by 8:45 AM IST on 27 Feb for the problem statements, then start building at 9:00 AM.", label: "See what to submit", href: "/portal/project" }
         : { text: "Your project is in. Check your judging time.", label: "See judging slots", href: "/portal/judging" };
 
   const steps = [
@@ -74,7 +75,9 @@ export default async function PortalPage({ searchParams }: PageProps<"/portal">)
 
       {team && open && seatsLeft > 0 && <InviteCard code={team.code} base={siteBase()} seatsLeft={seatsLeft} className="mt-6" />}
 
-      <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+      <StatementNotice variant="panel" portal className="mt-8" />
+
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
         <Panel title="Time left" tone="info">
           <Countdown ready />
           <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-6 w-full">

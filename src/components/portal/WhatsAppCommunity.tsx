@@ -46,6 +46,9 @@ export function WhatsAppCommunity() {
         <WhatsAppLogo className="mx-auto size-12 text-[#25D366]" />
         <h2 id="whatsapp-invite-title" className="mt-4 text-2xl">You&apos;re registered!</h2>
         <p className="mt-2 text-text-muted">Join our WhatsApp community for updates, announcements and help during the hackathon.</p>
+        <p className="mt-4 border border-brand-cyan/40 bg-[#07181d] p-3 text-sm leading-relaxed text-foreground">
+          <strong>Remember:</strong> problem statements come out at <strong>8:45 AM IST on 27 February</strong>, 15 minutes before hacking starts. Start building at 9:00 AM.
+        </p>
         <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" onClick={() => dialog.current?.close()} className="btn btn-primary mt-6 w-full">
           Join the community
         </a>

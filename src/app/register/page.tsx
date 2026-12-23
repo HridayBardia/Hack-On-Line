@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { Panel } from "@/components/portal/AppShell";
 import { AuthShell, BrandLogo } from "@/components/portal/AuthShell";
 import { ProfileForm } from "@/components/portal/ProfileForm";
@@ -33,6 +34,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
       <p className="mt-2 text-sm break-all text-text-muted">
         Signed in as <span className="text-brand-cyan">{user.email}</span>
       </p>
+      <StatementNotice className="mt-4" />
       {juror && (
         <p className="mt-3 text-brand-cyan">
           Here to judge? You don&apos;t need this form.{" "}

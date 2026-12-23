@@ -17,7 +17,7 @@ const FIVE_MINUTES = 300_000;
 
 // Short names for the ring and the time bar, where the full ones don't fit
 const SHORT_NAMES: Record<string, string> = {
-  "Tracks released": "Tracks",
+  "Problem statements out": "Problems",
   "Hacking starts": "Start",
   "Judging round 1": "Round 1",
   "Judging round 2": "Round 2",

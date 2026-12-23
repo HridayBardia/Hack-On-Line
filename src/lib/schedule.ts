@@ -12,14 +12,14 @@ export const STAGES: Stage[] = [
   {
     id: "tracks",
     at: "2027-02-27T08:45:00+05:30",
-    name: "Tracks released",
-    detail: "Problem statements for all five tracks are published on Unstop and the event platform.",
+    name: "Problem statements out",
+    detail: "15 minutes before the start, in your portal and on Unstop. Read them and choose one.",
   },
   {
     id: "start",
     at: "2027-02-27T09:00:00+05:30",
     name: "Hacking starts",
-    detail: "The 24 hours begin. Start your repository after this time.",
+    detail: "The 24 hours begin. Start building, and make your first commit after this time.",
   },
   {
     id: "round1",

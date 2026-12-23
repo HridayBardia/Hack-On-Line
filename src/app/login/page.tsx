@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { Panel } from "@/components/portal/AppShell";
 import { AuthShell, BrandLogo } from "@/components/portal/AuthShell";
 import { GoogleButton } from "@/components/portal/AuthButtons";
@@ -35,6 +36,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
               </div>
             ))}
           </dl>
+          <StatementNotice className="mt-6 max-w-md" />
         </>
       }
     >

@@ -1,4 +1,4 @@
-﻿export interface FaqItem {
+export interface FaqItem {
   id: string;
   question: string;
   answer: string;
@@ -43,9 +43,16 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: "faq-2",
-    question: "When are the exact problem statements released?",
+    question: "When do we get the problem statements?",
     answer:
-      "Exact problem statements, edge-case evaluation criteria, and sample API limits across all 5 problem arenas decrypt precisely 15 minutes before kickoff — at 08:45 AM IST on February 27, 2027 — directly on this website and via the Unstop dashboard.",
+      "At 8:45 AM IST on February 27, 2027, exactly 15 minutes before hacking starts. They are published in your participant portal and on Unstop at the same time for everyone. Read them, choose one with your team, and start building at 9:00 AM IST.",
+    category: "PROBLEM TRACKS",
+  },
+  {
+    id: "faq-statement-start",
+    question: "Can we start building before the problem statements come out?",
+    answer:
+      "No. Use the time before 8:45 AM IST on February 27, 2027 to form your team, pick a track and set up your tools. Use the 15 minutes after that to read the problem statements and plan. Project code starts at 9:00 AM IST, and a repository with earlier commits is disqualified.",
     category: "PROBLEM TRACKS",
   },
   {

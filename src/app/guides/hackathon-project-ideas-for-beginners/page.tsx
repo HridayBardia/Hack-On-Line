@@ -43,7 +43,7 @@ export default function IdeasGuidePage() {
         title={NAME}
         intro="The best first hackathon project does one thing for one kind of person and works when a stranger opens the link. These ten are small enough to finish in a day."
       >
-        <p>They are practice ideas, not problem statements. Official statements for Hack On-Line 2027 are released on 27 February at 8:45 AM IST.</p>
+        <p>They are practice ideas, not problem statements. Official problem statements for Hack On-Line 2027 come out at 8:45 AM IST on 27 February, 15 minutes before hacking starts.</p>
 
         <h2>What makes a good beginner project?</h2>
         <ul>

@@ -26,12 +26,13 @@ export const teamsOpen = (now = Date.now()) => now < Date.parse(EVENT_START);
 const calendarParams = new URLSearchParams({
   action: "TEMPLATE",
   text: "Hack On-Line 2027: 24-hour virtual hackathon",
-  dates: "20270227T033000Z/20270228T033000Z",
+  // Starts at 8:45 AM IST, when the problem statements come out, so reminders arrive in time
+  dates: "20270227T031500Z/20270228T033000Z",
   location: "Online",
   details: [
     "Times in IST:",
-    "27 Feb, 8:45 AM: problem tracks released",
-    "27 Feb, 9:00 AM: hacking starts",
+    "27 Feb, 8:45 AM: problem statements come out, in your portal and on Unstop",
+    "27 Feb, 9:00 AM: hacking starts, start building",
     "27 Feb, 6:00 PM: judging round 1",
     "28 Feb, 8:00 AM: judging round 2",
     "28 Feb, 9:00 AM: code freeze and submissions close",

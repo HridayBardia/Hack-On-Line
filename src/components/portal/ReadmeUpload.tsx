@@ -92,7 +92,7 @@ export function ReadmeUpload({ uploaded, window: phase, liveUrl, repoUrl }: Prop
           <div className="flex gap-3 text-text-muted">
             <Clock className="mt-0.5 size-5 shrink-0 text-brand-cyan" aria-hidden="true" />
             <p>
-              Submissions open when hacking starts, <strong className="text-foreground">27 Feb at 9:00 AM IST</strong>, and close at code freeze,{" "}
+              Problem statements come out at <strong className="text-foreground">8:45 AM IST on 27 Feb</strong>. Submissions open when hacking starts, <strong className="text-foreground">27 Feb at 9:00 AM IST</strong>, and close at code freeze,{" "}
               <strong className="text-foreground">28 Feb at 9:00 AM IST</strong>. You will submit your README.md, your live link and your GitHub repository here.
             </p>
           </div>

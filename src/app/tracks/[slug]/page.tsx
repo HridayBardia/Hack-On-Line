@@ -66,7 +66,7 @@ export default async function TrackPage({ params }: Props) {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p>These are examples, not the problem statement. Statements are released on 27 February 2027 at 8:45 AM IST.</p>
+        <p>These are examples, not the problem statement. Problem statements come out at 8:45 AM IST on 27 February 2027, 15 minutes before hacking starts. You start building at 9:00 AM.</p>
 
         <h2>How to scope a {subject} project in 24 hours</h2>
         {guide.scope.map((text) => (

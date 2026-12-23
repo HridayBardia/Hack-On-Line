@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Lock, LockOpen, Plus } from "lucide-react";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { useNow } from "@/hooks/useNow";
-import { TRACKS_RELEASE, formatSpan } from "@/lib/schedule";
+import { TRACKS_RELEASE } from "@/lib/schedule";
 import { tracks } from "@/lib/tracks";
 
 // A short pause so the mouse can pass over a card without opening it
@@ -60,23 +61,21 @@ export function TracksSection() {
 
   return (
     <section id="tracks" aria-labelledby="tracks-heading" className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 sm:px-6 py-16 md:py-24">
-      <div data-scroll="rise" className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div data-scroll="rise">
         <div>
           <h2 id="tracks-heading" className="text-3xl sm:text-5xl text-foreground">
             Five problem tracks
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-text-muted">
-            See the topics now. The problem statements stay locked until 27 February 2027 at 8:45 AM IST.
+            {released
+              ? "The problem statements are out. Open a track to see what it covers."
+              : "See the topics now and pick a track. The problem statements stay locked until 15 minutes before hacking starts."}
           </p>
         </div>
-        <p className="flex items-center gap-2 font-display text-lg font-semibold text-brand-cyan">
-          {released ? <LockOpen className="size-5" aria-hidden="true" /> : <Lock className="size-5" aria-hidden="true" />}
-          {released
-            ? "Problem statements are out on Unstop"
-            : now === null
-              ? "Statements are locked"
-              : `Statements unlock in ${formatSpan(TRACKS_RELEASE - now)}`}
-        </p>
+      </div>
+
+      <div data-scroll="rise" className="mt-8">
+        <StatementNotice variant="panel" />
       </div>
 
       <ul className="mt-10 border-t border-white/10" onPointerLeave={endPreview}>
@@ -151,7 +150,7 @@ export function TracksSection() {
                       <p className="leading-relaxed text-foreground">{track.summary}</p>
                       <p className="mt-4 flex items-start gap-2 text-sm text-brand-cyan">
                         {released ? <LockOpen className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> : <Lock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
-                        {released ? "Problem statement: see Unstop" : "Problem statement unlocks 27 Feb, 8:45 AM IST"}
+                        {released ? "Problem statement: in your portal and on Unstop" : "Problem statement unlocks 27 Feb, 8:45 AM IST. Building starts at 9:00 AM."}
                       </p>
                       <Link href={`/tracks/${track.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-green underline underline-offset-4">
                         {track.name} track guide

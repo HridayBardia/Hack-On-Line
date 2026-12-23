@@ -295,7 +295,7 @@ export function PartnersSection() {
               <div>
                 <h3 className="text-2xl text-foreground">All connected. Now build.</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                  The 24 hours start at 9:00 AM IST on 27 February 2027. It is free to enter, alone or in a team of up to five.
+                  Problem statements come out at 8:45 AM IST on 27 February 2027, and building starts at 9:00 AM. It is free to enter, alone or in a team of up to five.
                 </p>
               </div>
               <ul className="space-y-2 text-sm leading-snug text-foreground">

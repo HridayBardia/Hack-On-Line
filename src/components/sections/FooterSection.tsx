@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink, ArrowUp, Clock } from "lucide-react";
+import { StatementNotice } from "@/components/common/StatementNotice";
 import { AccountLink } from "@/components/common/AccountLink";
 import { GUIDES } from "@/lib/guide";
 import { PARTNERS } from "@/lib/partners";
@@ -72,6 +73,8 @@ export function FooterSection() {
             <span className="text-zinc-500">{utcTime || "03:30:00 UTC"}</span>
           </div>
         </div>
+
+        <StatementNotice className="mb-12" />
 
         {/* Partner logos */}
         <div className="mb-12 flex flex-col items-center gap-4 sm:mb-16 sm:flex-row sm:justify-between">

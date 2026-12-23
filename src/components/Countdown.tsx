@@ -163,6 +163,11 @@ export function Countdown({ ready }: { ready: boolean }) {
           </div>
         </div>
       </MotionConfig>
+      {!live && (
+        <p className="mt-4 text-center text-sm text-text-muted">
+          Problem statements come out 15 minutes earlier, at <strong className="whitespace-nowrap text-foreground">8:45 AM IST</strong>
+        </p>
+      )}
     </div>
   );
 }
